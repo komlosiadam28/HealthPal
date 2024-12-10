@@ -14,7 +14,7 @@ try {
     ini_set("display_errors", 1);
 
     /* Elérési útvonalak */
-    define("ROOT_PATH", __DIR__ . DIRECTORY_SEPARATOR);
+    define("ROOT_PATH", __DIR__ . "/.." . DIRECTORY_SEPARATOR);
     define("CONFIG", parse_ini_file(ROOT_PATH . "core/config/app.ini")); # konfigurációs fájl
     define("LIB_PATH", ROOT_PATH . CONFIG["lib_path"] . DIRECTORY_SEPARATOR);
 } catch (\Exception $e) {
