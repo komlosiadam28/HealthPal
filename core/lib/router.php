@@ -1,4 +1,5 @@
 <?php
+require_once(ROOT_PATH . 'core/controllers/GuestController.php');
 
 class Router {
     private $routes = [];

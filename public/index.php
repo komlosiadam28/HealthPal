@@ -5,11 +5,13 @@
 */
 define("INIT_AUTH", 1);
 require_once("init.php");
+require_once(ROOT_PATH . "core/lib/Router.php");
+require_once(ROOT_PATH . "core/controllers/GuestController.php");
+$guestController = new GuestController();
 if(CONFIG["site_allowed"]) {
-    require_once(ROOT_PATH . "core/lib/Router.php");
     $router = new Router();
-    $router->addRoute('GET', '/', 'core/views/pages/guest/index.html');
-    $router->addRoute('GET', '/regisztracio', 'core/views/pages/auth/registration.html');
+    $router->addRoute('GET', '/', [$guestController, 'index']);
+    $router->addRoute('GET', '/regisztracio', [$guestController, 'registration']);
     $router->dispatch();
 } else {
     $router = new Router();
