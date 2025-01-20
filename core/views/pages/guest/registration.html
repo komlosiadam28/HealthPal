@@ -1,0 +1,203 @@
+<section class="reg_container">
+  <div class="left_section">
+    <h2 class="fulopke" id="mentorGreeting">
+      Szervusz! <br />Fülöp vagyok,
+      <span class="vastag">én fogok segíteni neked!</span>
+    </h2>
+    <img class="fulop-kepe" src="/images/fulop.png" alt="" srcset="" />
+    <div class="mutatkozz">
+      <p>Kérlek regisztrálj fel az oldalra!</p>
+    </div>
+  </div>
+  <div class="right_section">
+    <h1 class="reg-focim">Regisztráció</h1>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+
+    <form action="/registration" method="POST" class="reg-form" id="registrationForm">
+      <div class="question" id="question1">
+        <label hidden for="username">Teljes Név:</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          required
+          placeholder="Teljes Név:"
+        />
+
+        <label hidden for="email">E-mail cím:</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          required
+          placeholder="E-mail cím:"
+        />
+
+        <label hidden for="birthday">Mikor születtél?</label>
+        <input
+          type="text"
+          id="birthday"
+          name="birthday"
+          required
+          placeholder="Mikor születtél?"
+        />
+
+        <label hidden for="gender">Nem:</label>
+        <select name="gender" id="gender" required>
+          <option value="">Nem</option>
+          <option value="female">Nő</option>
+          <option value="male">Férfi</option>
+          <option value="other">Egyéb</option>
+        </select>
+
+        <label hidden for="password">Jelszó:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          required
+          placeholder="Jelszó:"
+        />
+
+        <div class="button-container">
+          <button type="button" class="next-button" data-next="question2">
+            Következő
+          </button>
+        </div>
+      </div>
+
+      <div class="question" id="question2" style="display: none">
+        <label hidden for="favoriteFood">Magasság (cm)</label>
+        <input
+          type="text"
+          id="favoriteFood"
+          name="favoriteFood"
+          required
+          placeholder="Magasság (cm)"
+        />
+
+        <label hidden for="hobby">Testsúly (kg)</label>
+        <input
+          type="text"
+          id="hobby"
+          name="hobby"
+          required
+          placeholder="Testsúly (kg)"
+        />
+
+        <label hidden for="exerciseFrequency">Napi aktivitási szint</label>
+        <select name="exerciseFrequency" id="exerciseFrequency" required>
+          <option value="">Napi aktivitási szint</option>
+          <option value="never">Kevés (pl. ülő munkát végzek)</option>
+          <option value="occasionally">Normál (pl. tanár vagyok)</option>
+          <option value="regularly">Magas (pl napi szinten sportolok)</option>
+        </select>
+
+        <label hidden for="goal">Mit szeretnél elérni?</label>
+        <select name="goal" id="goal" required>
+          <option value="">Mit szeretnél elérni?</option>
+          <option value="lose">Fogyni szeretnék</option>
+          <option value="monitoring">
+            Csak az egészségem szeretném nyomon követni
+          </option>
+          <option value="gain_weight">Tömeget szeretnék növelni</option>
+        </select>
+
+        <label hidden for="allergy">Van allergiád?</label>
+        <select name="allergy" id="allergy" required>
+          <option value="">Van allergiád?</option>
+          <option value="yes">
+            Majd az adatbázisból be kell tölteni dolgokat
+          </option>
+          <option value="no">Nincs</option>
+        </select>
+
+        <div class="button-container">
+          <button type="button" class="next-button" data-next="question3">
+            Következő
+          </button>
+        </div>
+      </div>
+
+      <div class="question" id="question3" style="display: none">
+        <label hidden for="med_allergies">Van-e gyógyszer allergiád?</label>
+        <input
+          type="text"
+          id="med_allergies"
+          name="med_allergies"
+          placeholder="Gyógyszer allergia:"
+        />
+
+        <label hidden for="medications">Jelenleg szedsz-e gyógyszert?</label>
+        <input
+          type="text"
+          id="medications"
+          name="medications"
+          placeholder="Gyógyszerek:"
+        />
+
+        <label hidden for="healthConditions"
+          >Van-e egészségügyi problémád?</label
+        >
+        <input
+          type="text"
+          id="healthConditions"
+          name="healthConditions"
+          placeholder="Egészségügyi problémák:"
+        />
+
+        <label hidden for="chronic_disease">Van krónikus betegséged?</label>
+        <input
+          type="text"
+          id="chronic_disease"
+          name="chronic_disease"
+          placeholder="Van krónikus betegséged?"
+        />
+
+        <div class="button-container">
+          <button type="button" class="next-button" data-next="summary">
+            Összegzés
+          </button>
+        </div>
+      </div>
+
+      <div class="question" id="summary" style="display: none">
+        <h2>Összegzés</h2>
+        <p id="summaryContent"></p>
+        <div class="button-container">
+          <button type="button" class="next-button" data-next="terms">
+            Felhasználási feltételek
+          </button>
+        </div>
+      </div>
+
+      <div class="question check_cont" id="terms" style="display: none">
+        <h3 class="cb_cim">Kérjük, olvasd el a felhasználási feltételeket.</h3>
+        <div class="checkbox-group">
+          <label class="checkbox-container">
+            <input type="checkbox" required />
+            <span class="custom-checkbox"></span>
+            Elfogadom a felhasználási feltételeket.
+          </label>
+          <label class="checkbox-container">
+            <input type="checkbox" required />
+            <span class="custom-checkbox"></span>
+            Elfogadom az adatkezelési tájékoztatót.
+          </label>
+          <label class="checkbox-container">
+            <input type="checkbox" required />
+            <span class="custom-checkbox"></span>
+            Hozzájárulok a hírlevél küldéséhez.
+          </label>
+        </div>
+        <div class="button-container">
+          <button type="submit" class="primary-button">Regisztrálj</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="/js/registration.js"></script>

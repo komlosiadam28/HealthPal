@@ -1,0 +1,44 @@
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="current-time" id="current-time">
+            <i id="time-icon" class="fas"></i> 
+            <span id="time">00:00</span>
+            <span id="am-pm">AM</span>
+        </div>
+        <a href="#home" class="navbar-center">Health<span class="vastag">Pal</span></a>
+        <div class="navbar-right">
+            <a href="#faqs" class="nav-link">FAQs</a>
+            <a href="#partners" class="nav-link">Partnereink</a>
+            <div class="dropdown">
+                <button class="dropdown-toggle" id="dropdownButton">☰</button>
+                <div class="dropdown-menu">
+                    <a href="#faqs" class="nav-link">FAQs</a>
+                    <a href="#partners" class="nav-link">Partnereink</a>
+                    <div class="sub-menu">
+                        <a href="#section1" class="sub-nav-item">Főoldal</a>
+                        <a href="#section2" class="sub-nav-item">Funkciók</a>
+                        <a href="#section3" class="sub-nav-item">Rólunk</a>
+                        <a href="#section4" class="sub-nav-item">Kapcsolat</a>
+                        <a href="#section6" class="sub-nav-item">Bejelentkezés</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="sub-navbar">
+    <div class="left-buttons">
+        <a href="#section1" class="sub-nav-item">Főoldal</a>
+        <a href="#section2" class="sub-nav-item">Funkciók</a>
+        <a href="#section3" class="sub-nav-item">Rólunk</a>
+        <a href="#section4" class="sub-nav-item">Kapcsolat</a>
+    </div>
+    <div class="right-buttons">
+        <a href="#section6" class="sub-nav-item">Bejelentkezés</a>
+    </div>
+</div>
+
+<header hidden>
+    <h1><?php echo $route['h1'] ?></h1>
+</header>
