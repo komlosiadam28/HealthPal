@@ -896,3 +896,29 @@ and (orientation : landscape)
         margin-right: 0.9vw;
      }
 }
+
+.error-message {
+    color: red;
+    font-size: 0.8em;
+    position: absolute;
+    margin-top: -12px;
+    background: white;
+    padding: 0 5px;
+    z-index: 1;
+}
+
+.error {
+    border-color: red !important;
+}
+
+.question input,
+.question select,
+.dual_input_row {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.dual_input_row .error-message {
+    bottom: -15px;
+    left: 0;
+}

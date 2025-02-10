@@ -1,161 +1,192 @@
-import formDatas from "./formDatas.js";
-import FormData from "./FormData.js";
+// Dátumválasztó inicializálása
+flatpickr("#birthday", {
+    dateFormat: "Y-m-d",
+    maxDate: new Date(),
+});
 
-document.addEventListener('DOMContentLoaded', async function () {
-    const form = document.getElementById('registrationForm');
-    const totalQuestions = 5;
-    let currentQuestionIndex = 0;
+// Form kezelés
+const form = document.getElementById('registrationForm');
+const progressBar = document.getElementById('progressBar');
+let currentQuestion = 1;
+const totalQuestions = 4;
 
-    var fields = [];
-    for (var i = 0; i < formDatas.length; i++) {
-        var data = new FormData(formDatas[i].id, formDatas[i].label, formDatas[i].validate, formDatas[i].errorMessage);
-        fields.push(data);
-    }
-    const nextButtons = document.querySelectorAll('.next-button');
-    const progressBar = document.getElementById('progressBar');
-
-    function updateProgressBar() {
-        const progressPercentage = ((currentQuestionIndex + 1) / totalQuestions) * 100;
-        progressBar.style.width = `${progressPercentage}%`;
-    }
-
-    function showQuestion(currentQuestion, nextQuestionId) {
-        currentQuestion.style.display = 'none';
-        const nextQuestion = document.getElementById(nextQuestionId);
-        if (nextQuestion) {
-            nextQuestion.style.display = 'block';
-        }
-    }
-    function validateCurrentSection(currentQuestion) {
-        const inputs = currentQuestion.querySelectorAll('input');
-        const selects = currentQuestion.querySelectorAll('select')
-        let allValid = true;
-
-        currentQuestion.querySelectorAll('.error-message').forEach(msg => msg.remove());
-
-        inputs.forEach(input => {
-            if (!input.validity.valid) {
-                allValid = false;
-                showError(input, getError(input));
-            }
-        });
-        selects.forEach(select => {
-            if (!select.validity.valid) {
-                allValid = false;
-                showError(select, getError(select));
-            }
-        });
-
+// Validációs szabályok
+const validators = {
+    username: (value) => value.length >= 3 || "A név minimum 3 karakter legyen",
+    email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || "Érvénytelen email cím",
+    password: (value) => value.length >= 8 || "A jelszó minimum 8 karakter legyen",
+    passwordConfirmation: (value) => {
         const password = document.getElementById('password').value;
-        const confirmPassword = document.getElementById('passwordConfirmation').value;
-        if (password && confirmPassword && password !== confirmPassword) {
-            allValid = false;
-            showError(document.getElementById('passwordConfirmation'), "A jelszavak nem egyeznek.");
-        }
+        return value === password || "A jelszavak nem egyeznek";
+    },
+    height: (value) => (value >= 50 && value <= 250) || "A magasság 50 és 250 cm között legyen",
+    weight: (value) => (value >= 3 && value <= 350) || "A súly 3 és 350 kg között legyen"
+};
 
-        return allValid;
-    }
-
-
-    function showError(input, errorMessage) {
-        input.classList.add('error');
-        const existingError = input.parentNode.querySelector('.error-message');
-        if (existingError) {
-            existingError.remove();
-        }
-
-        const errorElement = document.createElement('a');
-        errorElement.classList.add('error-message');
-        errorElement.textContent = errorMessage;
-        input.parentNode.insertBefore(errorElement, input.nextSibling);
-    }
-
-    function getError(input) {
-        for (var i = 0; i < fields.length; i++) {
-            if (fields[i].getId() === input.id) {
-                return fields[i].getErrorMessage();
-            }
-        }
-    }
-
-    nextButtons.forEach(button => {
-        button.addEventListener('click', function (event) {
-            event.preventDefault();
-            const currentQuestion = this.closest('.question');
-
-            if (validateCurrentSection(currentQuestion)) {
-                const nextQuestionId = this.getAttribute('data-next');
-
-                if (nextQuestionId === 'summary') {
-                    displaySummary();
-                }
-
-                showQuestion(currentQuestion, nextQuestionId);
-                currentQuestionIndex++;
+// Léptetés kezelése
+document.querySelectorAll('.next-button').forEach(button => {
+    button.addEventListener('click', (e) => {
+        e.preventDefault();
+        const currentDiv = document.getElementById(`question${currentQuestion}`);
+        
+        // Aktuális oldal validálása
+        if (validateCurrentPage(currentDiv)) {
+            const nextId = button.getAttribute('data-next');
+            
+            if (nextId === 'summary') {
+                showSummary();
+            } else {
+                currentDiv.style.display = 'none';
+                document.getElementById(nextId).style.display = 'block';
+                currentQuestion++;
                 updateProgressBar();
             }
-        });
-    });
-
-    function displaySummary() {
-        const summaryContent = document.getElementById('summaryContent');
-        summaryContent.innerHTML = '';
-        const questions = ['question1', 'question2', 'question3'];
-
-        questions.forEach(questionId => {
-            const question = document.getElementById(questionId);
-            const inputs = question.querySelectorAll('input');
-            const selects = question.querySelectorAll('select');
-
-            inputs.forEach(input => {
-                fields.forEach(field => {
-                    if (input.id && input.value && input.id !== 'password' && input.id !== 'passwordConfirmation') {
-                        if (input.id == field.getId()) {
-                            const entry = document.createElement('p');
-                            entry.innerHTML = `<strong>${field.getLabel()}:</strong> ${input.value}`;
-                            summaryContent.appendChild(entry);
-                        }
-                    }
-                });
-            });
-            selects.forEach(select => {
-                fields.forEach(field => {
-                    if (select.id && select.value) {
-                        if (select.id == field.getId()) {
-                        const entry = document.createElement('p');
-                        entry.innerHTML = `<strong>${field.getLabel()}:</strong> ${select.value}`;
-                        summaryContent.appendChild(entry);
-                        }
-                    }
-                });
-            });
-        });
-    }
-
-    const termsCheckbox = document.getElementById('terms_checkbox');
-    const dataProtectionCheckbox = document.getElementById('data_protection_checkbox');
-
-    form.addEventListener('submit', function (event) {
-        if (!termsCheckbox.checked || !dataProtectionCheckbox.checked) {
-            event.preventDefault();
-
-            if (!termsCheckbox.checked) {
-                termsCheckbox.setCustomValidity('Kérjük, fogadja el a felhasználási feltételeket');
-                termsCheckbox.reportValidity();
-            }
-
-            if (!dataProtectionCheckbox.checked) {
-                dataProtectionCheckbox.setCustomValidity('Kérjük, fogadja el az adatkezelési tájékoztatót');
-                dataProtectionCheckbox.reportValidity();
-            }
         }
     });
-
-    termsCheckbox.addEventListener('change', () => termsCheckbox.setCustomValidity(''));
-    dataProtectionCheckbox.addEventListener('change', () => dataProtectionCheckbox.setCustomValidity(''));
-
-    flatpickr("#birthday", {
-        dateFormat: "Y-m-d",
-        allowInput: true
-    });
 });
+
+// Validáció
+function validateCurrentPage(currentDiv) {
+    const inputs = currentDiv.querySelectorAll('input, select');
+    let isValid = true;
+    
+    inputs.forEach(input => {
+        if (input.type === 'checkbox') return;
+        
+        const validator = validators[input.id];
+        if (validator) {
+            const result = validator(input.value);
+            if (result !== true) {
+                showError(input, result);
+                isValid = false;
+            } else {
+                clearError(input);
+            }
+        } else if (input.required && !input.value) {
+            showError(input, "Ez a mező kötelező");
+            isValid = false;
+        }
+    });
+    
+    return isValid;
+}
+
+// Hibaüzenet megjelenítése
+function showError(input, message) {
+    const existingError = input.nextElementSibling?.classList.contains('error-message');
+    if (!existingError) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message';
+        errorDiv.textContent = message;
+        input.parentNode.insertBefore(errorDiv, input.nextSibling);
+        input.classList.add('error');
+    }
+}
+
+// Hibaüzenet törlése
+function clearError(input) {
+    const errorMessage = input.nextElementSibling;
+    if (errorMessage?.classList.contains('error-message')) {
+        errorMessage.remove();
+    }
+    input.classList.remove('error');
+}
+
+// Progressbar frissítése
+function updateProgressBar() {
+    const progress = (currentQuestion / totalQuestions) * 100;
+    progressBar.style.width = `${progress}%`;
+}
+
+// Összegzés megjelenítése
+function showSummary() {
+    const summaryDiv = document.getElementById('summaryContent');
+    const formData = new FormData(form);
+    let summaryHTML = '<div class="summary-content">';
+    
+    // Adatok összegyűjtése (jelszó kihagyásával)
+    formData.forEach((value, key) => {
+        if (key !== 'password' && key !== 'password_confirmation') {
+            summaryHTML += `
+                <div class="summary-item">
+                    <strong>${formatLabel(key)}:</strong> 
+                    <span>${formatValue(key, value)}</span>
+                </div>`;
+        }
+    });
+    
+    summaryHTML += '</div>';
+    summaryDiv.innerHTML = summaryHTML;
+    
+    document.getElementById('question3').style.display = 'none';
+    document.getElementById('summary').style.display = 'block';
+    currentQuestion++;
+    updateProgressBar();
+}
+
+// Címkék formázása
+function formatLabel(key) {
+    const labels = {
+        username: 'Teljes név',
+        email: 'Email cím',
+        birthday: 'Születési dátum',
+        gender: 'Nem',
+        height: 'Magasság',
+        weight: 'Testsúly',
+        exerciseFrequency: 'Aktivitási szint',
+        goal: 'Cél',
+        allergy: 'Allergia',
+        medAllergies: 'Gyógyszerallergia',
+        medications: 'Gyógyszerszedés',
+        healthConditions: 'Egészségügyi problémák',
+        chronicDisease: 'Krónikus betegség'
+    };
+    return labels[key] || key;
+}
+
+// Értékek formázása
+function formatValue(key, value) {
+    const valueMappers = {
+        gender: {
+            male: 'Férfi',
+            female: 'Nő',
+            other: 'Egyéb'
+        },
+        exerciseFrequency: {
+            never: 'Kevés',
+            occasionally: 'Normál',
+            regularly: 'Magas'
+        },
+        goal: {
+            lose: 'Fogyás',
+            monitoring: 'Egészség nyomonkövetése',
+            gain_weight: 'Tömegnövelés'
+        },
+        allergy: {
+            yes: 'Van',
+            no: 'Nincs'
+        },
+        medAllergies: {
+            yes: 'Van',
+            no: 'Nincs',
+            not_sure: "Nem biztos"
+        },
+        medications: {
+            yes: 'Szoktam',
+            no: 'Nem szoktam',
+            occasionally: "Néha"
+        },
+        healthConditions: {
+            yes: 'Igen',
+            no: 'Nem',
+            previously: "Korábban volt"
+        },
+        chronicDisease:{
+            yes: 'Igen',
+            no: 'Nem',
+            under_treatment: "Kezelés alatt állok"
+        }
+    };
+    
+    return valueMappers[key]?.[value] || value;
+}
