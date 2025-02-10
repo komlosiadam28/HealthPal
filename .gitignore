@@ -1,3 +1,5 @@
 /draft
 todo.txt
 .code-workspace
+/app/config/app.ini
+/app/config/sql_example/health_pal_example.sql

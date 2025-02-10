@@ -1,0 +1,111 @@
+@font-face {
+    font-family: 'Raleway Black';
+    src: url('../fonts/Raleway/Raleway-Black.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-Black.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-Black.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway BlackItalic';
+    src: url('../fonts/Raleway/Raleway-BlackItalic.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-BlackItalic.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-BlackItalic.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway Bold';
+    src: url('../fonts/Raleway/Raleway-Bold.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-Bold.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-Bold.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway BoldItalic';
+    src: url('../fonts/Raleway/Raleway-BoldItalic.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-BoldItalic.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-BoldItalic.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway ExtraBold';
+    src: url('../fonts/Raleway/Raleway-ExtraBold.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-ExtraBold.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-ExtraBold.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway ExtraBoldItalic';
+    src: url('../fonts/Raleway/Raleway-ExtraBoldItalic.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-ExtraBoldItalic.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-ExtraBoldItalic.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway ExtraLight';
+    src: url('../fonts/Raleway/Raleway-ExtraLight.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-ExtraLight.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-ExtraLight.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway ExtraLightItalic';
+    src: url('../fonts/Raleway/Raleway-ExtraLightItalic.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-ExtraLightItalic.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-ExtraLightItalic.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway Italic';
+    src: url('../fonts/Raleway/Raleway-Italic.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-Italic.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-Italic.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway Light';
+    src: url('../fonts/Raleway/Raleway-Light.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-Light.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-Light.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway LightItalic';
+    src: url('../fonts/Raleway/Raleway-LightItalic.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-LightItalic.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-LightItalic.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway Medium';
+    src: url('../fonts/Raleway/Raleway-Medium.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-Medium.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-Medium.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway MediumItalic';
+    src: url('../fonts/Raleway/Raleway-MediumItalic.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-MediumItalic.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-MediumItalic.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway Regular';
+    src: url('../fonts/Raleway/Raleway-Regular.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-Regular.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-Regular.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway SemiBold';
+    src: url('../fonts/Raleway/Raleway-SemiBold.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-SemiBold.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-SemiBold.otf') format('opentype');
+}
+
+@font-face {
+    font-family: 'Raleway SemiBoldItalic';
+    src: url('../fonts/Raleway/Raleway-SemiBoldItalic.woff') format('woff'),
+         url('../fonts/Raleway/Raleway-SemiBoldItalic.ttf') format('truetype'),
+         url('../fonts/Raleway/Raleway-SemiBoldItalic.otf') format('opentype');
+}
