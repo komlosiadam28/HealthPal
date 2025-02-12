@@ -1,10 +1,9 @@
 <?php
-
 $uri = trim($_SERVER['REQUEST_URI'], '/');
 $isLoggedIn = $_SESSION["logged_in"] ?? false;
 
 if (!$isLoggedIn) {
-    require_once(CONTROLLERS_PATH . "GuestController.php");
+    require_once CONTROLLERS_PATH . "GuestController.php";
     $controller = new GuestController();
 
     if (empty($uri)) {
@@ -43,7 +42,7 @@ function handleControllerMethod($controllerName, $method)
     $controllerPath = CONTROLLERS_PATH . $controllerName . '.php';
 
     if (file_exists($controllerPath)) {
-        require_once($controllerPath);
+        require_once $controllerPath;
         $controller = new $controllerName();
 
         if (method_exists($controller, $method)) {
@@ -61,4 +60,3 @@ function send404Response($message)
     http_response_code(404);
     echo "404 - " . $message;
 }
-?>

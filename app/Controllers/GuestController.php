@@ -1,28 +1,38 @@
 <?php
 class GuestController {
     public function index() {
-        require_once(ROOT_PATH . "../app/views/pages/guest/index.php");
+        $page = "index";
+        $title = "Főoldal";
+        require_once ROOT_PATH . "../app/views/layouts/guest.php";
     }
 
     public function regisztracio() {
-        require_once(ROOT_PATH . "../app/views/pages/guest/registartion.php");
+        $page = "registration";
+        $title = "Regisztráció";
+        require_once ROOT_PATH . "../app/views/layouts/guest.php";
     }
 
     public function bejelentkezes() {
-        require_once(ROOT_PATH . "../app/views/index.php");
+        $page = "index";
+        $title = "Bejelentkezés";
+        require_once ROOT_PATH . "../app/views/layouts/guest.php";
     }
 
     public function funkciok() {
-        require_once(ROOT_PATH . "../app/views/index.php");
+        $page = "index";
+        $page = "Funkciók";
+        require_once ROOT_PATH . "../app/views/layouts/guest.php";
     }
 
     public function rolunk() {
-        require_once(ROOT_PATH . "../app/views/index.php");
+        $page = "index";
+        $title = "Rólunk";
+        require_once ROOT_PATH . "../app/views/layouts/guest.php";
     }
 
     public function kapcsolat() {
-        require_once(ROOT_PATH . "../app/views/index.php");
+        $page = "index";
+        $title = "Kapcsolat";
+        require_once ROOT_PATH . "../app/views/layouts/guest.php";
     }
 }
-
-?>

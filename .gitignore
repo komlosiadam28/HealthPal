@@ -1,5 +1,6 @@
 /draft
 todo.txt
 .code-workspace
+.DS_Store
 /app/config/app.ini
-/app/config/sql_example/health_pal_example.sql
+/app/config/sql/health_pal.sql

@@ -20,5 +20,3 @@ try {
 } catch (\Exception $e) {
     die("Az oldal betöltése sikertelen.\nHiba:".$e->getMessage());
 }
-
-?>
