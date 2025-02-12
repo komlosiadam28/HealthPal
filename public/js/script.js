@@ -8,7 +8,7 @@ flatpickr("#birthday", {
 const form = document.getElementById('registrationForm');
 const progressBar = document.getElementById('progressBar');
 let currentQuestion = 1;
-const totalQuestions = 4;
+const totalQuestions = 5;
 
 // Validációs szabályok
 const validators = {
@@ -17,14 +17,33 @@ const validators = {
     password: (value) => value.length >= 8 || "A jelszó minimum 8 karakter legyen",
     passwordConfirmation: (value) => {
         const password = document.getElementById('password').value;
+        if (!value) return "A jelszó megerősítése kötelező";
         return value === password || "A jelszavak nem egyeznek";
     },
-    height: (value) => (value >= 50 && value <= 250) || "A magasság 50 és 250 cm között legyen",
-    weight: (value) => (value >= 3 && value <= 350) || "A súly 3 és 350 kg között legyen"
+    gender: (value) => value || "Kérjük válasszon nemet",
+    height: (value) => {
+        if (!value) return "A magasság megadása kötelező";
+        const numValue = parseFloat(value);
+        return (numValue >= 50 && numValue <= 250) || "A magasság 50 és 250 cm között legyen";
+    },
+    weight: (value) => {
+        if (!value) return "A súly megadása kötelező";
+        const numValue = parseFloat(value);
+        return (numValue >= 3 && numValue <= 350) || "A súly 3 és 350 kg között legyen";
+    },
+    exerciseFrequency: (value) => value || "Kérjük válassza ki az aktivitási szintet",
+    goal: (value) => value || "Kérjük válassza ki a célját",
+    allergy: (value) => value || "Kérjük válasszon egy opciót",
+    medAllergies: (value) => value || "Kérjük válasszon egy opciót",
+    medications: (value) => value || "Kérjük válasszon egy opciót",
+    healthConditions: (value) => value || "Kérjük válasszon egy opciót",
+    chronicDisease: (value) => value || "Kérjük válasszon egy opciót",
+    terms_checkbox: (checked) => checked || "A felhasználási feltételek elfogadása kötelező",
+    data_protection_checkbox: (checked) => checked || "Az adatkezelési tájékoztató elfogadása kötelező"
 };
 
 // Léptetés kezelése
-document.querySelectorAll('.next-button').forEach(button => {
+document.querySelectorAll('.next-button, .primary-button').forEach(button => {
     button.addEventListener('click', (e) => {
         e.preventDefault();
         const currentDiv = document.getElementById(`question${currentQuestion}`);
@@ -35,6 +54,9 @@ document.querySelectorAll('.next-button').forEach(button => {
             
             if (nextId === 'summary') {
                 showSummary();
+            } else if (button.classList.contains('primary-button')) {
+                // Itt küldheted el a form-ot
+                form.submit();
             } else {
                 currentDiv.style.display = 'none';
                 document.getElementById(nextId).style.display = 'block';
@@ -47,47 +69,124 @@ document.querySelectorAll('.next-button').forEach(button => {
 
 // Validáció
 function validateCurrentPage(currentDiv) {
-    const inputs = currentDiv.querySelectorAll('input, select');
     let isValid = true;
     
-    inputs.forEach(input => {
-        if (input.type === 'checkbox') return;
-        
-        const validator = validators[input.id];
-        if (validator) {
-            const result = validator(input.value);
-            if (result !== true) {
-                showError(input, result);
+    // Először töröljük az összes hibaüzenetet
+    const inputs = currentDiv.querySelectorAll('input, select');
+    inputs.forEach(input => clearError(input));
+    
+    if (currentDiv.id === 'question1') {
+        // Első oldal validációja
+        const requiredFields = ['username', 'email', 'birthday', 'gender', 'password', 'passwordConfirmation'];
+        requiredFields.forEach(fieldId => {
+            const input = document.getElementById(fieldId);
+            if (!validateField(input)) {
                 isValid = false;
-            } else {
-                clearError(input);
             }
-        } else if (input.required && !input.value) {
-            showError(input, "Ez a mező kötelező");
+        });
+        
+    } else if (currentDiv.id === 'question2') {
+        // Második oldal validációja
+        const requiredFields = ['height', 'weight', 'exerciseFrequency', 'goal', 'allergy'];
+        requiredFields.forEach(fieldId => {
+            const input = document.getElementById(fieldId);
+            if (!validateField(input)) {
+                isValid = false;
+            }
+        });
+        
+    } else if (currentDiv.id === 'question3') {
+        // Harmadik oldal validációja
+        const requiredFields = ['medAllergies', 'medications', 'healthConditions', 'chronicDisease'];
+        requiredFields.forEach(fieldId => {
+            const input = document.getElementById(fieldId);
+            if (!validateField(input)) {
+                isValid = false;
+            }
+        });
+        
+    } else if (currentDiv.id === 'terms') {
+        // Felhasználási feltételek validációja
+        if (!validateCheckbox('terms_checkbox')) {
             isValid = false;
         }
-    });
+        if (!validateCheckbox('data_protection_checkbox')) {
+            isValid = false;
+        }
+    }
     
     return isValid;
 }
 
+// Mező validáció
+function validateField(input) {
+    if (!input) return true; // Ha nem létezik a mező, átugorjuk
+    
+    const validator = validators[input.id];
+    if (validator) {
+        const result = validator(input.value);
+        if (result !== true) {
+            showError(input, result);
+            return false;
+        }
+    } else if (input.required && !input.value) {
+        showError(input, "Ez a mező kötelező");
+        return false;
+    }
+    return true;
+}
+
+// Checkbox validáció
+function validateCheckbox(id) {
+    const checkbox = document.getElementById(id);
+    if (!checkbox) return true;
+    
+    const validator = validators[id];
+    if (validator) {
+        const result = validator(checkbox.checked);
+        if (result !== true) {
+            showError(checkbox, result);
+            return false;
+        }
+    }
+    return true;
+}
+
 // Hibaüzenet megjelenítése
 function showError(input, message) {
-    const existingError = input.nextElementSibling?.classList.contains('error-message');
-    if (!existingError) {
-        const errorDiv = document.createElement('div');
-        errorDiv.className = 'error-message';
-        errorDiv.textContent = message;
+    clearError(input); // Először töröljük a meglévő hibaüzenetet
+    
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'error-message';
+    errorDiv.textContent = message;
+    
+    if (input.type === 'checkbox') {
+        const container = input.closest('.checkbox-container');
+        if (container) {
+            container.parentNode.insertBefore(errorDiv, container.nextSibling);
+        }
+    } else {
         input.parentNode.insertBefore(errorDiv, input.nextSibling);
-        input.classList.add('error');
     }
+    
+    input.classList.add('error');
 }
 
 // Hibaüzenet törlése
 function clearError(input) {
-    const errorMessage = input.nextElementSibling;
-    if (errorMessage?.classList.contains('error-message')) {
-        errorMessage.remove();
+    if (input.type === 'checkbox') {
+        const container = input.closest('.checkbox-container');
+        if (container) {
+            const errorMessage = container.nextElementSibling;
+            if (errorMessage?.classList.contains('error-message')) {
+                errorMessage.remove();
+            }
+        }
+    } else {
+        const errorMessage = input.nextElementSibling;
+        if (errorMessage?.classList.contains('error-message')) {
+            errorMessage.remove();
+        }
     }
     input.classList.remove('error');
 }
@@ -104,7 +203,6 @@ function showSummary() {
     const formData = new FormData(form);
     let summaryHTML = '<div class="summary-content">';
     
-    // Adatok összegyűjtése (jelszó kihagyásával)
     formData.forEach((value, key) => {
         if (key !== 'password' && key !== 'password_confirmation') {
             summaryHTML += `
@@ -181,7 +279,7 @@ function formatValue(key, value) {
             no: 'Nem',
             previously: "Korábban volt"
         },
-        chronicDisease:{
+        chronicDisease: {
             yes: 'Igen',
             no: 'Nem',
             under_treatment: "Kezelés alatt állok"
