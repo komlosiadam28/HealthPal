@@ -16,6 +16,7 @@ const validators = {
         return value === password || "A jelszavak nem egyeznek";
     },
     birthday: (value) => {
+        if (!value) return true;
         const birthDate = new Date(value);
         const today = new Date();
         const age = today.getFullYear() - birthDate.getFullYear();
@@ -26,9 +27,17 @@ const validators = {
         return (height >= 40 && height <= 250) || "A magasság 40 és 250 cm között legyen";
     },
     weight: (value) => {
+        const heightInput = document.getElementById('height');
+        const heightValue = heightInput ? heightInput.value : null;
+    
+        if (!heightValue || parseInt(heightValue) < 40 || parseInt(heightValue) > 250) {
+            return true;
+        }
+    
         const weight = parseInt(value);
         return (weight >= 3 && weight <= 350) || "A súly 3 és 350 kg között legyen";
     }
+    
 };
 document.querySelectorAll('.next-button').forEach(button => {
     button.addEventListener('click', (e) => {
@@ -177,3 +186,41 @@ function formatValue(key, value) {
 
     return valueMappers[key]?.[value] || commonResponses[value] || value;
 }
+
+function updateClock() {
+    const now = new Date();
+    
+    let hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+
+    const ampm = hours >= 12 ? 'Du.' : 'De.';
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+
+    const formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
+
+    document.getElementById('time').textContent = `${hours}:${formattedMinutes}`;
+    document.getElementById('am-pm').textContent = ampm;
+}
+
+setInterval(updateClock, 1000);
+
+updateClock();
+
+const dropdownButton = document.getElementById('dropdownButton');
+const dropdownMenu = document.querySelector('.dropdown-menu');
+
+dropdownButton.addEventListener('click', () => {
+    dropdownMenu.classList.toggle('show');
+});
+
+const subMenu = document.querySelector('.sub-menu');
+
+dropdownMenu.addEventListener('mouseover', () => {
+    subMenu.style.display = 'block';
+});
+
+dropdownMenu.addEventListener('mouseout', () => {
+    subMenu.style.display = 'none';
+});

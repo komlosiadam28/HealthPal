@@ -176,7 +176,7 @@
                             Elfogadom az adatkezelési tájékoztatót.
                         </label>
                         <label class="checkbox-container">
-                            <input type="checkbox" name="newsletter">
+                            <input type="checkbox" id="newsletter_checkbox" name="newsletter">
                             <span class="custom-checkbox"></span>
                             Hozzájárulok a hírlevél küldéséhez.
                         </label>
