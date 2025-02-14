@@ -9,9 +9,13 @@ try {
     ini_set("display_errors", 1);
 
     define("ROOT_PATH", __DIR__ . DIRECTORY_SEPARATOR);
-    define("CONFIG", parse_ini_file(ROOT_PATH . "../app/config/app.ini")); # konfigurációs fájl
+    define("CONFIG", parse_ini_file(ROOT_PATH . "../app/config/app.ini"));
     define("CONTROLLERS_PATH", __DIR__ . DIRECTORY_SEPARATOR . "../app/Controllers/");
+    define("LAYOUTS_PATH", __DIR__ . DIRECTORY_SEPARATOR . "../app/views/layouts/");
+    define("INCLUDES_PATH", __DIR__ . DIRECTORY_SEPARATOR . "../app/views/includes/");
+    define("PAGES_PATH", __DIR__ . DIRECTORY_SEPARATOR . "../app/views/pages/");
     define("LIB_PATH", ROOT_PATH.CONFIG["lib_path"].DIRECTORY_SEPARATOR);
+    define('DB_PREFIX', CONFIG['db_prefix']);
 
     session_start();
     if (!isset($_SESSION['logged_in'])) {

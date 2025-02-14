@@ -54,7 +54,7 @@
             <div class="progress-container">
                 <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
             </div>
-            <form class="reg-form" id="registrationForm">
+            <form class="reg-form" id="registrationForm" action="/regisztralas" method="POST">
                 <div class="question" id="question1">
                     <label hidden for="username">Teljes Név:</label>
                     <input type="text" id="username" name="username" required placeholder="Teljes Név:">
@@ -76,7 +76,7 @@
                         <input type="password" class="dir_input" id="password" name="password" required
                             placeholder="Jelszó:">
                         <label hidden for="password_confirmation">Jelszó megerősítése:</label>
-                        <input type="password" class="dir_input" id="passwordConfirmation" name="password" required
+                        <input type="password" class="dir_input" id="passwordConfirmation" name="passwordConfirmation" required
                             placeholder="Jelszó megerősítése:">
                     </div>
                     <div class="button-container">
@@ -95,58 +95,58 @@
                     </div>
                     <label hidden for="exerciseFrequency">Napi aktivitási szint</label>
                     <select name="exerciseFrequency" id="exerciseFrequency" required>
-                        <option value="">Napi aktivitási szint</option>
+                        <option value="" selected disabled>Napi aktivitási szint</option>
                         <option value="never">Kevés (pl. ülő munkát végzek)</option>
                         <option value="occasionally">Normál (pl. tanár vagyok)</option>
                         <option value="regularly">Magas (pl. napi szinten sportolok)</option>
                     </select>
                     <label hidden for="goal">Mit szeretnél elérni?</label>
                     <select name="goal" id="goal" required>
-                        <option value="">Mit szeretnél elérni?</option>
+                        <option value="" selected disabled>Mit szeretnél elérni?</option>
                         <option value="lose">Fogyni szeretnék</option>
                         <option value="monitoring">Csak az egészségem szeretném nyomon követni</option>
                         <option value="gain_weight">Tömeget szeretnék növelni</option>
                     </select>
                     <label hidden for="allergy">Van allergiád?</label>
                     <select name="allergy" id="allergy" required>
-                        <option value="">Van allergiád?</option>
+                        <option value="" selected disabled>Van allergiád?</option>
                         <option value="yes">Van</option>
                         <option value="no">Nincs</option>
                     </select>
                     <div class="button-container">
-                        <button type="submit" class="next-button" data-next="question3">Következő</button>
+                        <button type="button" class="next-button" data-next="question3">Következő</button>
                     </div>
                 </div>
                 <div class="question" id="question3" style="display: none;">
                     <label hidden for="med_allergies">Van-e gyógyszer allergiád?</label>
                     <select id="medAllergies" name="medAllergies" required>
-                        <option value="">Van-e gyógyszer allergiád?</option>
+                        <option value="" selected disabled>Van-e gyógyszer allergiád?</option>
                         <option value="yes">Igen</option>
                         <option value="no">Nem</option>
                         <option value="not_sure">Nem tudom</option>
                     </select>
                     <label hidden for="medications">Jelenleg szedsz-e gyógyszert?</label>
                     <select id="medications" name="medications" required>
-                        <option value="">Jelenleg szedsz-e gyógyszert?</option>
+                        <option value="" selected disabled>Jelenleg szedsz-e gyógyszert?</option>
                         <option value="yes">Igen</option>
                         <option value="no">Nem</option>
                         <option value="occasionally">Néha</option>
                     </select>
                     <label hidden for="healthConditions">Van-e egészségügyi problémád?</label>
                     <select id="healthConditions" name="healthConditions" required>
-                        <option value="">Van-e egészségügyi problémád?</option>
+                        <option value="" selected disabled>Van-e egészségügyi problémád?</option>
                         <option value="yes">Igen</option>
                         <option value="no">Nem</option>
                         <option value="previously">Korábban volt</option>
                     </select>
                     <label hidden for="chronic_disease">Van krónikus betegséged?</label>
                     <select id="chronicDisease" name="chronicDisease" required>
-                        <option value="">Van krónikus betegséged?</option>
+                        <option value="" selected disabled>Van krónikus betegséged?</option>
                         <option value="yes">Igen</option>
                         <option value="no">Nem</option>
                     </select>
                     <div class="button-container">
-                        <button type="submit" class="next-button" data-next="summary">Összegzés</button>
+                        <button type="button" class="next-button" data-next="summary">Összegzés</button>
                     </div>
                 </div>
                 <div class="question" id="summary" style="display: none;">
@@ -155,7 +155,7 @@
 
                     </div>
                     <div class="button-container">
-                        <button type="submit" class="next-button" data-next="terms">Felhasználási
+                        <button type="button" class="next-button" data-next="terms">Felhasználási
                             feltételek</button>
                     </div>
                 </div>

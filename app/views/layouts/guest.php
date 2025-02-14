@@ -1,4 +1,4 @@
 <?php
-require_once ROOT_PATH . "../app/views/includes/head.php";
-require_once ROOT_PATH . "../app/views/pages/guest/" . $page . ".php";
-require_once ROOT_PATH . "../app/views/includes/foot.php";
+require_once INCLUDES_PATH . "head.php";
+require_once PAGES_PATH . "guest/" . $page . ".php";
+require_once INCLUDES_PATH . "foot.php";

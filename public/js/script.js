@@ -70,13 +70,6 @@ document.querySelectorAll('.next-button').forEach(button => {
         }
     });
 });
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const termsDiv = document.getElementById('terms'); 
-    if (validateCurrentPage(termsDiv)) {
-        console.log('Form submitted successfully!');
-    }
-});
 function validateCurrentPage(currentDiv) {
     const inputs = currentDiv.querySelectorAll('input, select');
     let isValid = true;
