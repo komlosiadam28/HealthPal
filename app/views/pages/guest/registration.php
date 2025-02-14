@@ -69,7 +69,6 @@
                             <option value="" selected disabled>Nem</option>
                             <option value="female">Nő</option>
                             <option value="male">Férfi</option>
-                            <option value="other">Egyéb</option>
                         </select>
                     </div>
                     <div class="dual_input_row">
@@ -99,7 +98,7 @@
                         <option value="">Napi aktivitási szint</option>
                         <option value="never">Kevés (pl. ülő munkát végzek)</option>
                         <option value="occasionally">Normál (pl. tanár vagyok)</option>
-                        <option value="regularly">Magas (pl napi szinten sportolok)</option>
+                        <option value="regularly">Magas (pl. napi szinten sportolok)</option>
                     </select>
                     <label hidden for="goal">Mit szeretnél elérni?</label>
                     <select name="goal" id="goal" required>
@@ -111,7 +110,7 @@
                     <label hidden for="allergy">Van allergiád?</label>
                     <select name="allergy" id="allergy" required>
                         <option value="">Van allergiád?</option>
-                        <option value="yes">Majd az adatbázisból be kell tölteni dolgokat</option>
+                        <option value="yes">Van</option>
                         <option value="no">Nincs</option>
                     </select>
                     <div class="button-container">
@@ -145,7 +144,6 @@
                         <option value="">Van krónikus betegséged?</option>
                         <option value="yes">Igen</option>
                         <option value="no">Nem</option>
-                        <option value="under_treatment">Kezelés alatt állok</option>
                     </select>
                     <div class="button-container">
                         <button type="submit" class="next-button" data-next="summary">Összegzés</button>

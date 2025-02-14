@@ -16,11 +16,17 @@ const validators = {
         return value === password || "A jelszavak nem egyeznek";
     },
     birthday: (value) => {
+        if (value.trim() === "" || value.trim() === "Mikor születtél?") {
+            return "Ez a mező kötelező";
+        }
+        
         const birthDate = new Date(value);
         const today = new Date();
         const age = today.getFullYear() - birthDate.getFullYear();
+        
         return (age <= 120 && age >= 0) || "A megadott életkor nem lehet több 120 évnél";
     },
+    
     height: (value) => {
         const height = parseInt(value);
         return (height >= 40 && height <= 250) || "A magasság 40 és 250 cm között legyen";

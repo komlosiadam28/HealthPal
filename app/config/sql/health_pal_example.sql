@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: 127.0.0.1
--- Létrehozás ideje: 2025. Feb 12. 15:24
+-- Létrehozás ideje: 2025. Feb 14. 12:45
 -- Kiszolgáló verziója: 10.4.32-MariaDB
 -- PHP verzió: 8.2.12
 
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Adatbázis: `health_pal_example`
+-- Adatbázis: `health_pal`
 --
 
 -- --------------------------------------------------------
@@ -43,6 +43,15 @@ CREATE TABLE `activity` (
   `activity_activity` varchar(30) NOT NULL,
   `activity_value` smallint(5) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin2 COLLATE=latin2_hungarian_ci;
+
+--
+-- A tábla adatainak kiíratása `activity`
+--
+
+INSERT INTO `activity` (`activity_id`, `activity_activity`, `activity_value`) VALUES
+(1, 'Kevés', 1),
+(2, 'Normál', 2),
+(3, 'Magas', 3);
 
 -- --------------------------------------------------------
 
@@ -117,6 +126,14 @@ CREATE TABLE `gender` (
   `gender_gender` varchar(5) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin2 COLLATE=latin2_hungarian_ci;
 
+--
+-- A tábla adatainak kiíratása `gender`
+--
+
+INSERT INTO `gender` (`gender_id`, `gender_gender`) VALUES
+(1, 'Férfi'),
+(2, 'Nő');
+
 -- --------------------------------------------------------
 
 --
@@ -127,6 +144,15 @@ CREATE TABLE `goal` (
   `goal_id` tinyint(1) UNSIGNED NOT NULL,
   `goal_goal` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin2 COLLATE=latin2_hungarian_ci;
+
+--
+-- A tábla adatainak kiíratása `goal`
+--
+
+INSERT INTO `goal` (`goal_id`, `goal_goal`) VALUES
+(1, 'Fogyás'),
+(2, 'Csak nyomonkövetés'),
+(3, 'Tömegnövelés');
 
 -- --------------------------------------------------------
 
@@ -154,6 +180,11 @@ CREATE TABLE `user` (
   `user_birthday` date NOT NULL,
   `user_password` char(60) NOT NULL,
   `user_height` smallint(3) UNSIGNED NOT NULL,
+  `user_is_allergic` tinyint(1) UNSIGNED NOT NULL,
+  `user_is_allercit_to_medicines` tinyint(1) UNSIGNED NOT NULL,
+  `user_is_taking_medicine` tinyint(1) UNSIGNED NOT NULL,
+  `user_is_have_health_problem` tinyint(1) UNSIGNED NOT NULL,
+  `user_is_have_chronic_illness` tinyint(1) UNSIGNED NOT NULL,
   `user_is_doctor` tinyint(1) UNSIGNED NOT NULL,
   `gender_id` tinyint(1) UNSIGNED NOT NULL,
   `activity_id` tinyint(1) UNSIGNED NOT NULL
@@ -373,7 +404,7 @@ ALTER TABLE `active_ingredient`
 -- AUTO_INCREMENT a táblához `activity`
 --
 ALTER TABLE `activity`
-  MODIFY `activity_id` tinyint(1) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `activity_id` tinyint(1) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT a táblához `allergy`
@@ -409,13 +440,13 @@ ALTER TABLE `disease`
 -- AUTO_INCREMENT a táblához `gender`
 --
 ALTER TABLE `gender`
-  MODIFY `gender_id` tinyint(1) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `gender_id` tinyint(1) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT a táblához `goal`
 --
 ALTER TABLE `goal`
-  MODIFY `goal_id` tinyint(1) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `goal_id` tinyint(1) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT a táblához `medicine`
