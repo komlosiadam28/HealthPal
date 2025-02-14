@@ -11,6 +11,7 @@ try {
     define("ROOT_PATH", __DIR__ . DIRECTORY_SEPARATOR);
     define("CONFIG", parse_ini_file(ROOT_PATH . "../app/config/app.ini"));
     define("CONTROLLERS_PATH", __DIR__ . DIRECTORY_SEPARATOR . "../app/Controllers/");
+    define("MODEL_PATH", __DIR__ . DIRECTORY_SEPARATOR . "../app/Models/");
     define("LAYOUTS_PATH", __DIR__ . DIRECTORY_SEPARATOR . "../app/views/layouts/");
     define("INCLUDES_PATH", __DIR__ . DIRECTORY_SEPARATOR . "../app/views/includes/");
     define("PAGES_PATH", __DIR__ . DIRECTORY_SEPARATOR . "../app/views/pages/");
