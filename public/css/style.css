@@ -6,7 +6,7 @@ html, body {
     display: grid;
     place-items: center;
     background: rgb(219, 219, 219) url('../images/hp_hatter.png') no-repeat center center / contain;
-    font-family: 'Raleway', sans-serif;
+    font-family: Raleway Regular;
 }
 main {
     padding-top: 86px; 
@@ -34,7 +34,7 @@ main {
     margin: 5% 0 5%;
 }
 .reg-focim, .fulopke{
-    font-family: Reddit Sans Light;
+    font-family: Raleway Regular;
 }
 .reg_container {
     width: 70vw;
@@ -154,7 +154,7 @@ main {
 }
 
 .vastag {
-    font-family: Reddit Sans Black;
+    font-family: Raleway Regular;
 }
 .nagyon-vastag{
     font-family: Reddit Sans Extra Bold;
@@ -189,14 +189,14 @@ main {
     
     font-size: 1.2rem; 
     color: rgb(203, 203, 203); 
-    font-family: Reddit Sans Extra Light;
+    font-family: Raletway Regular;
     margin-top: 4px; 
 }
 
 
 .navbar-center {
     font-size: 2rem;
-    font-family: Reddit Sans Extra Light;
+    font-family: Raleway Regular;
     text-decoration: none;
     transition: color 0.3s ease;
 }
@@ -449,7 +449,7 @@ and (max-width : 374px)
     .mutatkozz{
         font-size: 1.3rem;
         align-self: center;
-        font-family: Reddit Sans Regular;
+        font-family: Raleway Regular;
         margin:3%;   
      }
     .reg-focim{
@@ -565,6 +565,9 @@ and (orientation : portrait)
 {
     body{
         background-size: 200%;
+    }
+    .dir_input{
+        min-width: 49%; 
     }
     .navbar-center{
         font-size: 1.7rem;
@@ -733,6 +736,9 @@ and (orientation : landscape)
     }
     .button-container {
         margin-top: 5%;
+    }
+    .dual_input_row{
+        min-width: 100%;
     }
 
 }

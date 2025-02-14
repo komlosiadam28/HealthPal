@@ -63,10 +63,10 @@
                     <div class="dual_input_row">
                         <label hidden for="birthday">Mikor születtél?</label>
                         <input type="text" id="birthday" name="birthday" class="dir_input" required
-                            placeholder="Mikor születtél?">
+                            value="Mikor születtél?">
                         <label hidden for="gender">Nem:</label>
                         <select name="gender" id="gender" class="dir_input" required>
-                            <option value="">Nem</option>
+                            <option value="" selected disabled>Nem</option>
                             <option value="female">Nő</option>
                             <option value="male">Férfi</option>
                             <option value="other">Egyéb</option>

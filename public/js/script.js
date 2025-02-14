@@ -16,7 +16,6 @@ const validators = {
         return value === password || "A jelszavak nem egyeznek";
     },
     birthday: (value) => {
-        if (!value) return true;
         const birthDate = new Date(value);
         const today = new Date();
         const age = today.getFullYear() - birthDate.getFullYear();
@@ -29,8 +28,12 @@ const validators = {
     weight: (value) => {
         const heightInput = document.getElementById('height');
         const heightValue = heightInput ? heightInput.value : null;
+
+        if(!heightValue) {
+            return "";
+        }
     
-        if (!heightValue || parseInt(heightValue) < 40 || parseInt(heightValue) > 250) {
+        if (parseInt(heightValue) < 40 || parseInt(heightValue) > 250) {
             return true;
         }
     
@@ -82,8 +85,13 @@ function validateCurrentPage(currentDiv) {
         if (validator) {
             const result = validator(input.value);
             if (result !== true) {
-                showError(input, result);
-                isValid = false;
+                // Csak akkor jelenítjük meg a hibát, ha a dátum nem üres és nem is hibás
+                if (input.id === 'birthday' && input.value.trim() === '') {
+                    clearError(input);
+                } else {
+                    showError(input, result);
+                    isValid = false;
+                }
             } else {
                 clearError(input);
             }
@@ -194,7 +202,7 @@ function updateClock() {
     const minutes = now.getMinutes();
     const seconds = now.getSeconds();
 
-    const ampm = hours >= 12 ? 'Du.' : 'De.';
+    const ampm = hours >= 12 ? 'PM.' : 'AM.';
     hours = hours % 12;
     hours = hours ? hours : 12;
 
