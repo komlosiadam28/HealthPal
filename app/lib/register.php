@@ -1,15 +1,28 @@
 <?php
 require_once LIB_PATH . 'Database.php';
 require_once MODEL_PATH . 'UserModel.php';
+require_once MODEL_PATH . 'GenderModel.php';
+require_once MODEL_PATH . 'ActivityModel.php';
 
 $database = new Database();
 $user = new User();
+$genderModel = new Gender();
+$activityModel = new Activity();
 
 function error($message)
 {
     echo "<script type='text/javascript'>
         alert('$message');
-        window.location.href = '/regisztracio';
+        window.location.href = '/';
+        </script>";
+    exit();
+}
+
+function success()
+{
+    echo "<script type='text/javascript'>
+        alert('Sikeres regisztráció!');
+        window.location.href = '/bejelentkezes';
         </script>";
     exit();
 }
@@ -58,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             } else if ($weight != null && $weight != "" && $weight < 3 || $weight > 350) {
                 error('A súlynak 3 és 350 között kell lennie!');
             } else if ($exerciseFrequency != null && $exerciseFrequency != "" && $exerciseFrequency != "never" && $exerciseFrequency != "occasionally" && $exerciseFrequency != "regularly") {
-                error('Az edzés gyakorisága csak [soha/ritkán/rendszeresen] lehet!');
+                error('Az edzés gyakorisága csak [kevés/ormál/magas] lehet!');
             } else if ($goal != null && $goal != "" && $goal != "lose" && $goal != "monitoring" && $goal != "gain_weight") {
                 error('A cél csak [fogyni/figyelni/hízni] lehet!');
             } else if ($allergy != null && $allergy != "" && $allergy != "yes" && $allergy != "no") {
@@ -83,12 +96,28 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 } else if (!$user->isEmailUniqueByEmail($email)) {
                     error('Az email cím már foglalt!');
                 } else {
-                    $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
-                    $username = iconv("UTF-8", "ISO-8859-2//TRANSLIT", $username);
-                    if ($user->registerUser($username, $email, $birthday, $hashedPassword, $height, $allergy, $medAllergies, $medications, $healthConditions, $chronicDisease, 0, 1, 1)) {
-                        echo "ok";
+                    $genderId = $genderModel->getGenderIdByName($gender == "male" ? "Férfi" : "Nő");
+                    $activityId = $activityModel->getActivityIdByName($exerciseFrequency == "never" ? "Kevés" : ($exerciseFrequency == "occasionally" ? "Normál" : "Magas"));
+
+                    if ($genderId == -1) {
+                        error('Hiba történt a nem meghatározása során!');
+                    } else if ($activityId == -1) {
+                        error('Hiba történt az aktivitás meghatározása során!');
                     } else {
-                        error('Hiba történt a regisztráció során!');
+                        $allergy = ($_POST['allergy'] == "yes") ? 1 : 0;
+                        $medAllergies = ($_POST['medAllergies'] == "yes") ? 1 : ($_POST['medAllergies'] == "not_sure" ? 2 : 0);
+                        $medications = ($_POST['medications'] == "yes") ? 1 : ($_POST['medications'] == "occasionally" ? 2 : 0);
+                        $healthConditions = ($_POST['healthConditions'] == "yes") ? 1 : ($_POST['healthConditions'] == "previously" ? 2 : 0);
+                        $chronicDisease = ($_POST['chronicDisease'] == "yes") ? 1 : 0;
+                        $terms = ($_POST['terms'] == "on") ? 1 : 0;
+                        $data_protection = ($_POST['data_protection'] == "on") ? 1 : 0;
+                        $newsletter = ($_POST['newsletter'] == "on") ? 1 : 0;
+                        $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
+                        if ($user->registerUser($username, $email, $birthday, $hashedPassword, $height, $allergy, $medAllergies, $medications, $healthConditions, $chronicDisease, 0, $genderId, $activityId)) {
+                            success();
+                        } else {
+                            error('Hiba történt a regisztráció során!');
+                        }
                     }
                 }
             }

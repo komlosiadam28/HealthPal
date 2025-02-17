@@ -57,6 +57,5 @@ function handleControllerMethod($controllerName, $method)
 
 function send404Response($message)
 {
-    http_response_code(404);
-    echo "404 - " . $message;
+    header("Location: /");
 }

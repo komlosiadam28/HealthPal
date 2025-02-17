@@ -50,7 +50,6 @@ class User {
             $genderId, 
             $activityId
         ];
-        
     
         try {
             $this->db->query($query, $params);
