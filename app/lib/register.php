@@ -3,11 +3,13 @@ require_once LIB_PATH . 'Database.php';
 require_once MODEL_PATH . 'UserModel.php';
 require_once MODEL_PATH . 'GenderModel.php';
 require_once MODEL_PATH . 'ActivityModel.php';
+require_once MODEL_PATH . 'GoalModel.php';
 
 $database = new Database();
 $user = new User();
 $genderModel = new Gender();
 $activityModel = new Activity();
+$goalModel = new Goal();
 
 function error($message)
 {
@@ -98,11 +100,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 } else {
                     $genderId = $genderModel->getGenderIdByName($gender == "male" ? "Férfi" : "Nő");
                     $activityId = $activityModel->getActivityIdByName($exerciseFrequency == "never" ? "Kevés" : ($exerciseFrequency == "occasionally" ? "Normál" : "Magas"));
+                    $goalId = $goalModel->getGoalIdByName($goal == "lose" ? "Fogyás" : ($goal == "monitoring" ? "Csak nyomonkövetés" : "Tömegnövelés"));
 
                     if ($genderId == -1) {
                         error('Hiba történt a nem meghatározása során!');
                     } else if ($activityId == -1) {
                         error('Hiba történt az aktivitás meghatározása során!');
+                    } else if($goalId == -1) {
+                        //error('Hiba történt a cél meghatározása során!');
                     } else {
                         $allergy = ($_POST['allergy'] == "yes") ? 1 : 0;
                         $medAllergies = ($_POST['medAllergies'] == "yes") ? 1 : ($_POST['medAllergies'] == "not_sure" ? 2 : 0);
@@ -113,10 +118,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         $data_protection = ($_POST['data_protection'] == "on") ? 1 : 0;
                         $newsletter = ($_POST['newsletter'] == "on") ? 1 : 0;
                         $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
-                        if ($user->registerUser($username, $email, $birthday, $hashedPassword, $height, $allergy, $medAllergies, $medications, $healthConditions, $chronicDisease, 0, $genderId, $activityId)) {
+                        if ($user->registerUser($username, $email, $birthday, $hashedPassword, $height, $allergy, $medAllergies, $medications, $healthConditions, $chronicDisease, 0, $genderId, $activityId, $weight, $goalId)) {
                             success();
                         } else {
-                            error('Hiba történt a regisztráció során!');
+                            //error('Hiba történt a regisztráció során!');
                         }
                     }
                 }
