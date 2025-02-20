@@ -5,127 +5,292 @@ require_once MODEL_PATH . 'GenderModel.php';
 require_once MODEL_PATH . 'ActivityModel.php';
 require_once MODEL_PATH . 'GoalModel.php';
 
-$database = new Database();
-$user = new User();
-$genderModel = new Gender();
-$activityModel = new Activity();
-$goalModel = new Goal();
+class RegistrationHandler {
+    private Database $database;
+    private User $userModel;
+    private Gender $genderModel;
+    private Activity $activityModel;
+    private Goal $goalModel;
+    
+    private const USERNAME_MIN_LENGTH = 3;
+    private const USERNAME_MAX_LENGTH = 255;
+    private const EMAIL_MIN_LENGTH = 5;
+    private const EMAIL_MAX_LENGTH = 320;
+    private const PASSWORD_MIN_LENGTH = 8;
+    private const PASSWORD_MAX_LENGTH = 255;
+    private const HEIGHT_MIN = 40;
+    private const HEIGHT_MAX = 250;
+    private const WEIGHT_MIN = 3;
+    private const WEIGHT_MAX = 350;
+    private const MAX_AGE_YEARS = 100;
+    
+    private const VALID_GENDERS = ['male', 'female'];
+    private const VALID_ACTIVITY_LEVELS = ['never', 'occasionally', 'regularly'];
+    private const VALID_GOALS = ['lose', 'monitoring', 'gain_weight'];
+    private const VALID_YES_NO = ['yes', 'no'];
+    private const VALID_MED_ALLERGIES = ['yes', 'no', 'not_sure'];
+    private const VALID_MEDICATIONS = ['yes', 'no', 'occasionally'];
+    private const VALID_HEALTH_CONDITIONS = ['yes', 'no', 'previously'];
+    
+    private array $formData = [];
+    private array $validationErrors = [];
+    
+    public function __construct() {
+        $this->database = new Database();
+        $this->userModel = new User();
+        $this->genderModel = new Gender();
+        $this->activityModel = new Activity();
+        $this->goalModel = new Goal();
+    }
 
-function error($message)
-{
-    echo "<script type='text/javascript'>
-        alert('$message');
-        window.location.href = '/';
-        </script>";
-    exit();
-}
+    public function processRegistration(): void {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            return;
+        }
+        
+        $this->collectFormData();
+        
+        if (empty($this->formData)) {
+            $this->showError('Kérjük töltsd ki az összes mezőt!');
+            return;
+        }
+        
+        $this->validateFormData();
+        
+        if (!empty($this->validationErrors)) {
+            $this->showError($this->validationErrors[0]);
+            return;
+        }
+        
+        $this->registerUser();
+    }
 
-function success()
-{
-    echo "<script type='text/javascript'>
-        alert('Sikeres regisztráció!');
-        window.location.href = '/bejelentkezes';
-        </script>";
-    exit();
-}
+    private function collectFormData(): void {
+        $requiredFields = [
+            'username', 'email', 'birthday', 'gender', 'password', 
+            'passwordConfirmation', 'height', 'weight', 'exerciseFrequency', 
+            'goal', 'allergy', 'medAllergies', 'medications', 
+            'healthConditions', 'chronicDisease', 'terms', 'data_protection'
+        ];
+        
+        foreach ($requiredFields as $field) {
+            if (!isset($_POST[$field]) || (is_string($_POST[$field]) && trim($_POST[$field]) === '')) {
+                return;
+            }
+            $this->formData[$field] = is_string($_POST[$field]) ? trim($_POST[$field]) : $_POST[$field];
+        }
+ 
+        $this->formData['newsletter'] = $_POST['newsletter'] ?? '';
+    }
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (isset($_POST['username']) && isset($_POST['email']) && isset($_POST['birthday']) && isset($_POST['gender']) && isset($_POST['password']) && isset($_POST['passwordConfirmation']) && isset($_POST['height']) && isset($_POST['weight']) && isset($_POST['exerciseFrequency']) && isset($_POST['goal']) && isset($_POST['allergy']) && isset($_POST['medAllergies']) && isset($_POST['medications']) && isset($_POST['healthConditions']) && isset($_POST['chronicDisease']) && isset($_POST['terms']) && isset($_POST['data_protection'])) {
-        $username = $_POST['username'];
-        $email = $_POST['email'];
-        $birthday = $_POST['birthday'];
-        $gender = $_POST['gender'];
-        $password = $_POST['password'];
-        $passwordConfirmation = $_POST['passwordConfirmation'];
-        $height = $_POST['height'];
-        $weight = $_POST['weight'];
-        $exerciseFrequency = $_POST['exerciseFrequency'];
-        $goal = $_POST['goal'];
-        $allergy = $_POST['allergy'];
-        $medAllergies = $_POST['medAllergies'];
-        $medications = $_POST['medications'];
-        $healthConditions = $_POST['healthConditions'];
-        $chronicDisease = $_POST['chronicDisease'];
-        $terms = $_POST['terms'];
-        $data_protection = $_POST['data_protection'];
-        $newsletter = $_POST['newsletter'];
+    private function validateFormData(): void {
+        $this->validateUsername();
+        $this->validateEmail();
+        $this->validateBirthday();
+        $this->validateGender();
+        $this->validatePassword();
+        $this->validateHeight();
+        $this->validateWeight();
+        $this->validateExerciseFrequency();
+        $this->validateGoal();
+        $this->validateEnum('allergy', self::VALID_YES_NO, 'Az ételallergia csak [igen/nem] lehet!');
+        $this->validateEnum('medAllergies', self::VALID_MED_ALLERGIES, 'Az orvosságallergia csak [igen/nem/nem tudom] lehet!');
+        $this->validateEnum('medications', self::VALID_MEDICATIONS, 'A gyógyszerek csak [igen/nem/ritkán] lehetnek!');
+        $this->validateEnum('healthConditions', self::VALID_HEALTH_CONDITIONS, 'Az egészségi állapot csak [igen/nem/korábban] lehet!');
+        $this->validateEnum('chronicDisease', self::VALID_YES_NO, 'A krónikus betegség csak [igen/nem] lehet!');
+        $this->validateTerms();
+    }
 
-        if ($username != null && $username != "" && strlen($username) < 3 || strlen($username) > 255) {
-            error('A felhasználónévnek 3 és 255 karakter között kell lennie!');
-        } else if ($email != null && $email != "" && strlen($email) < 5 || strlen($email) > 320 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            error('Az email címnek valós email címnek kell lennie!');
-        } else if ($birthday != null && $birthday != "") {
+    private function validateUsername(): void {
+        $username = $this->formData['username'];
+        if (strlen($username) < self::USERNAME_MIN_LENGTH || strlen($username) > self::USERNAME_MAX_LENGTH) {
+            $this->validationErrors[] = 'A felhasználónévnek 3 és 255 karakter között kell lennie!';
+        }
+    }
+
+    private function validateEmail(): void {
+        $email = $this->formData['email'];
+        if (strlen($email) < self::EMAIL_MIN_LENGTH || 
+            strlen($email) > self::EMAIL_MAX_LENGTH || 
+            !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $this->validationErrors[] = 'Az email címnek valós email címnek kell lennie!';
+        } else if (!$this->userModel->isEmailUniqueByEmail($email)) {
+            $this->validationErrors[] = 'Az email cím már foglalt!';
+        }
+    }
+
+    private function validateBirthday(): void {
+        $birthday = $this->formData['birthday'];
+        
+        try {
             $birthdayDate = new DateTime($birthday);
             $today = new DateTime();
             $minDate = clone $today;
-            $minDate->modify('-100 years');
-
+            $minDate->modify('-' . self::MAX_AGE_YEARS . ' years');
+            
             if ($birthdayDate > $today || $birthdayDate < $minDate) {
-                error('A születési dátumnak nem lehet a jövőben vagy 100 évvel ezelőtt!');
-            } else if ($gender != null && $gender != "" && $gender != "male" && $gender != "female") {
-                error('A nem csak [férfi/nő] lehet!');
-            } else if ($password != null && $password != "" && strlen($password) < 8 || strlen($password) > 255) {
-                error('A jelszónak legalább 8 karakter hosszúnak és maximum 255 karakter hosszúnak kell lennie!');
-            } else if ($passwordConfirmation != null && $passwordConfirmation != "" && (strlen($passwordConfirmation) < 8 || strlen($passwordConfirmation) > 255)) {
-                error('A jelszónak legalább 8 karakter hosszúnak és maximum 255 karakter hosszúnak kell lennie!');
-            } else if ($height != null && $height != "" && $height < 40 || $height > 250) {
-                error('A magasságnak 40 és 250 között kell lennie!');
-            } else if ($weight != null && $weight != "" && $weight < 3 || $weight > 350) {
-                error('A súlynak 3 és 350 között kell lennie!');
-            } else if ($exerciseFrequency != null && $exerciseFrequency != "" && $exerciseFrequency != "never" && $exerciseFrequency != "occasionally" && $exerciseFrequency != "regularly") {
-                error('Az edzés gyakorisága csak [kevés/ormál/magas] lehet!');
-            } else if ($goal != null && $goal != "" && $goal != "lose" && $goal != "monitoring" && $goal != "gain_weight") {
-                error('A cél csak [fogyni/figyelni/hízni] lehet!');
-            } else if ($allergy != null && $allergy != "" && $allergy != "yes" && $allergy != "no") {
-                error('Az ételallergia csak [igen/nem] lehet!');
-            } else if ($medAllergies != null && $medAllergies != "" && $medAllergies != "yes" && $medAllergies != "no" && $medAllergies != "not_sure") {
-                error('Az orvosságallergia csak [igen/nem/nem tudom] lehet!');
-            } else if ($medications != null && $medications != "" && $medications != "yes" && $medications != "no" && $medications != "occasionally") {
-                error('A gyógyszerek csak [igen/nem/ritkán] lehetnek!');
-            } else if ($healthConditions != null && $healthConditions != "" && $healthConditions != "yes" && $healthConditions != "no" && $healthConditions != "previously") {
-                error('Az egészségi állapot csak [igen/nem/korábban] lehet!');
-            } else if ($chronicDisease != null && $chronicDisease != "" && $chronicDisease != "yes" && $chronicDisease != "no") {
-                error('A krónikus betegség csak [igen/nem] lehet!');
-            } else if ($terms != "on") {
-                error('Kérjük elfogadja a szolgáltatásokat!');
-            } else if ($data_protection != "on") {
-                error('Kérjük fogadja el az adatvédelmi irányelveket!');
-            } else {
-                if ($password != $passwordConfirmation) {
-                    error('A jelszavak nem egyeznek!');
-                } else if (!$user->isEmailUniqueByEmail($email)) {
-                    error('Az email cím már foglalt!');
-                } else {
-                    $genderId = $genderModel->getGenderIdByName($gender == "male" ? "Férfi" : "Nő");
-                    $activityId = $activityModel->getActivityIdByName($exerciseFrequency == "never" ? "Kevés" : ($exerciseFrequency == "occasionally" ? "Normál" : "Magas"));
-                    $goalId = $goalModel->getGoalIdByName($goal == "lose" ? "Fogyás" : ($goal == "monitoring" ? "Csak nyomonkövetés" : "Tömegnövelés"));
-
-                    if ($genderId == -1) {
-                        error('Hiba történt a nem meghatározása során!');
-                    } else if ($activityId == -1) {
-                        error('Hiba történt az aktivitás meghatározása során!');
-                    } else if($goalId == -1) {
-                        error('Hiba történt a cél meghatározása során!');
-                    } else {
-                        $allergy = ($_POST['allergy'] == "yes") ? 1 : 0;
-                        $medAllergies = ($_POST['medAllergies'] == "yes") ? 1 : ($_POST['medAllergies'] == "not_sure" ? 2 : 0);
-                        $medications = ($_POST['medications'] == "yes") ? 1 : ($_POST['medications'] == "occasionally" ? 2 : 0);
-                        $healthConditions = ($_POST['healthConditions'] == "yes") ? 1 : ($_POST['healthConditions'] == "previously" ? 2 : 0);
-                        $chronicDisease = ($_POST['chronicDisease'] == "yes") ? 1 : 0;
-                        $terms = ($_POST['terms'] == "on") ? 1 : 0;
-                        $data_protection = ($_POST['data_protection'] == "on") ? 1 : 0;
-                        $newsletter = ($_POST['newsletter'] == "on") ? 1 : 0;
-                        $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
-                        if ($user->registerUser($username, $email, $birthday, $hashedPassword, $height, $allergy, $medAllergies, $medications, $healthConditions, $chronicDisease, 0, $genderId, $activityId, $weight, $goalId)) {
-                            success();
-                        } else {
-                            error('Hiba történt a regisztráció során!');
-                        }
-                    }
-                }
+                $this->validationErrors[] = 'A születési dátumnak nem lehet a jövőben vagy 100 évvel ezelőtt!';
             }
-        } else {
-            error('Kérjük töltsd ki az összes mezőt!');
+        } catch (Exception $e) {
+            $this->validationErrors[] = 'Érvénytelen dátumformátum!';
         }
     }
+
+    private function validateGender(): void {
+        $this->validateEnum('gender', self::VALID_GENDERS, 'A nem csak [férfi/nő] lehet!');
+    }
+
+    private function validatePassword(): void {
+        $password = $this->formData['password'];
+        $passwordConfirmation = $this->formData['passwordConfirmation'];
+        
+        if (strlen($password) < self::PASSWORD_MIN_LENGTH || strlen($password) > self::PASSWORD_MAX_LENGTH) {
+            $this->validationErrors[] = 'A jelszónak legalább 8 karakter hosszúnak és maximum 255 karakter hosszúnak kell lennie!';
+            return;
+        }
+        
+        if ($password !== $passwordConfirmation) {
+            $this->validationErrors[] = 'A jelszavak nem egyeznek!';
+        }
+    }
+    
+    private function validateHeight(): void {
+        $height = (int)$this->formData['height'];
+        if ($height < self::HEIGHT_MIN || $height > self::HEIGHT_MAX) {
+            $this->validationErrors[] = 'A magasságnak 40 és 250 között kell lennie!';
+        }
+    }
+
+    private function validateWeight(): void {
+        $weight = (int)$this->formData['weight'];
+        if ($weight < self::WEIGHT_MIN || $weight > self::WEIGHT_MAX) {
+            $this->validationErrors[] = 'A súlynak 3 és 350 között kell lennie!';
+        }
+    }
+
+    private function validateExerciseFrequency(): void {
+        $this->validateEnum('exerciseFrequency', self::VALID_ACTIVITY_LEVELS, 'Az edzés gyakorisága csak [kevés/ormál/magas] lehet!');
+    }
+
+    private function validateGoal(): void {
+        $this->validateEnum('goal', self::VALID_GOALS, 'A cél csak [fogyni/figyelni/hízni] lehet!');
+    }
+    
+    private function validateEnum(string $field, array $allowedValues, string $errorMessage): void {
+        if (!in_array($this->formData[$field], $allowedValues, true)) {
+            $this->validationErrors[] = $errorMessage;
+        }
+    }
+    
+    private function validateTerms(): void {
+        if ($this->formData['terms'] !== 'on') {
+            $this->validationErrors[] = 'Kérjük elfogadja a szolgáltatásokat!';
+        }
+        if ($this->formData['data_protection'] !== 'on') {
+            $this->validationErrors[] = 'Kérjük fogadja el az adatvédelmi irányelveket!';
+        }
+    }
+    
+    private function registerUser(): void {
+        // Map enum values to database values
+        $genderMapping = [
+            'male' => 'Férfi',
+            'female' => 'Nő'
+        ];
+        
+        $activityMapping = [
+            'never' => 'Kevés',
+            'occasionally' => 'Normál',
+            'regularly' => 'Magas'
+        ];
+        
+        $goalMapping = [
+            'lose' => 'Fogyás',
+            'monitoring' => 'Csak nyomonkövetés',
+            'gain_weight' => 'Tömegnövelés'
+        ];
+
+        $genderId = $this->genderModel->getGenderIdByName($genderMapping[$this->formData['gender']]);
+        $activityId = $this->activityModel->getActivityIdByName($activityMapping[$this->formData['exerciseFrequency']]);
+        $goalId = $this->goalModel->getGoalIdByName($goalMapping[$this->formData['goal']]);
+
+        if ($genderId === -1) {
+            $this->showError('Hiba történt a nem meghatározása során!');
+            return;
+        }
+        
+        if ($activityId === -1) {
+            $this->showError('Hiba történt az aktivitás meghatározása során!');
+            return;
+        }
+        
+        if ($goalId === -1) {
+            $this->showError('Hiba történt a cél meghatározása során!');
+            return;
+        }
+        
+        $userData = [
+            'username' => $this->formData['username'],
+            'email' => $this->formData['email'],
+            'birthday' => $this->formData['birthday'],
+            'password' => password_hash($this->formData['password'], PASSWORD_BCRYPT),
+            'height' => (int)$this->formData['height'],
+            'weight' => (int)$this->formData['weight'],
+            'allergy' => $this->formData['allergy'] === 'yes' ? 1 : 0,
+            'medAllergies' => $this->getBooleanValue($this->formData['medAllergies'], ['yes' => 1, 'not_sure' => 2, 'no' => 0]),
+            'medications' => $this->getBooleanValue($this->formData['medications'], ['yes' => 1, 'occasionally' => 2, 'no' => 0]),
+            'healthConditions' => $this->getBooleanValue($this->formData['healthConditions'], ['yes' => 1, 'previously' => 2, 'no' => 0]),
+            'chronicDisease' => $this->formData['chronicDisease'] === 'yes' ? 1 : 0,
+            'is_admin' => 0,
+            'genderId' => $genderId,
+            'activityId' => $activityId,
+            'goalId' => $goalId,
+            'newsletter' => isset($this->formData['newsletter']) && $this->formData['newsletter'] === 'on' ? 1 : 0
+        ];
+
+        if ($this->userModel->registerUser(
+            $userData['username'],
+            $userData['email'],
+            $userData['birthday'],
+            $userData['password'],
+            $userData['height'],
+            $userData['allergy'],
+            $userData['medAllergies'],
+            $userData['medications'],
+            $userData['healthConditions'],
+            $userData['chronicDisease'],
+            $userData['is_admin'],
+            $userData['genderId'],
+            $userData['activityId'],
+            $userData['weight'],
+            $userData['goalId']
+        )) {
+            $this->showSuccess();
+        } else {
+            $this->showError('Hiba történt a regisztráció során!');
+        }
+    }
+
+    private function getBooleanValue(string $value, array $mapping): int {
+        return $mapping[$value] ?? 0;
+    }
+
+    private function showError(string $message): void {
+        echo "<script type='text/javascript'>
+            alert('$message');
+            window.location.href = '/';
+            </script>";
+        exit();
+    }
+    
+    private function showSuccess(): void {
+        echo "<script type='text/javascript'>
+            alert('Sikeres regisztráció!');
+            window.location.href = '/bejelentkezes';
+            </script>";
+        exit();
+    }
 }
+
+$handler = new RegistrationHandler();
+$handler->processRegistration();
