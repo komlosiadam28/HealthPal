@@ -1,5 +1,6 @@
 <?php
-class User {
+class User
+{
     private $db;
     private $userId;
     private $userName;
@@ -16,11 +17,13 @@ class User {
     private $genderId;
     private $activityId;
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->db = new Database();
     }
 
-    public function isEmailUniqueByEmail($email) {
+    public function isEmailUniqueByEmail($email)
+    {
         $query = "SELECT user_id FROM " . DB_PREFIX . "user WHERE user_email = ?";
         $params = [$email];
         $stmt = $this->db->query($query, $params);
@@ -30,40 +33,41 @@ class User {
         return true;
     }
 
-    public function getUserIdByEmail($email) {
+    public function getUserIdByEmail($email)
+    {
         $query = "SELECT user_id FROM " . DB_PREFIX . "user WHERE user_email = ?";
         $params = [$email];
         $stmt = $this->db->query($query, $params);
-        
+
         if ($stmt->num_rows > 0) {
             $row = $stmt->fetch_assoc();
             return $row['user_id'];
         }
         return -1;
     }
-    
 
-    public function registerUser($userName, $userEmail, $userPassword, $userBirthday, $userHeight, $userIsAllergic, $userIsAllergicToMedicines, $userIsTakingMedicine, $userIsHaveHealthProblem, $userIsHaveChronicIllness, $userIsDoctor, $genderId, $activityId, $userWeight, $goalId) {
+    public function registerUser($userName, $userEmail, $userPassword, $userBirthday, $userHeight, $userIsAllergic, $userIsAllergicToMedicines, $userIsTakingMedicine, $userIsHaveHealthProblem, $userIsHaveChronicIllness, $userIsDoctor, $genderId, $activityId, $userWeight, $goalId)
+    {
         $query = "INSERT INTO " . DB_PREFIX . "user 
           (user_name, user_email, user_birthday, user_password, user_height, user_is_allergic, user_is_allergic_to_medicines, user_is_taking_medicine, user_is_have_health_problem, user_is_have_chronic_illness, user_is_doctor, gender_id, activity_id)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-    
+
         $params = [
-            $userName, 
-            $userEmail, 
-            $userPassword, 
-            $userBirthday, 
-            $userHeight, 
-            $userIsAllergic, 
-            $userIsAllergicToMedicines, 
-            $userIsTakingMedicine, 
-            $userIsHaveHealthProblem, 
-            $userIsHaveChronicIllness, 
-            $userIsDoctor, 
-            $genderId, 
+            $userName,
+            $userEmail,
+            $userPassword,
+            $userBirthday,
+            $userHeight,
+            $userIsAllergic,
+            $userIsAllergicToMedicines,
+            $userIsTakingMedicine,
+            $userIsHaveHealthProblem,
+            $userIsHaveChronicIllness,
+            $userIsDoctor,
+            $genderId,
             $activityId,
         ];
-    
+
         try {
             $this->db->query($query, $params);
 

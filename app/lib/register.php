@@ -30,7 +30,7 @@ function success()
 }
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    if (isset($_POST['username']) && isset($_POST['email']) && isset($_POST['birthday']) && isset($_POST['gender']) && isset($_POST['password']) && isset($_POST['passwordConfirmation']) && isset($_POST['height']) && isset($_POST['weight']) && isset($_POST['exerciseFrequency']) && isset($_POST['goal']) && isset($_POST['allergy']) && isset($_POST['medAllergies']) && isset($_POST['medications']) && isset($_POST['healthConditions']) && isset($_POST['chronicDisease']) && isset($_POST['terms']) && isset($_POST['data_protection']) && isset($_POST['newsletter'])) {
+    if (isset($_POST['username']) && isset($_POST['email']) && isset($_POST['birthday']) && isset($_POST['gender']) && isset($_POST['password']) && isset($_POST['passwordConfirmation']) && isset($_POST['height']) && isset($_POST['weight']) && isset($_POST['exerciseFrequency']) && isset($_POST['goal']) && isset($_POST['allergy']) && isset($_POST['medAllergies']) && isset($_POST['medications']) && isset($_POST['healthConditions']) && isset($_POST['chronicDisease']) && isset($_POST['terms']) && isset($_POST['data_protection'])) {
         $username = $_POST['username'];
         $email = $_POST['email'];
         $birthday = $_POST['birthday'];
@@ -90,8 +90,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 error('Kérjük elfogadja a szolgáltatásokat!');
             } else if ($data_protection != "on") {
                 error('Kérjük fogadja el az adatvédelmi irányelveket!');
-            } else if ($newsletter != "on") {
-                error('Kérjük iratkozzon fel a hírlevélre!');
             } else {
                 if ($password != $passwordConfirmation) {
                     error('A jelszavak nem egyeznek!');
@@ -107,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     } else if ($activityId == -1) {
                         error('Hiba történt az aktivitás meghatározása során!');
                     } else if($goalId == -1) {
-                        //error('Hiba történt a cél meghatározása során!');
+                        error('Hiba történt a cél meghatározása során!');
                     } else {
                         $allergy = ($_POST['allergy'] == "yes") ? 1 : 0;
                         $medAllergies = ($_POST['medAllergies'] == "yes") ? 1 : ($_POST['medAllergies'] == "not_sure" ? 2 : 0);
@@ -121,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         if ($user->registerUser($username, $email, $birthday, $hashedPassword, $height, $allergy, $medAllergies, $medications, $healthConditions, $chronicDisease, 0, $genderId, $activityId, $weight, $goalId)) {
                             success();
                         } else {
-                            //error('Hiba történt a regisztráció során!');
+                            error('Hiba történt a regisztráció során!');
                         }
                     }
                 }

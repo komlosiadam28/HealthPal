@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Gép: 127.0.0.1
--- Létrehozás ideje: 2025. Feb 14. 12:45
--- Kiszolgáló verziója: 10.4.32-MariaDB
--- PHP verzió: 8.2.12
+-- Gép: localhost
+-- Létrehozás ideje: 2025. Feb 20. 10:05
+-- Kiszolgáló verziója: 10.4.28-MariaDB
+-- PHP verzió: 8.2.4
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -181,7 +181,7 @@ CREATE TABLE `user` (
   `user_password` char(60) NOT NULL,
   `user_height` smallint(3) UNSIGNED NOT NULL,
   `user_is_allergic` tinyint(1) UNSIGNED NOT NULL,
-  `user_is_allercit_to_medicines` tinyint(1) UNSIGNED NOT NULL,
+  `user_is_allergic_to_medicines` tinyint(1) UNSIGNED NOT NULL,
   `user_is_taking_medicine` tinyint(1) UNSIGNED NOT NULL,
   `user_is_have_health_problem` tinyint(1) UNSIGNED NOT NULL,
   `user_is_have_chronic_illness` tinyint(1) UNSIGNED NOT NULL,
@@ -458,7 +458,7 @@ ALTER TABLE `medicine`
 -- AUTO_INCREMENT a táblához `user`
 --
 ALTER TABLE `user`
-  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT a táblához `user_allergy`
@@ -476,7 +476,7 @@ ALTER TABLE `user_disease`
 -- AUTO_INCREMENT a táblához `user_goal`
 --
 ALTER TABLE `user_goal`
-  MODIFY `user_goal_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `user_goal_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT a táblához `user_medicine`
@@ -488,7 +488,7 @@ ALTER TABLE `user_medicine`
 -- AUTO_INCREMENT a táblához `user_weight`
 --
 ALTER TABLE `user_weight`
-  MODIFY `user_weight_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `user_weight_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Megkötések a kiírt táblákhoz
@@ -517,8 +517,8 @@ ALTER TABLE `medicine`
 -- Megkötések a táblához `user`
 --
 ALTER TABLE `user`
-  ADD CONSTRAINT `user_ibfk_1` FOREIGN KEY (`gender_id`) REFERENCES `gender` (`gender_id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `user_ibfk_2` FOREIGN KEY (`activity_id`) REFERENCES `activity` (`activity_id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `user_ibfk_2` FOREIGN KEY (`activity_id`) REFERENCES `activity` (`activity_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `user_ibfk_3` FOREIGN KEY (`gender_id`) REFERENCES `gender` (`gender_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Megkötések a táblához `user_allergy`
