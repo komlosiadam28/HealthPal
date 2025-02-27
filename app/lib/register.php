@@ -190,9 +190,73 @@ class RegistrationHandler {
             $this->validationErrors[] = 'Kérjük fogadja el az adatvédelmi irányelveket!';
         }
     }
+
+    public function generateRandomSalt() {
+        $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        $salt = '';
+        for ($i = 0; $i < 64; $i++) {
+            $salt .= $characters[random_int(0, strlen($characters) - 1)];
+        }
+        return $salt;
+    }
+
+    public function register($userName, $userEmail, $userBirthday, $userPassword, $userHeight, $userIsAllergic, $userIsAllergicToMedicines, $userIsTakingMedicine, $userIsHaveHealthProblem, $userIsHaveChronicIllness, $userIsDoctor, $genderId, $activityId, $userWeight, $goalId)
+    {
+        $userPasswordSalt = $this->generateRandomSalt();
+
+        $query = "INSERT INTO " . DB_PREFIX . "user 
+          (user_name, user_email, user_birthday, user_password, user_password_salt, user_height, user_is_allergic, user_is_allergic_to_medicines, user_is_taking_medicine, user_is_have_health_problem, user_is_have_chronic_illness, user_is_doctor, gender_id, activity_id)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+        $params = [
+            $userName,
+            $userEmail,
+            $userBirthday,
+            $userPassword,
+            $userPasswordSalt,
+            $userHeight,
+            $userIsAllergic,
+            $userIsAllergicToMedicines,
+            $userIsTakingMedicine,
+            $userIsHaveHealthProblem,
+            $userIsHaveChronicIllness,
+            $userIsDoctor,
+            $genderId,
+            $activityId,
+        ];
+
+        try {
+            $this->database->query($query, $params);
+
+            $userId = $this->userModel->getUserIdByEmail($userEmail);
+            $date = (new DateTime('now', new DateTimeZone('UTC')))->format('Y-m-d');
+            $query2 = "INSERT INTO " . DB_PREFIX . "user_weight 
+              (user_weight_weight, user_weight_date, user_id)
+              VALUES (?, ?, ?)";
+            $params2 = [
+                $userWeight,
+                $date,
+                $userId,
+            ];
+            $this->database->query($query2, $params2);
+
+            $goalId = 1;
+            $query3 = "INSERT INTO " . DB_PREFIX . "user_goal 
+              (goal_id, user_id)
+              VALUES (?, ?)";
+            $params3 = [
+                $goalId,
+                $userId,
+            ];
+            $this->database->query($query3, $params3);
+            return true;
+        } catch (Exception $e) {
+            echo "Hiba: " . $e->getMessage();
+            return false;
+        }
+    }
     
     private function registerUser(): void {
-        // Map enum values to database values
         $genderMapping = [
             'male' => 'Férfi',
             'female' => 'Nő'
@@ -248,7 +312,7 @@ class RegistrationHandler {
             'newsletter' => isset($this->formData['newsletter']) && $this->formData['newsletter'] === 'on' ? 1 : 0
         ];
 
-        if ($this->userModel->registerUser(
+        if ($this->register(
             $userData['username'],
             $userData['email'],
             $userData['birthday'],

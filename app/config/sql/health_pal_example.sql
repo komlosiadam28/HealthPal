@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: localhost
--- Létrehozás ideje: 2025. Feb 20. 10:05
+-- Létrehozás ideje: 2025. Feb 27. 11:23
 -- Kiszolgáló verziója: 10.4.28-MariaDB
 -- PHP verzió: 8.2.4
 
@@ -179,6 +179,7 @@ CREATE TABLE `user` (
   `user_email` varchar(320) NOT NULL,
   `user_birthday` date NOT NULL,
   `user_password` char(60) NOT NULL,
+  `user_password_salt` char(64) NOT NULL,
   `user_height` smallint(3) UNSIGNED NOT NULL,
   `user_is_allergic` tinyint(1) UNSIGNED NOT NULL,
   `user_is_allergic_to_medicines` tinyint(1) UNSIGNED NOT NULL,
@@ -458,7 +459,7 @@ ALTER TABLE `medicine`
 -- AUTO_INCREMENT a táblához `user`
 --
 ALTER TABLE `user`
-  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT a táblához `user_allergy`
@@ -476,7 +477,7 @@ ALTER TABLE `user_disease`
 -- AUTO_INCREMENT a táblához `user_goal`
 --
 ALTER TABLE `user_goal`
-  MODIFY `user_goal_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `user_goal_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT a táblához `user_medicine`
@@ -488,7 +489,7 @@ ALTER TABLE `user_medicine`
 -- AUTO_INCREMENT a táblához `user_weight`
 --
 ALTER TABLE `user_weight`
-  MODIFY `user_weight_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `user_weight_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- Megkötések a kiírt táblákhoz
