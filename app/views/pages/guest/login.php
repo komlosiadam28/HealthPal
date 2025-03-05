@@ -12,7 +12,7 @@
                     <h1 class="text-3xl md:text-4xl font-bold text-[#0A2C25] mb-2">Bejelentkezés</h1>
                     <p class="text-gray-600 mb-8">Üdvözlünk újra! Jelentkezz be a fiókodba.</p>
                     
-                    <form class="space-y-6">
+                    <form class="space-y-6" action="/bejelentkez" method="POST">
                         <div>
                             <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email cím</label>
                             <div class="relative">

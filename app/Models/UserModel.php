@@ -33,6 +33,19 @@ class User
         return true;
     }
 
+    public function getUserByEmail($email)
+    {
+        $query = "SELECT * FROM " . DB_PREFIX . "user WHERE user_email = ?";
+        $params = [$email];
+        $stmt = $this->db->query($query, $params);
+
+        if ($stmt->num_rows > 0) {
+            $row = $stmt->fetch_assoc();
+            return $row;
+        }
+        return -1;
+    }
+
     public function getUserIdByEmail($email)
     {
         $query = "SELECT user_id FROM " . DB_PREFIX . "user WHERE user_email = ?";
