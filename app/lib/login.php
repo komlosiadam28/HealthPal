@@ -87,29 +87,11 @@ class LoginHandler {
         }
         
         if (!password_verify($password, $userDetails['user_password'])) {
-            $this->logFailedLoginAttempt($email);
             $this->showError('Érvénytelen bejelentkezési adatok!');
             return;
         }
 
         $this->startUserSession($userDetails);
-    }
-
-    private function logFailedLoginAttempt(string $email): void {
-        $query = "INSERT INTO " . DB_PREFIX . "login_attempts 
-                  (login_attempt_email, login_attempt_timestamp, login_attempt_ip) 
-                  VALUES (?, NOW(), ?)";
-        
-        $params = [
-            $email,
-            $_SERVER['REMOTE_ADDR']
-        ];
-        
-        try {
-            $this->database->query($query, $params);
-        } catch (Exception $e) {
-            error_log("Failed to log login attempt: " . $e->getMessage());
-        }
     }
 
     private function startUserSession(array $userDetails): void {
