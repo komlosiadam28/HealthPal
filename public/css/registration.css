@@ -1,0 +1,1050 @@
+@import url("font.css");
+
+html, body {
+    height: 100%;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(219, 219, 219) url('../images/hp_hatter.png') no-repeat center center / contain;
+    font-family: Raleway Regular;
+}
+main {
+    padding-top: 86px; 
+
+}
+::-webkit-scrollbar {
+    width: 7px;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #0a2c25c2, #166126c4); 
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #166126c3, #0a2c25c9); 
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-track, ::-webkit-scrollbar-thumb, .reg-form input,
+.reg-form select, .sub-nav-item {
+    border-radius: 10px;
+}
+
+.reg-focim {
+    font-size: 2vw;
+    margin: 5% 0 5%;
+}
+.reg-focim, .fulopke{
+    font-family: Raleway Regular;
+}
+.reg_container {
+    width: 70vw;
+    height: 70vh;
+    max-width: 1200px;
+    max-height: 900px;
+    background-color: rgba(255, 255, 255, 0.742);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+.reg_container, .right_section, .left_section, .reg-form, .button-container, .navbar, .navbar-container, .current-time, .navbar-right, .sub-navbar, .left-buttons, .checkbox-container{
+    display: flex;
+}
+.left_section, .navbar-container, .sub-navbar{
+    justify-content: space-between;
+}
+.left_section, .reg-form button, .navbar, .navbar-center, .nav-link, .sub-nav-item, .sub-nav-item::after{
+    color: white;
+}
+.left_section {
+    flex: 0 0 45%;
+    background-color: #0A2C25;
+    border-radius: 8px 40px 40px 8px;
+}
+.left-section, .sub-nav-item, .checkbox-container{
+    position: relative;
+}
+.left_section, .right_section, .reg-form, .current-time{
+    flex-direction: column;
+}
+.right_section {
+    flex: 0 0 55%;
+    text-align: center;
+}
+.right_section, .reg-form, .navbar, .navbar-container, .navbar-center, .sub-navbar, .checkbox-container{
+    align-items: center;
+}
+.reg-form {
+    width: 75%;
+}
+
+.reg-form input, .reg-form select{
+    margin-bottom: 20px;
+    border: 1px solid #166126;
+    font-size: 16px;
+    color: gray;
+    appearance: none;
+}
+.reg-form input, .reg-form select, .reg-form button{
+    transition: background-color 0.3s, transform 0.2s;
+}
+.reg-form select, .reg-form input::placeholder{
+    padding: 10px 10px;
+}
+
+.reg-form input::placeholder,
+.reg-form select::placeholder {
+    color: rgb(128, 128, 128);
+    padding-left: 10px;
+}
+
+.reg-form input:focus,
+.reg-form select:focus {
+    border-color: #256833;
+    background-color: #ffffff;
+    outline: none;
+    transform: translateX(-4px);
+}
+
+.button-container {
+    justify-content: flex-end;
+    margin-top: 10%;
+}
+.reg-form button, .checkbox-container, .checkbox-container input{
+    cursor: pointer;
+}
+.reg-form button {
+    width: auto;
+    padding: 13px;
+    background-color: #256833;
+    border: none;
+    border-radius: 15px;
+}
+.reg-form button, .checkbox-container{
+    font-size: 1rem;
+}
+.reg-form button:hover {
+    background-color: #143b1c;
+    transform: translateY(-2px);
+}
+
+.reg-form button:active {
+    transform: translateY(0);
+}
+
+.fulopke {
+    margin-left: 10%;
+    margin-right: 10%;
+    font-size: 1.8rem;
+}
+.fulop-kepe {
+    position: absolute; 
+    left: 5px; 
+    bottom: 0px; 
+    max-width: 70%; 
+    object-fit: contain; 
+    z-index: 1; 
+    display: none;
+}
+
+.mutatkozz {
+    align-self: flex-end;
+    text-align: right;
+    margin: 10% 5%;
+    font-size: 1.4rem;
+    font-family: Reddit Sans Black;
+}
+
+.vastag {
+    font-family: Raleway Regular;
+}
+.nagyon-vastag{
+    font-family: Reddit Sans Extra Bold;
+    text-shadow: 2px 0 #ffffff;
+    letter-spacing:2px;
+}
+.navbar, .sub-nav-item:hover::after, .button-container, .reg-form input,
+.reg-form select, html, body{
+    width: 100%;
+}
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 85px;
+    background-color: rgb(10, 44, 37);
+    z-index: 1000; 
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-container {
+    width: 80%;
+}
+#time {
+    
+    font-family: Reddit Sans Medium;
+    font-size: 1.8rem;
+}
+
+#am-pm {
+    
+    font-size: 1.2rem; 
+    color: rgb(203, 203, 203); 
+    font-family: Raletway Regular;
+    margin-top: 4px; 
+}
+
+
+.navbar-center {
+    font-size: 2rem;
+    font-family: Raleway Regular;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.navbar-center:hover {
+    color: #4CAF50;
+}
+
+.navbar-right {
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-size: 1.2rem;
+  
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #4CAF50;
+}
+
+.sub-navbar {
+    position: absolute;
+    top: 75px; 
+    min-width: fit-content;
+    width: 55vw; 
+    background-color: #1A5448;
+    padding: 10px 15px;
+    border-radius: 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1050; 
+}
+
+.left-buttons {
+    gap: 3vw;
+}
+
+.right-buttons {
+    margin-left: auto; 
+}
+
+.sub-nav-item {
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-family: Reddit Sans Extra Medium;
+    padding: 10px 15px;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.sub-nav-item:hover {
+    color: #4CAF50; 
+}
+
+.sub-nav-item::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px; 
+    transition: width 1.0s ease;
+}
+.dropdown{
+    display: none;
+}
+
+
+.content {
+    padding: 20px;
+    font-size: 1.1rem;
+}
+.progress-container {
+    width: 80%;
+    background-color: #f8f8f8;
+    border-radius: 20px;
+    margin: 20px 0;
+    margin-bottom: 10%;
+    border: 1px solid #12372f;
+}
+
+.progress-bar {
+    height: 20px;
+    width: 0;
+    background-color: #1A5448;
+    border-radius: 5px;
+    transition: width 2.0s;
+}
+
+.cb_cim{
+    margin-bottom: 30px;
+    font-size: 1.6rem;
+}
+
+.checkbox-group {
+    margin-top: 20px;
+    
+}
+
+.checkbox-container {
+    margin-bottom: 30px;
+    padding-left: 30px;
+}
+
+.checkbox-container input {
+    opacity: 0;
+    position: absolute;
+}
+
+.custom-checkbox {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 20px;
+    width: 20px;
+    background-color: #e6eef5;
+    border: 2px solid #256833;
+    border-radius: 4px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.checkbox-container input:checked + .custom-checkbox {
+    background-color: #166126;
+    border-color: #143b1c;
+}
+
+.checkbox-container input:checked + .custom-checkbox::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+
+.error-message {
+    color: #ff0000; 
+    font-size: 0.9rem; 
+    margin-bottom: 5px;
+    font-family: Reddit Sans Bold;
+}
+
+
+input + .error-message,
+select + .error-message {
+    margin-top: -10px; 
+}
+
+
+.error {
+    margin-top: 15px;
+}
+
+
+.error-message {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+@media only screen 
+and (max-width : 374px)
+{
+    body{
+        background-size: 300%;
+    }
+    #time{
+        font-size: 1.2rem;
+    }
+    #am-pm, .dropdown-menu a{
+        font-size: 1rem;
+    }
+
+    .navbar-center{
+        font-size: 1.7rem;
+    }
+    .sub-navbar {
+        display: none; 
+    }
+
+    .dropdown {
+        display: block; 
+    }
+
+    .dropdown-toggle {
+        display: block;
+        background-color: transparent;
+        font-size: 1.5rem;
+        border: none;
+        cursor: pointer;
+        padding: 0 10px;
+    }
+    .dropdown-toggle, .dropdown-menu a{
+        color: white;
+    }
+    .navbar-right {
+        display: flex; 
+        justify-content: flex-end;
+        gap: 0;
+    }
+    .nav-link {
+        display: none; 
+    }
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        background-color: rgba(10, 44, 37, 0.95);
+        padding: 10px 0;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        width: 200px;
+    }
+
+    .dropdown-menu a {
+        text-decoration: none;
+        padding: 10px 20px;
+        display: block;
+        transition: background-color 0.3s ease;
+    }
+    .dropdown-menu.show {
+        display: block;
+    }
+    .reg_container {
+        flex-direction: column; 
+        width: 90vw; 
+        height: auto;
+        padding: 20px; 
+    }
+    .fulopke{
+        display: none;
+    }
+    .mutatkozz{
+        font-size: 1.3rem;
+        align-self: center;
+        font-family: Raleway Regular;
+        margin:3%;   
+     }
+    .reg-focim{
+        font-size: 1.6rem;
+        
+    }
+    .left_section, .dropdown-menu{
+        border-radius: 10px;
+    }
+}
+
+
+@media only screen 
+and (min-width: 375px) 
+and (max-width: 767px) {
+
+    body{
+        background-size: 200%;
+    }
+    .sub-navbar {
+        display: none; 
+    }
+    #time{
+        font-size: 1.4rem;
+    }
+    #am-pm{
+        font-size: 1.2rem;
+    }
+
+    .dropdown {
+        display: block; 
+    }
+
+    .dropdown-toggle {
+        display: block;
+        background-color: transparent;
+        font-size: 1.5rem;
+        border: none;
+        cursor: pointer;
+        padding: 0 10px;
+    }
+    .dropdown-toggle, .dropdown-menu a{
+        color: white;
+    }
+    .navbar-right {
+        display: flex; 
+        justify-content: flex-end;
+        gap: 0;
+    }
+    .navbar-center{
+        font-size: 1.7rem;
+    }
+
+    .nav-link {
+        display: none; 
+    }
+
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        background-color: rgba(10, 44, 37, 0.95);
+        padding: 10px 0;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        width: 200px;
+    }
+
+    .dropdown-menu a {
+        text-decoration: none;
+        padding: 10px 20px;
+        display: block;
+        font-size: 1rem;
+        transition: background-color 0.3s ease;
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .reg_container {
+        flex-direction: column; 
+        width: 90vw; 
+        height: auto;
+        padding: 20px; 
+    }
+
+    .fulopke{
+        display: none;
+    }
+    .mutatkozz{
+        font-size: 1.3rem;
+        align-self: center;
+        font-family: Reddit Sans Regular;
+        margin:3%;
+    }
+    .reg-focim{
+        font-size: 1.6rem;
+        
+    }
+    .left_section, .dropdown-menu{
+        border-radius: 10px;
+
+    }
+
+}
+
+@media only screen 
+and (min-device-width : 768px) 
+and (max-device-width : 1024px) 
+and (orientation : portrait)
+{
+    body{
+        background-size: 200%;
+    }
+    .dir_input{
+        min-width: 49%; 
+    }
+    .navbar-center{
+        font-size: 1.7rem;
+    }
+    .sub-navbar {
+        display: none; 
+    }
+    
+    .dropdown {
+        display: block; 
+    }
+
+    .dropdown-toggle {
+        display: block;
+        background-color: transparent;
+        font-size: 1.5rem;
+        border: none;
+        cursor: pointer;
+        padding: 0 10px;
+    }
+
+    .navbar-right {
+        display: flex; 
+        justify-content: flex-end;
+        gap: 0;
+    }
+
+    .nav-link {
+        display: none; 
+    }
+    .dropdown-toggle, .dropdown-menu a{
+        color: white;
+    }
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        background-color: rgba(10, 44, 37, 0.95);
+        padding: 10px 0;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        width: 200px;
+    }
+
+    .dropdown-menu a {
+        text-decoration: none;
+        padding: 10px 20px;
+        display: block;
+        font-size: 1rem;
+        transition: background-color 0.3s ease;
+    }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+    .navbar-center{
+        font-size: 2rem;
+    }
+    .reg_container {
+        flex-direction: column; 
+        width: 90vw; 
+        height: 90vh;
+        padding: 20px; 
+    }
+    .reg-focim{
+        font-size: 2.2rem;
+    }
+    .fulopke{
+        
+        display: none
+    }
+    .mutatkozz{
+        font-size: 1.9rem;
+        align-self: center;
+        font-family: Reddit Sans Regular;
+        margin:2%;
+    }
+    .left_section, .dropdown-menu, .reg-form input,
+    .reg-form select{
+        border-radius: 10px;
+
+        flex: 0 0 10%;
+    }
+    .right_section{
+        flex: 0 0 90%;
+        
+    }
+    .button-container{
+        margin-top: 7%;
+    }
+    
+   
+    .reg-form input,
+    .reg-form select {
+        padding: 15px 0 15px 0px;
+        margin-bottom: 20px;
+        border: 2px solid #166126b8;
+        font-size: 1.5rem;
+    }
+    .reg-form button{
+        font-size: 1.4rem;
+
+    }
+    .progress-container{
+    margin-bottom: 7%;
+    }
+}
+
+
+
+
+@media only screen 
+and (min-device-width : 768px) 
+and (max-device-width : 1024px) 
+and (orientation : landscape)
+{   
+    .reg_container {
+        width: 90vw;
+        
+    }
+    .sub-navbar{
+        min-width: fit-content;
+        width: 75%;
+    }
+    #time{
+        font-size: 1.4rem;
+    }
+    #am-pm{
+        font-size: 1.2rem;
+    }
+    .navbar-center{
+        font-size: 1.6rem;
+        
+    }
+    .nav-link{
+        font-size: 1.1rem;
+    }
+    
+    .sub-nav-item{
+        font-size: 0.9rem;
+    }
+    .right_section{
+        overflow: scroll;
+    }
+
+    .progress-bar{
+        height: 8px;
+       
+    }
+    .reg-focim{
+        font-size: 1.6rem;
+        margin-bottom: 2%;
+    }
+    .fulopke{
+        font-size: 1.5rem;
+        margin-top: 20px;
+    }
+    .reg-form input,
+    .reg-form select {
+        padding: 10px 0 10px 0px;
+        margin-bottom: 20px;
+        border: 2px solid #166126b8;
+        border-radius: 10px;
+        font-size: 1.0rem;
+    }
+    .button-container {
+        margin-top: 5%;
+    }
+    .dual_input_row{
+        min-width: 100%;
+    }
+
+}
+
+
+@media only screen 
+and (min-width : 1025px) and (max-width: 1200px)
+and (orientation : landscape)
+{
+    .sub-navbar{
+        min-width: fit-content;
+        width: 65%;
+        padding: 10px 15px;
+     }
+     
+    .sub-nav-item{
+        font-size: 1rem;
+    }
+    .reg_container{
+        height: 100%;
+        
+    }
+    .right_section{
+        overflow: scroll;
+    }
+ 
+    
+}
+
+
+@media only screen and (min-width: 1201px) and (max-width: 1599px) {
+ .navbar{
+    height: 11vh;
+ }
+ .dual_input_row{
+    flex-direction: row;
+    min-width: 100%;
+    
+ }
+ .dir_input{
+    max-width: 45%;
+    margin-right: 0.9vw;
+    
+ }
+ .navbar-center{
+    font-size: 1.7rem;
+ }
+ .sub-navbar{
+    min-width: fit-content;
+    width: 65%;
+    top:9.5vh;
+    padding: 10px 15px;
+ }
+ 
+ .reg-form input,
+ .reg-form select {
+     padding: 10px 0 10px 0px;
+     margin-bottom: 20px;
+     border: 2px solid #166126b8;
+     border-radius: 10px;
+     font-size: 1rem;
+     
+ }
+ .progress-bar{
+    height: 12px;
+ }
+ .progress-container{
+    margin-bottom: 7%;
+ }
+ .reg-focim{
+    margin-bottom: 2%;
+ }
+ .right_section{
+    overflow: scroll;
+ }
+ .fulopke{
+    font-size: 1.7vw;
+ }
+ .mutatkozz{
+    font-size: 1.5vw;
+ }
+}
+@media only screen and (min-width: 1600px) and (max-width: 1920px){
+    .right_section{
+        overflow: scroll;
+    }
+
+    .dual_input_row{
+        flex-direction: row;
+        min-width: 100%;
+     }
+
+     .dir_input{
+        max-width: 45%;
+        margin-right: 0.9vw;
+     }
+}
+
+
+
+@media only screen and (min-width: 1921px) and (max-width: 2559px) {
+    .sub-navbar{
+        width: 45%;
+        min-width: fit-content;
+    }
+    .reg_container{
+        height: 100%;
+       
+        
+    }
+    .right_section{
+        overflow: scroll;
+    }
+    .dual_input_row{
+        flex-direction: row;
+        min-width: 100%;
+        
+     }
+     .dir_input{
+        max-width: 45%;
+        margin-right: 0.9vw; 
+     }
+}
+@media only screen and (min-width: 2560px) {
+    .sub-navbar{
+        min-width: fit-content;
+        width: 45%;
+    }
+    .reg_container{
+        height: 100%;
+        
+    }
+    .right_section{
+        overflow: scroll;
+    }
+    .dual_input_row{
+        flex-direction: row;
+        min-width: 100%;
+        
+     }
+     .dir_input{
+        max-width: 45%;
+        margin-right: 0.9vw;
+     }
+}
+@media only screen and (min-width: 3440px) {
+    .sub-navbar{
+        min-width: fit-content;
+        width: 40%;
+    }
+    .reg-focim{
+        font-size: 2.3rem;
+    }
+    .dual_input_row{
+        flex-direction: row;
+        min-width: 100%;
+        
+     }
+     .dir_input{
+        max-width: 45%;
+        margin-right: 0.9vw;
+     }
+}
+
+.error-message {
+    color: red;
+    font-size: 0.8em;
+    position: absolute;
+    margin-top: -12px;
+    background: white;
+    padding: 0 5px;
+    z-index: 1;
+}
+
+.error {
+    border-color: red !important;
+}
+
+.question input,
+.question select,
+.dual_input_row {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.dual_input_row .error-message {
+    bottom: -15px;
+    left: 0;
+}
+
+
+.reg-form input,
+.reg-form select {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    border: 1px solid #166126;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+@media only screen and (max-width: 767px) {
+    .reg-form input,
+    .reg-form select {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+}
+
+.error-message {
+    color: red;
+    font-size: 0.8em;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    display: block;
+    background: white;
+    padding: 2px 5px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@media only screen and (max-width: 767px) {
+    .error-message {
+        font-size: 0.7em;
+    }
+}
+
+.dual_input_row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.dir_input {
+    flex: 1;
+}
+
+@media only screen and (max-width: 767px) {
+    .dual_input_row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .dir_input {
+        width: 100%;
+    }
+}
+
+.reg-form select {
+    appearance: none;
+    background: url('data:image/svg+xml;utf8,<svg fill="%23166126" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>') no-repeat right 10px center / 12px;
+    padding-right: 30px;
+}
+
+@media only screen and (max-width: 767px) {
+    .reg-form select {
+        font-size: 0.9rem;
+        padding: 8px 25px 8px 10px;
+    }
+}
+
+.reg-form button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 15px;
+    background-color: #256833;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.reg-form button:hover {
+    background-color: #143b1c;
+    transform: translateY(-2px);
+}
+
+@media only screen and (max-width: 767px) {
+    .reg-form button {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+@media only screen and (max-width: 320px) {
+    .reg-form input,
+    .reg-form select {
+        font-size: 0.8rem;
+        padding: 6px;
+    }
+
+    .reg-form button {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .error-message {
+        font-size: 0.6em;
+    }
+}
+
+.error-message {
+    margin-top: -20px !important;
+}
+
+#terms_checkbox, #data_protection_checkbox, #newsletter_checkbox {
+    width: 0 !important;
+}

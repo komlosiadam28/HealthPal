@@ -17,9 +17,13 @@ class GuestController {
     }
 
     public function bejelentkezes() {
-        $page = "index";
+        $page = "login";
         $title = "Bejelentkezés";
         require_once LAYOUTS_PATH . "guest.php";
+    }
+
+    public function bejelentkez() {
+        require_once LIB_PATH . "login.php";
     }
 
     public function funkciok() {

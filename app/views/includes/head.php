@@ -19,9 +19,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta property="og:image" content="/og-image.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link rel="stylesheet" href="public/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <title><?php echo $title . CONFIG["title"]; ?></title>
 </head>
-
 <body>
