@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="/public/css/profile.css">
 <div class="bg-dashboard text-white">
   <div class="flex flex-col h-screen">
     <header class="p-4 flex justify-between items-center">
