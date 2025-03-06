@@ -82,12 +82,12 @@ class LoginHandler {
         $userDetails = $this->userModel->getUserByEmail($email);
         
         if ($userDetails === -1) {
-            $this->showError('Érvénytelen bejelentkezési adatok!');
+            $this->showError('Nem létezik ilyen felhasználó!');
             return;
         }
         
         if (!password_verify($password, $userDetails['user_password'])) {
-            $this->showError('Érvénytelen bejelentkezési adatok!');
+            $this->showError('Helytelen jelszó!');
             return;
         }
 
