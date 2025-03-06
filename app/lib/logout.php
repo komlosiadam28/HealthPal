@@ -1,11 +1,8 @@
 <?php
 class LogoutHandler {
     public function processLogout(): void {
-
-        $_SESSION['logged_in'] = false;
-        $_SESSION['user_id'] = "";
-        $_SESSION['user_name'] = "";
-        $_SESSION['user_email'] = "";
+        session_unset(); 
+        session_destroy();
 
         $this->showLogoutSuccess();
     }

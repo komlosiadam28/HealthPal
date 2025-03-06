@@ -27,6 +27,12 @@ try {
     if (!isset($_SESSION['logged_in'])) {
         $_SESSION['logged_in'] = false;
     }
+
+    if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > 1800)) { 
+        session_unset(); 
+        session_destroy();
+    }
+    $_SESSION['last_activity'] = time();
 } catch (\Exception $e) {
     die("Az oldal betöltése sikertelen.\nHiba:".$e->getMessage());
 }

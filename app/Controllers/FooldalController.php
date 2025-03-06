@@ -1,5 +1,5 @@
 <?php
-class HomeController {
+class FooldalController {
     public function index() {
         $page = "home";
         $title = "Főoldal";

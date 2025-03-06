@@ -95,13 +95,14 @@ class LoginHandler {
     }
 
     private function startUserSession(array $userDetails): void {
+        session_regenerate_id(true);
         $_SESSION['logged_in'] = true;
         $_SESSION['user_id'] = $userDetails['user_id'];
         $_SESSION['user_name'] = $userDetails['user_name'];
         $_SESSION['user_email'] = $userDetails['user_email'];
         
         echo "<script type='text/javascript'>
-            window.location.href = '/home';
+            window.location.href = '/fooldal';
             </script>";
         exit();
     }
