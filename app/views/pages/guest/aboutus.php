@@ -26,7 +26,7 @@
                     </p>
                 </div>
                 <div class="md:w-1/2 flex justify-center">
-                    <img src="/api/placeholder/450/300" alt="Küldetésünk" class="rounded-lg shadow-xl max-w-md"/>
+                    <img src="public/images/achievement.jpg" alt="Küldetésünk" class="rounded-lg shadow-xl max-w-md"/>
                 </div>
             </div>
         </div>
@@ -45,7 +45,7 @@
                     </p>
                 </div>
                 <div class="md:w-1/2 flex justify-center">
-                    <img src="/api/placeholder/450/300" alt="Történetünk" class="rounded-lg shadow-xl max-w-md"/>
+                    <img src="public/images/history.jpg" alt="Történetünk" class="rounded-lg shadow-xl max-w-md"/>
                 </div>
             </div>
         </div>
@@ -97,11 +97,11 @@
     <section class="py-12 bg-green-50">
         <div class="container mx-auto px-4">
             <h2 class="text-3xl font-bold text-center text-green-800 mb-12">Csapatunk</h2>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                     <div class="p-4 text-center">
                         <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
-                            <img src="/api/placeholder/96/96" alt="Komlósi Ádám" class="w-full h-full object-cover"/>
+                            <img src="public/images/profileBlank.jpg" alt="Komlósi Ádám" class="w-full h-full object-cover"/>
                         </div>
                         <h3 class="text-lg font-semibold text-green-800 mb-1">Komlósi Ádám</h3>
                         <p class="text-green-600 font-medium text-sm mb-3">Alapító, Backend fejlesztő</p>
@@ -113,7 +113,7 @@
                 <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                     <div class="p-4 text-center">
                         <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
-                            <img src="/api/placeholder/96/96" alt="Csuhaj Zsolt" class="w-full h-full object-cover"/>
+                            <img src="public/images/profileBlank.jpg" alt="Csuhaj Zsolt" class="w-full h-full object-cover"/>
                         </div>
                         <h3 class="text-lg font-semibold text-green-800 mb-1">Csuhaj Zsolt</h3>
                         <p class="text-green-600 font-medium text-sm mb-3">Alapító, Frontend fejlesztő</p>
@@ -125,7 +125,7 @@
                 <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                     <div class="p-4 text-center">
                         <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
-                            <img src="/api/placeholder/96/96" alt="Szabó Péter" class="w-full h-full object-cover"/>
+                            <img src="public/images/profileBlank.jpg" alt="Schlégl Krisztián" class="w-full h-full object-cover"/>
                         </div>
                         <h3 class="text-lg font-semibold text-green-800 mb-1">Schlégl Krisztián</h3>
                         <p class="text-green-600 font-medium text-sm mb-3">Alapító, Frontend fejlesztő</p>
@@ -209,29 +209,3 @@
             </a>
         </div>
     </section>
-
-    <footer class="bg-green-900 text-white py-8">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-6 md:mb-0">
-                    <div class="text-2xl font-semibold mb-2">
-                        Health<span class="text-green-400">Pal</span>
-                    </div>
-                    <p class="text-gray-300">
-                        Ha az egészséged a legfontosabb.
-                    </p>
-                </div>
-                <div class="flex flex-wrap justify-center gap-4">
-                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Főoldal</a>
-                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Funkciók</a>
-                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Rólunk</a>
-                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Kapcsolat</a>
-                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">Adatvédelem</a>
-                    <a href="#" class="text-gray-300 hover:text-white transition-colors duration-200">ÁSZF</a>
-                </div>
-            </div>
-            <div class="border-t border-green-700 mt-8 pt-6 text-center text-gray-300">
-                <p>&copy; 2025 HealthPal. Minden jog fenntartva.</p>
-            </div>
-        </div>
-    </footer>
