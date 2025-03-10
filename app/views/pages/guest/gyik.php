@@ -384,4 +384,5 @@
             </div>
         </div>
     </div>
+</div>
     <script src="public/js/gyik.js"></script>
