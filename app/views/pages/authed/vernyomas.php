@@ -1,38 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HealthPal - Blood Pressure Tracker</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
-    <style>
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 10px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #22c55e;
-            border-radius: 10px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #16a34a;
-        }
-    </style>
-</head>
-<body class="bg-gray-50 min-h-screen">
+<link rel="stylesheet" href="public/css/vernyomas.css">
+<div class="bg-gray-50 min-h-screen">
     <div class="container mx-auto px-4 py-8">
         
         <header class="mb-10">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <div class="mb-4 md:mb-0">
                     <h1 class="text-3xl font-bold text-gray-800 flex items-center">
-                        <img src="public/images/gombfulop.png" class=" h-10 mr-2" alt="HealthPal logo">
+                        <img src="/teszt (2)/gombfulop.png" class=" h-10 mr-2" alt="HealthPal logo">
                         HealthPal
                     </h1>
                     <p class="text-gray-600">Blood Pressure Monitoring Dashboard</p>
@@ -52,7 +26,7 @@
         </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <!-- Chart Section -->
+           
             <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-xl font-semibold text-gray-800">Weekly Blood Pressure</h2>
@@ -87,7 +61,7 @@
                 </div>
             </div>
 
-            <!-- Input Form Section -->
+        
             <div class="bg-white p-6 rounded-xl shadow-md">
                 <h2 class="text-xl font-semibold text-gray-800 mb-6">Record New Reading</h2>
                 <form id="bpForm" class="space-y-5">
@@ -136,7 +110,7 @@
             </div>
         </div>
 
-        <!-- Recent Readings Section -->
+   
         <div class="mt-8 bg-white p-6 rounded-xl shadow-md">
             <div class="flex justify-between items-center mb-6">
                 <h2 class="text-xl font-semibold text-gray-800">Recent Readings</h2>
@@ -156,7 +130,7 @@
                         </tr>
                     </thead>
                     <tbody class="bg-white divide-y divide-gray-200" id="readingsTableBody">
-                        <!-- Table rows will be populated by JavaScript -->
+                       
                     </tbody>
                 </table>
             </div>
@@ -164,7 +138,7 @@
     </div>
 
     <script>
-        // Sample data for the past week
+       
         const today = new Date();
         const pastWeekData = [
             { date: new Date(today.getTime() - 6 * 24 * 60 * 60 * 1000), systolic: 118, diastolic: 75, pulse: 68, mentalState: 'calm', symptoms: '', notes: '' },
@@ -176,7 +150,7 @@
             { date: today, systolic: 128, diastolic: 84, pulse: 71, mentalState: 'calm', symptoms: '', notes: 'Morning reading' }
         ];
 
-        // Function to determine blood pressure status
+        
         function getBPStatus(systolic, diastolic) {
             if (systolic >= 180 || diastolic >= 120) return { status: 'Hypertensive Crisis', color: '#e11d48' };
             if (systolic >= 140 || diastolic >= 90) return { status: 'Hypertension', color: '#ef4444' };
@@ -185,7 +159,7 @@
             return { status: 'Low', color: '#3b82f6' };
         }
 
-        // Initialize the chart
+       
         function initChart() {
             const ctx = document.getElementById('bpChart').getContext('2d');
             
@@ -279,12 +253,11 @@
             });
         }
 
-        // Populate the table with readings
         function populateTable() {
             const tableBody = document.getElementById('readingsTableBody');
             tableBody.innerHTML = '';
 
-            // Sort data by date (newest first)
+  
             const sortedData = [...pastWeekData].sort((a, b) => b.date - a.date);
 
             sortedData.forEach(reading => {
@@ -323,7 +296,7 @@
             });
         }
 
-        // Calculate and display statistics
+       
         function displayStats() {
             const systolicValues = pastWeekData.map(reading => reading.systolic);
             const diastolicValues = pastWeekData.map(reading => reading.diastolic);
@@ -338,13 +311,13 @@
             document.getElementById('bpStatus').textContent = overallStatus.status;
             document.getElementById('bpStatus').style.color = overallStatus.color;
             
-            // Last checked date
+   
             const lastDate = new Date(Math.max(...pastWeekData.map(reading => reading.date.getTime())));
             document.getElementById('lastChecked').textContent = lastDate.toLocaleDateString() + ' ' + 
                 lastDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
         }
 
-        // Handle form submission
+
         document.getElementById('bpForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
@@ -355,7 +328,7 @@
             const symptoms = document.getElementById('symptoms').value;
             const notes = document.getElementById('notes').value;
             
-            // Add new reading
+
             const newReading = {
                 date: new Date(),
                 systolic,
@@ -368,12 +341,12 @@
             
             pastWeekData.push(newReading);
             
-            // If we have more than 7 days of data, remove the oldest
+            
             if (pastWeekData.length > 7) {
                 pastWeekData.shift();
             }
             
-            // Update UI
+            
             if (window.bpChart) {
                 window.bpChart.destroy();
             }
@@ -381,19 +354,18 @@
             populateTable();
             displayStats();
             
-            // Reset form
+           
             this.reset();
             
-            // Show success message
+           
             alert('Reading saved successfully!');
         });
 
-        // Initialize the app
+
         window.onload = function() {
             initChart();
             populateTable();
             displayStats();
         };
     </script>
-</body>
-</html>
+</div>
