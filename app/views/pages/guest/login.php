@@ -69,7 +69,7 @@
             <div class="w-full md:w-2/5 bg-gradient-to-br from-[#256833] to-[#1A5448] p-8 md:p-12 flex flex-col justify-center items-center text-white">
                 <div class="text-center">
                     <div class="flex justify-center mb-6">
-                        <img src="fulop-hero.png" alt="Fülöp, a kabala állat" class="w-40 h-40 object-contain float-animation">
+                        <img src="public/images/fulop-hero.webp" alt="Fülöp, a kabala állat" class="w-40 h-40 object-contain float-animation">
                     </div>
                     <h2 class="text-2xl md:text-3xl font-bold mb-4">Jó, hogy vissza tértél!</h2>
                     <p class="mb-6 opacity-90">Segítek neked nyomon követni az egészségi állapotodat és elérni a céljaidat.</p>

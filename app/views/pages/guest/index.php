@@ -38,7 +38,7 @@
       <div class="glass-card rounded-xl shadow-xl p-6 hover-scale">
         <div class="flex items-center mb-6">
           <div class="w-16 h-16 rounded-full flex items-center justify-center mr-4">
-            <img src="fulop-hero.png">
+            <img src="public/images/fulop-hero.webp">
             
           </div>
           <div>
@@ -102,7 +102,7 @@
           <h3 class="text-xl font-bold text-[#0A2C25] mb-2">Vérnyomás és Vércukor Követés</h3>
           <p class="text-gray-600 mb-4">Könnyedén rögzítheted és követheted vérnyomásod és vércukorszinted változásait vizuális grafikonokon keresztül.</p>
           <div class="flex items-center mt-auto">
-            <img src="gombfulop.png" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
+            <img src="public/images/gombfulop.webp" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
             <p class="text-sm text-[#256833] italic">"Napi méréseid segítenek megelőzni a problémákat!"</p>
           </div>
         </div>
@@ -117,7 +117,7 @@
           <h3 class="text-xl font-bold text-[#0A2C25] mb-2">Menstruációs Ciklus Naplózás</h3>
           <p class="text-gray-600 mb-4">Követheted ciklusodat, tüneteidet és hangulatodat a pontos előrejelzések és mélyebb önismeret érdekében.</p>
           <div class="flex items-center mt-auto">
-            <img src="gombfulop.png" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
+            <img src="public/images/gombfulop.webp" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
             <p class="text-sm text-[#256833] italic">"Értsd meg tested ritmusát a jobb közérzetért!"</p>
           </div>
         </div>
@@ -132,7 +132,7 @@
           <h3 class="text-xl font-bold text-[#0A2C25] mb-2">Interaktív Grafikonok</h3>
           <p class="text-gray-600 mb-4">Az összegyűjtött adatokat interaktív grafikonokon jelenítjük meg, hogy könnyen átláthasd az egészséged alakulását.</p>
           <div class="flex items-center mt-auto">
-            <img src="gombfulop.png" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
+            <img src=" public/images/gombfulop.webp" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
             <p class="text-sm text-[#256833] italic">"A vizualizáció segít a trendek felismerésében!"</p>
           </div>
         </div>
@@ -147,7 +147,7 @@
           <h3 class="text-xl font-bold text-[#0A2C25] mb-2">Személyre Szabott Tippek</h3>
           <p class="text-gray-600 mb-4">Fülöp, az asszisztensünk hasznos tippeket és javaslatokat ad az egészségesebb életmód kialakításához.</p>
           <div class="flex items-center mt-auto">
-            <img src="gombfulop.png" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
+            <img src="public/images/gombfulop.webp" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
             <p class="text-sm text-[#256833] italic">"Kis változtatások, nagy eredmények!"</p>
           </div>
         </div>
@@ -162,7 +162,7 @@
           <h3 class="text-xl font-bold text-[#0A2C25] mb-2">Kalóriaszámláló & Tápanyag Követés</h3>
           <p class="text-gray-600 mb-4">Kövesd étkezési szokásaidat és kapj személyre szabott ajánlásokat céljaid eléréséhez.</p>
           <div class="flex items-center mt-auto">
-            <img src="gombfulop.png" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
+            <img src="public/images/gombfulop.webp" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
             <p class="text-sm text-[#256833] italic">"Amit eszel, az tényleg számít!"</p>
           </div>
         </div>
@@ -177,7 +177,7 @@
           <h3 class="text-xl font-bold text-[#0A2C25] mb-2">Fejlesztések a láthatáron</h3>
           <p class="text-gray-600 mb-4">Folyamatosan bővülő funkciókkal fejlesztjük az alkalmazást, hogy még átfogóbb képet kaphass egészségi állapotodról.</p>
           <div class="flex items-center mt-auto">
-            <img src="gombfulop.png" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
+            <img src="public/images/gombfulop.webp" alt="Fülöp" class="w-8 h-8 object-contain mr-2" />
             <p class="text-sm text-[#256833] italic">"Mindig jobbá válunk, akárcsak te!"</p>
           </div>
         </div>
@@ -203,7 +203,7 @@
               <h3 class="font-bold text-xl">Napi Ajánlás</h3>
               <p class="text-gray-200">Fülöptől neked</p>
             </div>
-            <img src="gombfulop.png" alt="Fülöp" class="w-20 h-20 object-contain" />
+            <img src="public/images/gombfulop.webp" alt="Fülöp" class="w-20 h-20 object-contain" />
           </div>
           <div class="p-4 bg-white bg-opacity-10 rounded-xl mb-4">
             <p class="text-gray-100">
@@ -320,7 +320,7 @@
           </div>
           <div class="bg-white rounded-2xl p-6 pt-8 shadow-lg hover-scale h-full flex flex-col">
             <div class="mb-4 mx-auto">
-              <img src="gombfulop.png" alt="Fülöp" class="w-24 h-24 object-contain mx-auto" />
+              <img src="public/images/gombfulop.webp" alt="Fülöp" class="w-24 h-24 object-contain mx-auto" />
             </div>
             <h3 class="text-xl font-bold text-[#0A2C25] mb-3">Regisztrálj és ismerkedj meg Fülöppel</h3>
             <p class="text-gray-600 flex-grow">
@@ -389,7 +389,7 @@
           </div>
           <div class="md:w-1/3 relative overflow-hidden">
             <div class="absolute inset-0 bg-[#256833] opacity-20"></div>
-            <img src="fulop-hero.png" alt="Fülöp" class="absolute bottom-0 right-0 w-64 h-64 object-contain" />
+            <img src="public/images/fulop-hero.webp" alt="Fülöp" class="absolute bottom-0 right-0 w-64 h-64 object-contain" />
           </div>
         </div>
       </div>

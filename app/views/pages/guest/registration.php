@@ -7,7 +7,7 @@
         <div class="left_section">
             <h2 class="fulopke" id="mentorGreeting">Szervusz! <br>Fülöp vagyok, <span class="vastag">én fogok
                     segíteni neked!</span></h2>
-            <img class="fulop-kepe" src="public/images/fulop.png" alt="">
+            <img class="fulop-kepe" src="public/images/fulop-hero.webp" alt="">
             <div class="mutatkozz">
                 <p>Kérlek regisztrálj fel az oldalra!</p>
             </div>

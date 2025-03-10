@@ -16,7 +16,7 @@
       <a href="/regisztracio" class="nav-link responsive-nav">Regisztráció</a> 
       <a href="/" class="nav-link responsive-nav">Főoldal</a> 
       <a href="#" class="nav-link responsive-nav">Funkciók</a> 
-      <a href="#" class="nav-link responsive-nav">Rólunk</a> 
+      <a href="/rolunk" class="nav-link responsive-nav">Rólunk</a> 
       <a href="#" class="nav-link responsive-nav">Kapcsolat</a> 
       <a href="#" class="nav-link responsive-nav">GYIK</a> 
       <a href="#" class="nav-link responsive-nav">Partnereink</a> 
