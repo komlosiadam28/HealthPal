@@ -101,24 +101,24 @@
                 <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                     <div class="p-4 text-center">
                         <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
-                            <img src="/api/placeholder/96/96" alt="Dr. Nagy János" class="w-full h-full object-cover"/>
+                            <img src="/api/placeholder/96/96" alt="Komlósi Ádám" class="w-full h-full object-cover"/>
                         </div>
-                        <h3 class="text-lg font-semibold text-green-800 mb-1">Dr. Nagy János</h3>
-                        <p class="text-green-600 font-medium text-sm mb-3">Alapító, vezérigazgató</p>
+                        <h3 class="text-lg font-semibold text-green-800 mb-1">Komlósi Ádám</h3>
+                        <p class="text-green-600 font-medium text-sm mb-3">Alapító, Backend fejlesztő</p>
                         <p class="text-gray-600 text-sm">
-                            Belgyógyász, 15 éves orvosi tapasztalattal. A HealthPal ötletgazdája.
+                            Szoftverfejlesztő és tesztelőként tanuló, weboldal fejlesztési tapasztalatokkal rendelkezik, illetve vannak saját referenciái is.
                         </p>
                     </div>
                 </div>
                 <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                     <div class="p-4 text-center">
                         <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
-                            <img src="/api/placeholder/96/96" alt="Kovács Eszter" class="w-full h-full object-cover"/>
+                            <img src="/api/placeholder/96/96" alt="Csuhaj Zsolt" class="w-full h-full object-cover"/>
                         </div>
-                        <h3 class="text-lg font-semibold text-green-800 mb-1">Kovács Eszter</h3>
-                        <p class="text-green-600 font-medium text-sm mb-3">Technológiai igazgató</p>
+                        <h3 class="text-lg font-semibold text-green-800 mb-1">Csuhaj Zsolt</h3>
+                        <p class="text-green-600 font-medium text-sm mb-3">Alapító, Frontend fejlesztő</p>
                         <p class="text-gray-600 text-sm">
-                            Szoftverfejlesztő mérnök, aki az alkalmazás technikai hátterét biztosítja.
+                        Szoftverfejlesztő és tesztelőként tanuló, a HealthPal ötletének megalkotója, és az oldalon található dizájnok atyja.
                         </p>
                     </div>
                 </div>
@@ -127,22 +127,10 @@
                         <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
                             <img src="/api/placeholder/96/96" alt="Szabó Péter" class="w-full h-full object-cover"/>
                         </div>
-                        <h3 class="text-lg font-semibold text-green-800 mb-1">Szabó Péter</h3>
-                        <p class="text-green-600 font-medium text-sm mb-3">Adattudós</p>
+                        <h3 class="text-lg font-semibold text-green-800 mb-1">Schlégl Krisztián</h3>
+                        <p class="text-green-600 font-medium text-sm mb-3">Alapító, Frontend fejlesztő</p>
                         <p class="text-gray-600 text-sm">
-                            Az intelligens grafikonok és elemzések mögötti algoritmusok fejlesztője.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
-                    <div class="p-4 text-center">
-                        <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
-                            <img src="/api/placeholder/96/96" alt="Kiss Júlia" class="w-full h-full object-cover"/>
-                        </div>
-                        <h3 class="text-lg font-semibold text-green-800 mb-1">Kiss Júlia</h3>
-                        <p class="text-green-600 font-medium text-sm mb-3">Felhasználói élmény vezető</p>
-                        <p class="text-gray-600 text-sm">
-                            Pszichológus háttérrel rendelkező UX szakember, aki a felhasználói felületet tervezi.
+                            Szoftverfejlesztő és tesztelőként tanuló, főképp az oldal megjelenítésekért, kinézetért és az oldal mögötti JavaScriptért felel.
                         </p>
                     </div>
                 </div>
