@@ -102,7 +102,7 @@ class LoginHandler {
         $_SESSION['user_email'] = $userDetails['user_email'];
         
         echo "<script type='text/javascript'>
-            window.location.href = '/fooldal';
+            window.location.href = '/profil';
             </script>";
         exit();
     }
