@@ -7,9 +7,3 @@ body {
     background-size: 400px;
     opacity: 0.3;
 }
-.navbar-item {
-    @apply px-4 py-2 text-white hover:bg-green-700 rounded-md transition-colors duration-200;
-}
-.navbar-item.active {
-    @apply bg-green-700;
-}
