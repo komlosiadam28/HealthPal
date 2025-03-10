@@ -6,11 +6,7 @@
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <div class="mb-4 md:mb-0">
                     <h1 class="text-3xl font-bold text-gray-800 flex items-center">
-<<<<<<< HEAD
                         <img src="public/images/gombfulop.webp" class=" h-10 mr-2" alt="HealthPal logo">
-=======
-                        <img src="/teszt (2)/gombfulop.png" class=" h-10 mr-2" alt="HealthPal logo">
->>>>>>> d0640a230e05540a57d2a43b5ef5e9e923cb2100
                         HealthPal
                     </h1>
                     <p class="text-gray-600">Blood Pressure Monitoring Dashboard</p>
