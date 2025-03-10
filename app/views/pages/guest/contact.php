@@ -98,3 +98,4 @@
             </div>
         </div>
     </div>
+    <script src="public/js/contact.js"></script>
