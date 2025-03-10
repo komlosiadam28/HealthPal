@@ -43,4 +43,9 @@ class GuestController {
         $title = "Kapcsolat";
         require_once LAYOUTS_PATH . "guest.php";
     }
+    public function partnerek() {
+        $page = "partners";
+        $title = "Partnereink";
+        require_once LAYOUTS_PATH . "guest.php";
+    }
 }
