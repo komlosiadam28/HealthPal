@@ -39,7 +39,7 @@ class GuestController {
     }
 
     public function kapcsolat() {
-        $page = "index";
+        $page = "contact";
         $title = "Kapcsolat";
         require_once LAYOUTS_PATH . "guest.php";
     }

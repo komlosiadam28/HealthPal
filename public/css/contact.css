@@ -1,0 +1,13 @@
+body {
+    background-color: #f8f7f3;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.custom-green {
+    color: #2a7d4f;
+}
+.custom-bg-green {
+    background-color: #2a7d4f;
+}
+.custom-container {
+    max-width: 1200px;
+}
