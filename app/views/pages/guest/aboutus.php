@@ -26,7 +26,7 @@
                     </p>
                 </div>
                 <div class="md:w-1/2 flex justify-center">
-                    <img src="public/images/achievement.jpg" alt="Küldetésünk" class="rounded-lg shadow-xl max-w-md"/>
+                    <img src="public/images/achievement.jpeg" alt="Küldetésünk" class="rounded-lg shadow-xl max-w-md"/>
                 </div>
             </div>
         </div>
@@ -45,7 +45,7 @@
                     </p>
                 </div>
                 <div class="md:w-1/2 flex justify-center">
-                    <img src="public/images/history.jpg" alt="Történetünk" class="rounded-lg shadow-xl max-w-md"/>
+                    <img src="public/images/history.jpeg" alt="Történetünk" class="rounded-lg shadow-xl max-w-md"/>
                 </div>
             </div>
         </div>
@@ -101,7 +101,7 @@
                 <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                     <div class="p-4 text-center">
                         <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
-                            <img src="public/images/profileBlank.jpg" alt="Komlósi Ádám" class="w-full h-full object-cover"/>
+                            <img src="public/images/profileBlank.jpeg" alt="Komlósi Ádám" class="w-full h-full object-cover"/>
                         </div>
                         <h3 class="text-lg font-semibold text-green-800 mb-1">Komlósi Ádám</h3>
                         <p class="text-green-600 font-medium text-sm mb-3">Alapító, Backend fejlesztő</p>
@@ -113,7 +113,7 @@
                 <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                     <div class="p-4 text-center">
                         <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
-                            <img src="public/images/profileBlank.jpg" alt="Csuhaj Zsolt" class="w-full h-full object-cover"/>
+                            <img src="public/images/profileBlank.jpeg" alt="Csuhaj Zsolt" class="w-full h-full object-cover"/>
                         </div>
                         <h3 class="text-lg font-semibold text-green-800 mb-1">Csuhaj Zsolt</h3>
                         <p class="text-green-600 font-medium text-sm mb-3">Alapító, Frontend fejlesztő</p>
@@ -125,7 +125,7 @@
                 <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                     <div class="p-4 text-center">
                         <div class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-4">
-                            <img src="public/images/profileBlank.jpg" alt="Schlégl Krisztián" class="w-full h-full object-cover"/>
+                            <img src="public/images/profileBlank.jpeg" alt="Schlégl Krisztián" class="w-full h-full object-cover"/>
                         </div>
                         <h3 class="text-lg font-semibold text-green-800 mb-1">Schlégl Krisztián</h3>
                         <p class="text-green-600 font-medium text-sm mb-3">Alapító, Frontend fejlesztő</p>
