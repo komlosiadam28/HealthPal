@@ -33,7 +33,7 @@ class GuestController {
     }
 
     public function rolunk() {
-        $page = "index";
+        $page = "aboutUs";
         $title = "Rólunk";
         require_once LAYOUTS_PATH . "guest.php";
     }
