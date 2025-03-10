@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="public/css/contact.css">
 <div class="custom-container mx-auto px-4 py-8 md:py-16">
     <div class="mb-12 text-center">
         <h1 class="text-3xl md:text-4xl font-bold mb-2">HealthPal</h1>
