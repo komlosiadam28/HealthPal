@@ -5,7 +5,7 @@
     </div>
     <div class="flex flex-col md:flex-row gap-12">
         <div class="w-full md:w-1/2">
-            <h2 class="text-2xl md:text-3xl font-bold mb-6"><span class="custom-green">Kapcsolat</span></h2>
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center"><span class="custom-green">Kapcsolat</span></h2>
             <p class="mb-8 text-gray-700">Kérdésed van a szolgáltatásainkkal kapcsolatban? Írj nekünk és szakértőink
                 hamarosan válaszolnak!</p>
 
@@ -47,7 +47,7 @@
 
                 <div class="pt-2">
                     <button type="submit"
-                        class="bg-white text-green-800 hover:bg-green-500 hover:text-white font-medium py-3 px-8 rounded-md transition duration-300 flex items-center justify-center w-full md:w-auto shadow-md transform hover:-translate-y-1 border-2 border-solid border-green-600">
+                        class="bg-white text-green-800 hover:bg-green-500 hover:text-white font-medium py-3 px-8 rounded-md transition duration-300 flex items-center justify-center w-full md:w-auto shadow-md transform hover:-translate-y-1 ">
                         <span>Üzenet küldése</span>
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20"
                             fill="currentColor">
@@ -62,7 +62,7 @@
         </div>
 
         <div class="w-full md:w-1/2 bg-white p-8 rounded-lg shadow-md">
-            <h2 class="text-2xl font-bold mb-6 custom-green">Elérhetőségeink</h2>
+            <h2 class="text-2xl font-bold mb-6 custom-green text-center">Elérhetőségeink</h2>
 
             <div class="space-y-6">
                 <div class="flex items-start space-x-4">
