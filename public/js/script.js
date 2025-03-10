@@ -208,26 +208,13 @@ function updateClock() {
     const formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
 
     document.getElementById('time').textContent = `${hours}:${formattedMinutes}`;
-    document.getElementById('am-pm').textContent = ampm;
+    document.getElementById('ampm').textContent = ampm;
 }
 
 setInterval(updateClock, 1000);
 
 updateClock();
 
-const dropdownButton = document.getElementById('dropdownButton');
 const dropdownMenu = document.querySelector('.dropdown-menu');
 
-dropdownButton.addEventListener('click', () => {
-    dropdownMenu.classList.toggle('show');
-});
-
 const subMenu = document.querySelector('.sub-menu');
-
-dropdownMenu.addEventListener('mouseover', () => {
-    subMenu.style.display = 'block';
-});
-
-dropdownMenu.addEventListener('mouseout', () => {
-    subMenu.style.display = 'none';
-});
