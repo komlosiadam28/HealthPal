@@ -1,0 +1,15 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f7f2;
+}
+.wave-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='pattern' width='100' height='100' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 0 25 C 20 10, 30 10, 50 25 C 70 40, 80 40, 100 25 L 100 100 L 0 100 Z' fill='%23f1efe5' /%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23pattern)' /%3E%3C/svg%3E");
+    background-size: 400px;
+    opacity: 0.3;
+}
+.navbar-item {
+    @apply px-4 py-2 text-white hover:bg-green-700 rounded-md transition-colors duration-200;
+}
+.navbar-item.active {
+    @apply bg-green-700;
+}
