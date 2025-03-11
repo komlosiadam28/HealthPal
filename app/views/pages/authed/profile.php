@@ -57,7 +57,7 @@
             <i class="fas fa-check-circle text-emerald-600 text-lg"></i>
           </div>
           <div>
-            <h3 class="text-gray-500 text-sm font-medium">A vércukorszinted megfelelő</h3>
+            <h3 class="text-gray-500 text-sm font-medium">A vércukorszinted megfelelő!</h3>
           </div>
         </div>
 
