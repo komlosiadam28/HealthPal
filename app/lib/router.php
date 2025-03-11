@@ -19,8 +19,9 @@ if (!$isLoggedIn) {
     }
 } else {
     if (empty($uri)) {
-        http_response_code(404);
-        echo "404 - Az oldal nem található.";
+        require_once CONTROLLERS_PATH . "ProfilController.php";
+        $controller = new ProfilController();
+        $controller->index();
         return;
     }
 
