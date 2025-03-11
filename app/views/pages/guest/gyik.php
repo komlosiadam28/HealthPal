@@ -1,7 +1,6 @@
 <link rel="stylesheet" href="public/css/gyik.css">
 <div class="py-16 bg-gradient-to-b from-gray-50 to-gray-100 min-h-screen transition-all duration-500">
     <div class="container mx-auto px-4 sm:px-6">
-        <!-- Animated Header -->
         <div class="text-center animate-fade-in-down">
             <h1 class="text-4xl sm:text-5xl font-bold text-green-800 mb-4 relative inline-block">
                 Gyakran Ismételt Kérdések
@@ -14,8 +13,6 @@
                 eligazodni a szolgáltatásainkkal kapcsolatban.
             </p>
         </div>
-
-        <!-- Search Bar -->
         <div class="max-w-xl mx-auto mb-12 transform hover:scale-105 transition-all duration-300">
             <div class="relative flex items-center">
                 <input type="text" placeholder="Keresés a kérdések között..."
@@ -30,8 +27,6 @@
                 </span>
             </div>
         </div>
-
-        <!-- Category Filter -->
         <div class="flex flex-wrap justify-center gap-3 mb-12 animate-fade-in">
             <button
                 class="category-filter active py-2 px-4 rounded-full bg-green-700 text-white font-medium shadow-md hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
