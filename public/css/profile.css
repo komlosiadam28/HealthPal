@@ -139,8 +139,6 @@ body {
     transform: translateY(0) translateX(0);
   }
 }
-
-/* Egyedi scrollbar a szebb megjelenésért */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -160,8 +158,6 @@ body {
   z-index: 1;
   backdrop-filter: blur(2px);
 }
-
-/* A chart-hoz tartozó stílusok */
 .chart-legend {
   display: flex;
   justify-content: flex-end;
