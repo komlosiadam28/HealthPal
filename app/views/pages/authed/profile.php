@@ -36,7 +36,7 @@
     <header class="bg-gradient-to-r from-emerald-900 to-emerald-700 shadow-md sticky top-0 z-10">
       <div class="flex items-center justify-between px-6 py-4">
         <div>
-          <p class="text-emerald-100 text-sm">Szép napot, Etelka!</p>
+          <p class="text-emerald-100 text-sm">Szép napot, <?php echo $_SESSION['user_name']; ?>!</p>
           <h1 class="text-xl font-semibold text-white">Örülünk, hogy viszont látunk!</h1>
         </div>
 
@@ -49,7 +49,7 @@
 
           <div class="flex items-center">
             <div class="flex flex-col items-end mr-3 hidden sm:block">
-              <span class="font-medium text-white">Nagy Etelka</span>
+              <span class="font-medium text-white"><?php echo $_SESSION['user_name']; ?></span>
             </div>
             <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-emerald-800 profileImage">
               <img src="/public/images/gombfulop.webp" alt="Felhasználó profilképe" class="rounded-full">
@@ -157,7 +157,7 @@
             <div class="w-16 h-16 rounded-full bg-gradient-to-r from-emerald-900 to-emerald-700 flex items-center justify-center text-white mb-3 shadow-md">
               <img src="public/images/gombfulop.webp" alt="Felhasználó profilképe" class="rounded-full">
             </div>
-            <h2 class="text-lg font-semibold mb-4">Nagy Etelka</h2>
+            <h2 class="text-lg font-semibold mb-4"><?php echo $_SESSION['user_name']; ?></h2>
             <div class="grid grid-cols-3 gap-2 w-full mb-6">
               <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
                 <p class="text-xs text-emerald-800">Magasság</p>
