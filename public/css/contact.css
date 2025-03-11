@@ -1,6 +1,8 @@
+@import url("font.css");
+
 body {
     background-color: #f8f7f3;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: Raleway Regular;
 }
 .custom-green {
     color: #2a7d4f;
