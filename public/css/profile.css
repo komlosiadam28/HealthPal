@@ -120,3 +120,64 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #9ca3af;
 }
+.bubble {
+  position: absolute;
+  background: rgba(5, 150, 105, 0.2);
+  border-radius: 50%;
+  animation: float 8s infinite ease-in-out;
+  z-index: 0;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-20px) translateX(15px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+/* Egyedi scrollbar a szebb megjelenésért */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 150, 105, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(4, 120, 87, 0.6);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(4, 120, 87, 0.9);
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(2px);
+}
+
+/* A chart-hoz tartozó stílusok */
+.chart-legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
