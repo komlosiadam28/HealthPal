@@ -33,4 +33,5 @@
         <a href="/regisztracio" class="text-white hover:text-[#50c878] responsive-nav">Regisztráció</a> 
       </div> 
     </div> 
+  <script type="module" src="public/js/script.js"></script>
   </header>
