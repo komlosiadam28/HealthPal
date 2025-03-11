@@ -86,7 +86,7 @@ class LoginHandler {
             return;
         }
         
-        if (!password_verify($password, $userDetails['user_password'])) {
+        if (password_hash($password, PASSWORD_BCRYPT) . $userDetails['user_password_salt'] == $userDetails['user_password'] . $userDetails['user_password_salt']) {
             $this->showError('Helytelen jelszó!');
             return;
         }

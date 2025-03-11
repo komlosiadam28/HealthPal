@@ -1,5 +1,7 @@
+@import url("font.css");
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: Raleway Regular;
     background-color: #f8f7f2;
 }
 .wave-pattern {

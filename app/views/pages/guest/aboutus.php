@@ -1,6 +1,5 @@
 <link rel="stylesheet" href="public/css/aboutus.css">
-    <section class="relative py-16 overflow-hidden">
-        <div class="wave-pattern absolute inset-0 z-0"></div>
+    <section class="relative py-16 overflow-hidden mt-5">
         <div class="container mx-auto px-4 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-12">
                 <h1 class="text-4xl md:text-5xl font-bold text-green-800 mb-4">
