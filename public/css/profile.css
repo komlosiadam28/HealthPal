@@ -1,7 +1,7 @@
 @import url("font.css");
 
 body {
-  font-family: 'Raleway Regular', sans-serif;
+  font-family: Raleway Regular;
   color: #333;
 }
 .card {
@@ -96,6 +96,9 @@ body {
 @media (max-width: 768px) {
   .card {
     padding: 1rem;
+  }
+  .profileImage{
+    display: none !important;
   }
 }
 

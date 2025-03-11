@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="public/css/profile.css">
 <div class="min-h-screen bg-gray-50">
   <div class="fixed inset-y-0 left-0 z-20 flex flex-col w-16 bg-white shadow-lg">
     <div class="flex flex-col items-center justify-between h-full py-6">
@@ -42,7 +43,7 @@
             <div class="flex flex-col items-end mr-3 hidden sm:block">
               <span class="font-medium">Orbán Viktor</span>
             </div>
-            <div class="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center text-white">
+            <div class="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center text-white profileImage">
               <img src="/api/placeholder/40/40" alt="Felhasználó profilképe" class="rounded-full">
             </div>
           </div>
@@ -234,5 +235,4 @@
     </main>
   </div>
 </div>
-
 <script src="public/js/profile.js"></script>
