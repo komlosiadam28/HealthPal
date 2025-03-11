@@ -156,7 +156,7 @@
                                 készülnek el és frissülnek.</p>
                             <p class="text-lg">Premium előfizetőink számára a komplex egészségügyi jelentések hetente
                                 automatikusan generálódnak, részletes trendekkel és személyre szabott javaslatokkal.</p>
-                            <div class="mt-4 p-4 bg-green-800 bg-opacity-50 rounded-lg">
+                            <div class="mt-4 p-4 bg-green-800 bg-opacity-50 rounded-lg border-2 border-green-500">
                                 <h4 class="font-bold mb-2 flex items-center">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none"
                                         viewBox="0 0 24 24" stroke="currentColor">
@@ -258,7 +258,7 @@
                                 egészségügyi szakemberrel.</p>
                             <p class="text-lg">Az orvosa egyedi jelentést kap a megosztott adatokról, és jegyzeteket
                                 fűzhet hozzá, amelyeket azonnal láthat az alkalmazásban.</p>
-                            <div class="mt-4 p-3 bg-green-800 bg-opacity-40 rounded-lg flex items-center">
+                            <div class="mt-4 p-3 bg-green-800 bg-opacity-40 rounded-lg flex items-center border-2 border-green-500">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-3 text-green-300" fill="none"
                                     viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -315,13 +315,13 @@
                                 étkezési előzményeit és egészségügyi adatait a személyre szabott ajánlások készítésekor.
                             </p>
                             <div class="grid grid-cols-2 gap-3 mt-4">
-                                <div class="flex flex-col items-center p-3 bg-green-800 bg-opacity-40 rounded-lg">
+                                <div class="flex flex-col items-center p-3 bg-green-800 bg-opacity-40 rounded-lg border-2 border-green-500">
                                     <span class="text-xl font-bold">25+</span>
                                     <span class="text-sm">Támogatott diéta</span>
                                 </div>
-                                <div class="flex flex-col items-center p-3 bg-green-800 bg-opacity-40 rounded-lg">
+                                <div class="flex flex-col items-center p-3 bg-green-800 bg-opacity-40 rounded-lg border-2 border-green-500">
                                     <span class="text-xl font-bold">1000+</span>
-                                    <span class="text-sm">Étel az adatbázisban</span>
+                                    <span class="text-sm text-center">Étel az adatbázisban</span>
                                 </div>
                             </div>
                         </div>
