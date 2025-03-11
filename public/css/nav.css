@@ -1,0 +1,22 @@
+.nav-container,
+.nav-desktop-links .nav-link,
+#mobile-menu .nav-link,
+#sub-navbar a {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 16px !important;
+}
+
+.responsive-h2 {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 24px !important;
+}
+
+.responsive-h3 {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 18px !important;
+}
+
+.responsive-nav {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 14px !important;
+}

@@ -1,0 +1,41 @@
+footer, 
+footer h3, 
+footer h4, 
+footer p, 
+footer a, 
+footer li, 
+footer span {
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+footer h3 {
+  font-size: 20px !important;
+}
+
+footer h4 {
+  font-size: 16px !important;
+}
+
+footer p, 
+footer li, 
+footer a {
+  font-size: 14px !important;
+}
+
+footer .text-sm {
+  font-size: 12px !important;
+}
+
+footer h3 span.font-normal {
+  font-weight: 400 !important;
+}
+
+footer .flex.space-x-4 svg,
+footer .flex.items-center svg {
+  font-size: inherit !important;
+}
+
+footer .pt-8 p,
+footer .pt-8 a {
+  font-size: 12px !important;
+}
