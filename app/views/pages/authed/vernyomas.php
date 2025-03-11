@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="public/css/vernyomas.css">
+
 <div class="bg-gray-50 min-h-screen">
     <div class="container mx-auto px-4 py-8">
         
@@ -137,7 +138,9 @@
         </div>
     </div>
 
+
     <script>
+        
        
         const today = new Date();
         const pastWeekData = [
