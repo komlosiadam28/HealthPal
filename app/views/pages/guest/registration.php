@@ -291,29 +291,3 @@
 </div>
 <script src="public/js/script.js"></script>
 
-<style>
-    /* Custom scrollbar styles */
-    .scrollbar-thin::-webkit-scrollbar {
-        width: 6px;
-    }
-
-    .scrollbar-thin::-webkit-scrollbar-track {
-        background: rgba(229, 231, 235, 0.8);
-        border-radius: 10px;
-    }
-
-    .scrollbar-thin::-webkit-scrollbar-thumb {
-        background: #0A2C25;
-        border-radius: 10px;
-    }
-
-    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-        background: #0e382f;
-    }
-
-    /* For Firefox */
-    .scrollbar-thin {
-        scrollbar-width: thin;
-        scrollbar-color: #0A2C25 rgba(229, 231, 235, 0.8);
-    }
-</style>
