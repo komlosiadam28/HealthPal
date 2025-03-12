@@ -8,14 +8,14 @@
 <main class="container mx-auto px-4 py-8 md:py-16">
     <section class="bg-white rounded-2xl shadow-xl overflow-hidden max-w-6xl mx-auto">
         <div class="flex flex-col md:flex-row">
-            <div class="bg-gradient-to-b from-green-500 to-emerald-600 text-white p-8 md:w-2/5 flex flex-col items-center justify-center relative">
+            <div class="bg-gradient-to-b from-green-800 to-emerald-700 text-white p-8 md:w-2/5 flex flex-col items-center justify-center relative">
                 <h2 id="mentorGreeting" class="text-2xl md:text-3xl font-light mb-6 text-center">
                     Szervusz! <br>Fülöp vagyok, <span class="font-bold">én fogok segíteni neked!</span>
                 </h2>
                 
                 <img class="w-48 h-48 md:w-64 md:h-64 object-cover rounded-full shadow-lg" src="public/images/fulop-hero.webp" alt="Fülöp, a mentor">
                 
-                <div class="mt-8 bg-white/20 backdrop-blur-sm p-4 rounded-xl">
+                <div class="mt-8 bg-white/10 backdrop-blur-sm p-4 rounded-xl">
                     <p class="text-center text-lg">Kérlek regisztrálj fel az oldalra!</p>
                 </div>
                 <div class="absolute top-6 left-6 w-16 h-16 rounded-full bg-white/10"></div>
