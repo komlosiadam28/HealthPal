@@ -26,7 +26,7 @@
           <i class="fas fa-camera text-white text-xl"></i>
         </a>
       </div>
-      <a href="#" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
+      <a href="/kijelentkezes" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
         <i class="fas fa-cog text-white text-xl"></i>
       </a>
     </div>
