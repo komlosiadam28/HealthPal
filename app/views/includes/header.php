@@ -8,8 +8,8 @@
     </div>
     <span class="responsive-h2 font-medium">Health<span class="font-bold">Pal</span></span>
     <div class="hidden md:flex space-x-4 font-medium nav-desktop-links"> 
-      <a href="#" class="nav-link responsive-nav">GYIK</a> 
-      <a href="#" class="nav-link responsive-nav">Partnereink</a> 
+      <a href="/gyik" class="nav-link responsive-nav">GYIK</a> 
+      <a href="/partnerek" class="nav-link responsive-nav">Partnereink</a> 
     </div>
     <button class="md:hidden tablet-hamburger lg:hidden text-white" onclick="toggleMenu()"> ☰ </button> 
   </div>

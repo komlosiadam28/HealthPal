@@ -205,7 +205,7 @@
         <p class="text-lg mb-8 max-w-2xl mx-auto">
             Csapatunk mindig készen áll, hogy segítsen és válaszoljon minden kérdésedre a HealthPal alkalmazással kapcsolatban.
         </p>
-        <a href="#" class="inline-block bg-white text-green-800 font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition-colors duration-300">
+        <a href="/kapcsolat" class="inline-block bg-white text-green-800 font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition-colors duration-300">
             Kapcsolatfelvétel
         </a>
     </div>

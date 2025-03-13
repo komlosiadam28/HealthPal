@@ -42,10 +42,10 @@
         <h4 class="font-bold mb-4">Oldalak</h4>
         <ul class="space-y-2">
           <li><a href="/" class="text-gray-300 hover:text-white">Főoldal</a></li>
-          <li><a href="#" class="text-gray-300 hover:text-white">Funkciók</a></li>
-          <li><a href="#" class="text-gray-300 hover:text-white">Rólunk</a></li>
-          <li><a href="#" class="text-gray-300 hover:text-white">Kapcsolat</a></li>
-          <li><a href="#" class="text-gray-300 hover:text-white">GYIK</a></li>
+          <li><a href="/funkciok" class="text-gray-300 hover:text-white">Funkciók</a></li>
+          <li><a href="/rolunk" class="text-gray-300 hover:text-white">Rólunk</a></li>
+          <li><a href="/kapcsolat" class="text-gray-300 hover:text-white">Kapcsolat</a></li>
+          <li><a href="/gyik" class="text-gray-300 hover:text-white">GYIK</a></li>
         </ul>
       </div>
 

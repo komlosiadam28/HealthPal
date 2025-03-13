@@ -132,7 +132,7 @@
                 <p>Célunk, hogy mindig a legjobb élményt nyújtsuk felhasználóinknak!</p>
             </div>
             <div class="w-full md:w-1/3 text-center md:text-right">
-                <a href="#"
+                <a href="/kapcsolat"
                     class="bg-white text-green-800 hover:bg-green-500 hover:text-white font-medium py-3 px-6 rounded-md inline-block transition duration-300 border-2 border-solid border-green-600">Kapcsolatfelvétel</a>
             </div>
         </div>

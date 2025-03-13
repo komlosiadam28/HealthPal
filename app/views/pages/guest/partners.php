@@ -162,7 +162,7 @@
                             <span>Építs adatvezérelt egészségügyi szolgáltatást</span>
                         </li>
                     </ul>
-                    <a href="#" class="inline-block bg-white text-green-600 font-medium py-3 px-6 rounded-md hover:bg-green-600 hover:text-white transition duration-300">
+                    <a href="/partnerek" class="inline-block bg-white text-green-600 font-medium py-3 px-6 rounded-md hover:bg-green-600 hover:text-white transition duration-300">
                         Partnerprogram részletei
                     </a>
                 </div>
