@@ -10,13 +10,13 @@
   <div class="fixed inset-y-0 left-0 z-20 flex flex-col w-16 shadow-lg bg-gradient-to-b from-emerald-950 to-emerald-800">
     <div class="flex flex-col items-center justify-between h-full py-6">
       <div class="flex flex-col space-y-6">
-        <a href="#" class="menu-item active flex items-center justify-center w-10 h-10 rounded-lg bg-white bg-opacity-20">
+        <a href="/" class="menu-item active flex items-center justify-center w-10 h-10 rounded-lg bg-white bg-opacity-20">
           <i class="fas fa-home text-white text-xl"></i>
         </a>
-        <a href="#" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
+        <a href="/vernyomasnaplo" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
           <i class="fas fa-chart-line text-white text-xl"></i>
         </a>
-        <a href="#" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
+        <a href="/vercukor" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
           <i class="fas fa-file-alt text-white text-xl"></i>
         </a>
         <a href="#" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">

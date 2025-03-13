@@ -282,18 +282,7 @@ const initCalendar = () => {
   });
 };
 
-const initMenu = () => {
-  const menuItems = document.querySelectorAll('.menu-item');
-  menuItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-      e.preventDefault();
-      document.querySelectorAll('.menu-item.active').forEach(active => {
-        active.classList.remove('active');
-      });
-      item.classList.add('active');
-    });
-  });
-};
+
 
 const initCardAnimations = () => {
   const cards = document.querySelectorAll('.card');
