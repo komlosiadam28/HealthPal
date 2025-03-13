@@ -16,8 +16,8 @@ document.addEventListener('DOMContentLoaded', function() {
             example: "Pl. pelda@email.hu"
         },
         password: {
-            validate: (value) => /^(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$/.test(value) || "Minimum 8 karakter, tartalmazzon számot és nagybetűt.",
-            example: "Min. 8 karakter, nagybetű és szám"
+            validate: (value) => value.length >= 8 || "A jelszó minimum 8 karakter legyen",
+            example: "Min. 8 karakter"
         },
         passwordConfirmation: {
             validate: (value) => {
@@ -121,6 +121,8 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+
+
     
     function initializeButtonHandlers() {
         document.querySelectorAll('.next-button').forEach(button => {
@@ -433,4 +435,13 @@ document.addEventListener('DOMContentLoaded', function() {
         `;
         document.head.appendChild(style);
     }
+});
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.perspective-1000 > div');
+
+    cards.forEach(card => {
+        card.addEventListener('click', function() {
+            this.classList.toggle('rotate-y-180');
+        });
+    });
 });

@@ -1,22 +1,61 @@
 @import url("font.css");
+
 body {
     font-family: Raleway Regular;
     background-color: #f8f7f2;
 }
 
-.ourHistory{
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.transform-style-preserve-3d {
+    transform-style: preserve-3d;
+}
+
+.backface-hidden {
+    backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+    transform: rotateY(180deg);
+}
+
+.group:hover .group\:rotate-y-180 {
+    transform: rotateY(180deg);
+}
+
+.ourHistory {
     margin-right: 220px;
     padding-right: 190px;
 }
 
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.transform-style-3d {
+    transform-style: preserve-3d;
+}
+
+.backface-hidden {
+    backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+    transform: rotateY(180deg);
+}
+
+
 @media (max-width: 768px) {
-    .ourHistory{
+    .ourHistory {
         margin-right: 100px;
         padding-right: 50px;
     }
 }
+
 @media (max-width: 600px) {
-    .ourHistory{
+    .ourHistory {
         padding-right: 15px;
     }
 }
