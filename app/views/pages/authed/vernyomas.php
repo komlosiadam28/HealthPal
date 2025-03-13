@@ -29,20 +29,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
            
             <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-xl font-semibold text-gray-800">Heti Vérnyomás</h2>
-                    <div class="flex space-x-2">
-                        <button class="text-green-600 hover:text-green-800 bg-green-100 hover:bg-green-200 px-3 py-1 rounded-md text-sm transition duration-300">
-                            Hét
-                        </button>
-                        <button class="text-gray-600 hover:text-green-800 hover:bg-green-100 px-3 py-1 rounded-md text-sm transition duration-300">
-                            Hónap
-                        </button>
-                        <button class="text-gray-600 hover:text-green-800 hover:bg-green-100 px-3 py-1 rounded-md text-sm transition duration-300">
-                            Év
-                        </button>
-                    </div>
-                </div>
+                <h2 class="font-bold">Heti Vérnyomás</h2>
                 <div class="relative h-64 md:h-80">
                     <canvas id="bpChart"></canvas>
                 </div>
@@ -131,13 +118,13 @@
        
         const today = new Date();
         const pastWeekData = [
-            { date: new Date(today.getTime() - 6 * 24 * 60 * 60 * 1000), systolic: 118, diastolic: 75, pulse: 68, mentalState: 'calm', symptoms: '', notes: '' },
-            { date: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000), systolic: 122, diastolic: 78, pulse: 70, mentalState: 'relaxed', symptoms: '', notes: '' },
-            { date: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000), systolic: 145, diastolic: 92, pulse: 75, mentalState: 'stressed', symptoms: 'Slight headache', notes: 'After work meeting' },
-            { date: new Date(today.getTime() - 3 * 24 * 60 * 60 * 1000), systolic: 130, diastolic: 85, pulse: 72, mentalState: 'anxious', symptoms: '', notes: '' },
-            { date: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000), systolic: 125, diastolic: 82, pulse: 69, mentalState: 'calm', symptoms: '', notes: 'After medication' },
-            { date: new Date(today.getTime() - 1 * 24 * 60 * 60 * 1000), systolic: 135, diastolic: 88, pulse: 73, mentalState: 'relaxed', symptoms: '', notes: '' },
-            { date: today, systolic: 128, diastolic: 84, pulse: 71, mentalState: 'calm', symptoms: '', notes: 'Morning reading' }
+            { date: new Date(today.getTime() - 6 * 24 * 60 * 60 * 1000), systolic: 118, diastolic: 75, pulse: 68, symptoms: '', notes: '' },
+            { date: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000), systolic: 122, diastolic: 78, pulse: 70, symptoms: '', notes: '' },
+            { date: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000), systolic: 145, diastolic: 92, pulse: 75, symptoms: 'Slight headache', notes: 'After work meeting' },
+            { date: new Date(today.getTime() - 3 * 24 * 60 * 60 * 1000), systolic: 130, diastolic: 85, pulse: 72, symptoms: '', notes: '' },
+            { date: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000), systolic: 125, diastolic: 82, pulse: 69, symptoms: '', notes: 'After medication' },
+            { date: new Date(today.getTime() - 1 * 24 * 60 * 60 * 1000), systolic: 135, diastolic: 88, pulse: 73, symptoms: '', notes: '' },
+            { date: today, systolic: 128, diastolic: 84, pulse: 71, symptoms: '', notes: 'Morning reading' }
         ];
 
         
@@ -271,10 +258,7 @@
                     <td class="px-6 py-4 whitespace-nowrap">
                         <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full" style="background-color: ${status.color}20; color: ${status.color}">
                             ${status.status}
-                        </span>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        ${reading.mentalState.charAt(0).toUpperCase() + reading.mentalState.slice(1)}
+                        </span> 
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <button class="text-green-600 hover:text-green-900 mr-3">Edit</button>
