@@ -16,8 +16,8 @@ document.addEventListener('DOMContentLoaded', function() {
             example: "Pl. pelda@email.hu"
         },
         password: {
-            validate: (value) => value.length >= 8 || "A jelszó minimum 8 karakter legyen",
-            example: "Min. 8 karakter"
+            validate: (value) => /^(?=.*[AZ])(?=.*\d)[A-Za-z\d!@#$%^&*()_+={}\[\]:;"\'<>,.?\/\\|~-]{8,}$/.test(value) || "Minimum 8 karakter, tartalmazzon számot és nagybetűt.",
+            example: "Min. 8 karakter, nagybetű és szám"
         },
         passwordConfirmation: {
             validate: (value) => {
