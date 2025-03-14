@@ -5,4 +5,12 @@ class VernyomasnaploController {
         $title = "Vérnyomásnapló";
         require_once LAYOUTS_PATH . "authed.php";
     }
+
+    public function vernyomasRogzites() {
+        require_once LIB_PATH . "vernyomasRogzites.php";
+    }
+
+    public function getVernyomasAdatok() {
+        require_once LIB_PATH . "getVernyomasAdatok.php";
+    }
 }

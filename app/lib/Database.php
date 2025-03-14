@@ -55,7 +55,6 @@ class Database
         return $result;
     }
 
-    // Segédfüggvény a paraméterek kötéséhez
     private function refValues($arr)
     {
         $refs = [];
