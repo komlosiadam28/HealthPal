@@ -85,8 +85,8 @@ class LoginHandler {
             $this->showError('Nem létezik ilyen felhasználó!');
             return;
         }
-        
-        if (password_hash($password, PASSWORD_BCRYPT) . $userDetails['user_password_salt'] == $userDetails['user_password'] . $userDetails['user_password_salt']) {
+
+        if (!password_verify($password, $userDetails['user_password'])) {
             $this->showError('Helytelen jelszó!');
             return;
         }
