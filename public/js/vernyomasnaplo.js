@@ -5,6 +5,7 @@ async function fetchBPData() {
         
         if (result.success && Array.isArray(result.data)) {
             return result.data.map(item => ({
+                blood_pressure_measurement_id: item.blood_pressure_measurement_id,
                 date: new Date(item.date),
                 systolic: item.systolic,
                 diastolic: item.diastolic,
@@ -25,7 +26,7 @@ async function fetchBPData() {
 function getBPStatus(systolic, diastolic) {
     if (systolic >= 180 || diastolic >= 120) return { status: 'Hypertensive Crisis', color: '#e11d48' };
     if (systolic >= 140 || diastolic >= 90) return { status: 'Hypertension', color: '#ef4444' };
-    if ((systolic >= 130 && systolic < 140) || (diastolic >= 80 && diastolic < 90)) return { status: 'Elevated', color: '#f97316' };
+    if ((systolic >= 130 && systolic < 140) || (diastolic >= 80 && diastolic < 90)) return { status: 'Emelkedett', color: '#f97316' };
     if (systolic >= 90 && systolic < 130 && diastolic >= 60 && diastolic < 80) return { status: 'Normal', color: '#22c55e' };
     return { status: 'Low', color: '#3b82f6' };
 }
@@ -48,7 +49,7 @@ function initChart(bpData) {
             labels: labels,
             datasets: [
                 {
-                    label: 'Systolic',
+                    label: 'Szisztolés',
                     data: systolicData,
                     borderColor: '#22c55e',
                     backgroundColor: 'rgba(34, 197, 94, 0.1)',
@@ -60,7 +61,7 @@ function initChart(bpData) {
                     tension: 0.4
                 },
                 {
-                    label: 'Diastolic',
+                    label: 'Diasztolés',
                     data: diastolicData,
                     borderColor: '#10b981',
                     backgroundColor: 'rgba(16, 185, 129, 0.1)',
@@ -153,8 +154,11 @@ function populateTable(bpData) {
                 </span> 
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                <button class="text-green-600 hover:text-green-900 mr-3" data-id="${reading.blood_pressure_measurement_id}">Edit</button>
-                <button class="text-red-600 hover:text-red-900" data-id="${reading.blood_pressure_measurement_id}">Delete</button>
+                <button class="text-green-600 hover:text-green-900 mr-3" data-id="${reading.blood_pressure_measurement_id}">Modosítás</button>
+                <form action='/vernyomasnaplo/deleteVernyomasAdat' method='POST'>
+                    <input type="hidden" name="id" value="${reading.blood_pressure_measurement_id}">
+                    <button type="submit" class="text-red-600 hover:text-red-900" data-id="${reading.blood_pressure_measurement_id}">Törlés</button>
+                </form>
             </td>
         `;
         

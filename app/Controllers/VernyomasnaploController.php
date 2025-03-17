@@ -13,4 +13,8 @@ class VernyomasnaploController {
     public function getVernyomasAdatok() {
         require_once LIB_PATH . "getVernyomasAdatok.php";
     }
+
+    public function deleteVernyomasAdat() {
+        require_once LIB_PATH . "deleteVernyomasAdat.php";
+    }
 }
