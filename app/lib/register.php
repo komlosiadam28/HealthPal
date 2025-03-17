@@ -191,29 +191,17 @@ class RegistrationHandler {
         }
     }
 
-    public function generateRandomSalt() {
-        $characters = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-        $salt = '';
-        for ($i = 0; $i < 64; $i++) {
-            $salt .= $characters[random_int(0, strlen($characters) - 1)];
-        }
-        return $salt;
-    }
-
     public function register($userName, $userEmail, $userBirthday, $userPassword, $userHeight, $userIsAllergic, $userIsAllergicToMedicines, $userIsTakingMedicine, $userIsHaveHealthProblem, $userIsHaveChronicIllness, $userIsDoctor, $genderId, $activityId, $userWeight, $goalId)
     {
-        $userPasswordSalt = $this->generateRandomSalt();
-
         $query = "INSERT INTO " . DB_PREFIX . "user 
-          (user_name, user_email, user_birthday, user_password, user_password_salt, user_height, user_is_allergic, user_is_allergic_to_medicines, user_is_taking_medicine, user_is_have_health_problem, user_is_have_chronic_illness, user_is_doctor, gender_id, activity_id)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+          (user_name, user_email, user_birthday, user_password, user_height, user_is_allergic, user_is_allergic_to_medicines, user_is_taking_medicine, user_is_have_health_problem, user_is_have_chronic_illness, user_is_doctor, gender_id, activity_id)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $params = [
             $userName,
             $userEmail,
             $userBirthday,
             $userPassword,
-            $userPasswordSalt,
             $userHeight,
             $userIsAllergic,
             $userIsAllergicToMedicines,
