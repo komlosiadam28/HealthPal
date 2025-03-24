@@ -280,7 +280,7 @@ class RegistrationHandler {
             $this->showError('Hiba történt a cél meghatározása során!');
             return;
         }
-        
+
         $userData = [
             'username' => $this->formData['username'],
             'email' => $this->formData['email'],
@@ -332,7 +332,6 @@ class RegistrationHandler {
             alert('$message');
             window.location.href = '/';
             </script>";
-        exit();
     }
     
     private function showSuccess(): void {
