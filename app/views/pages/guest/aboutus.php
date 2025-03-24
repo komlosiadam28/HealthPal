@@ -1,23 +1,27 @@
 <link rel="stylesheet" href="public/css/aboutus.css">
 <section class="relative py-16 overflow-hidden mt-5">
+    <div class="absolute -bottom-4 -right-20 w-48 h-48 bg-emerald-500 rounded-full opacity-10 blur-xl"></div>
+    <div class="absolute top-20 left-10 w-32 h-32 bg-[#0A2C25] rounded-full opacity-10 blur-xl"></div>
     <div class="container mx-auto px-4 relative z-10">
         <div class="text-center max-w-3xl mx-auto">
-            <span class="inline-block px-4 py-1 rounded-full bg-green-100 text-green-800 text-sm font-medium mb-4">Ismerj meg minket</span>
-            <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-700 to-teal-600 mb-6">
+            <span class="inline-block px-4 py-1 rounded-full bg-green-100 text-[#0A2C25] text-sm font-medium mb-4">Ismerj meg minket</span>
+            <h1 class="text-4xl md:text-5xl font-bold text-[#0A2C25] mb-3">
                 Rólunk
             </h1>
+            <div class="h-1 w-24 bg-emerald-500 rounded-full mx-auto mb-6"></div>
             <p class="text-xl text-gray-700 mb-8">
-                A HealthPal-nál egy dolgot helyezünk előtérbe: <span class="italic font-medium text-green-700">az egészségedet</span>.
+                A HealthPal-nál egy dolgot helyezünk előtérbe: <span class="italic font-medium text-[#0A2C25]">az egészségedet</span>.
             </p>
             <div class="flex justify-center space-x-4 items-center">
-                <a href="#team" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg shadow-md transition duration-300 transform hover:-translate-y-1">
+                <a href="#team" class="px-6 py-3 bg-[#0A2C25] text-white rounded-lg shadow-lg hover:bg-[#14543E] transition duration-300 transform hover:-translate-y-1">
                     Csapatunk
                 </a>
-                <a href="#mission" class="px-6 py-3 bg-white hover:bg-gray-50 text-green-700 border border-green-200 rounded-lg shadow-sm transition duration-300 transform hover:-translate-y-1">
+                <a href="#mission" class="px-6 py-3 bg-white text-[#0A2C25] border border-[#0A2C25] rounded-lg hover:bg-gray-50 transition duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
                     Küldetésünk
                 </a>
             </div>
         </div>
+    </div>
 </section>
 
 <section class="py-24 bg-gradient-to-br from-white to-gray-50 overflow-hidden">

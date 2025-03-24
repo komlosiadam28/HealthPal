@@ -1,12 +1,41 @@
 @import url("font.css");
 
+
 body {
     background-color: #f8f7f3;
-    font-family: Raleway Regular;
+    font-family: 'Raleway Regular';
 }
+
 .custom-green {
-    color: #2a7d4f;
+    color: #0A2C25;
 }
+
 .custom-container {
     max-width: 1200px;
+}
+
+.input-focus-effect:focus {
+    box-shadow: 0 0 0 3px rgba(10, 44, 37, 0.2);
+}
+
+.gradient-border {
+    position: relative;
+    border-radius: 0.75rem;
+    background: linear-gradient(#fff, #fff) padding-box,
+               linear-gradient(90deg, #0A2C25 0%, #1d594c 100%) border-box;
+    border: 2px solid transparent;
+}
+
+.backdrop-blur {
+    backdrop-filter: blur(8px);
+}
+
+.floating-animation {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
 }
