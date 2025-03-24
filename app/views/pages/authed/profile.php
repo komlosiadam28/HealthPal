@@ -1,7 +1,4 @@
 <link rel="stylesheet" href="public/css/profile.css">
-<style>
- 
-</style>
 
 <div class="min-h-screen bg-emerald-100 relative overflow-hidden">
 
@@ -161,11 +158,11 @@
             <div class="grid grid-cols-3 gap-2 w-full mb-6">
               <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
                 <p class="text-xs text-emerald-800">Magasság</p>
-                <p class="font-medium">169 cm</p>
+                <p class="font-medium magassag"></p>
               </div>
               <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
                 <p class="text-xs text-emerald-800">Testsúly</p>
-                <p class="font-medium">120.2 kg</p>
+                <p class="font-medium suly"></p>
               </div>
               <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
                 <p class="text-xs text-emerald-800">BMI</p>

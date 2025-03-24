@@ -1,13 +1,13 @@
 const initProgressRing = () => {
   const circle = document.querySelector('.progress-ring__circle');
   if (!circle) return;
-  
+
   const radius = circle.r.baseVal.value;
   const circumference = radius * 2 * Math.PI;
-  
+
   circle.style.strokeDasharray = `${circumference} ${circumference}`;
   circle.style.strokeDashoffset = `${circumference}`;
-  
+
   function setProgress(percent) {
     const offset = circumference - percent / 100 * circumference;
     circle.style.strokeDashoffset = offset;
@@ -28,7 +28,7 @@ const initProgressRing = () => {
 const initGlucoseChart = () => {
   const glucoseCtx = document.getElementById('glucoseChart');
   if (!glucoseCtx) return;
-  
+
   const data = {
     labels: ['04:00', '08:00', '11:00', '12:00', '14:00', '16:00', '18:00', '20:00'],
     datasets: [
@@ -122,7 +122,7 @@ const initGlucoseChart = () => {
 const initBloodPressureChart = () => {
   const bpCtx = document.getElementById('bloodPressureChart');
   if (!bpCtx) return;
-  
+
   const data = {
     labels: ['01.16', '01.17', '01.18', '01.19', '01.20'],
     datasets: [
@@ -234,34 +234,34 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-  
+
 
   const bubblesContainer = document.getElementById('bubbles');
   if (bubblesContainer) {
     const numBubbles = 15;
-    
+
     for (let i = 0; i < numBubbles; i++) {
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
-      
-      
+
+
       const size = Math.floor(Math.random() * 100) + 20;
       const left = Math.floor(Math.random() * 100);
       const top = Math.floor(Math.random() * 100);
-      
+
       bubble.style.width = `${size}px`;
       bubble.style.height = `${size}px`;
       bubble.style.left = `${left}%`;
       bubble.style.top = `${top}%`;
-      
+
 
       const delay = Math.random() * 5;
       bubble.style.animationDelay = `${delay}s`;
-      
+
 
       const duration = Math.random() * 5 + 5;
       bubble.style.animationDuration = `${duration}s`;
-      
+
       bubblesContainer.appendChild(bubble);
     }
   }
@@ -311,45 +311,45 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
- document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   const bubblesContainer = document.getElementById('bubbles');
   const numBubbles = 15;
-  
+
   for (let i = 0; i < numBubbles; i++) {
     const bubble = document.createElement('div');
     bubble.className = 'bubble';
-    
-    
+
+
     const size = Math.floor(Math.random() * 100) + 20;
     const left = Math.floor(Math.random() * 100);
     const top = Math.floor(Math.random() * 100);
-    
+
     bubble.style.width = `${size}px`;
     bubble.style.height = `${size}px`;
     bubble.style.left = `${left}%`;
     bubble.style.top = `${top}%`;
-    
- 
+
+
     const delay = Math.random() * 5;
     bubble.style.animationDelay = `${delay}s`;
-    
-   
+
+
     const duration = Math.random() * 5 + 5;
     bubble.style.animationDuration = `${duration}s`;
-    
+
     bubblesContainer.appendChild(bubble);
   }
-  
- 
-  
+
+
+
 
   const bpCanvas = document.getElementById('bloodPressureChart');
   if (bpCanvas && typeof Chart !== 'undefined') {
-   
+
     const dates = ['01.01', '01.05', '01.10', '01.15', '01.20'];
     const systolic = [140, 148, 153, 145, 155];
     const diastolic = [90, 95, 92, 94, 97];
-    
+
     const bpChart = new Chart(bpCanvas.getContext('2d'), {
       type: 'line',
       data: {
@@ -405,3 +405,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+async function getUserData() {
+  try {
+    const response = await fetch('/profil/getProfilAdatok');
+    if (!response.ok) {
+      throw new Error('Hálózati hiba történt');
+    }
+    const data = await response.json();
+    const userData = data.data;
+    
+    document.querySelector('.magassag').textContent = `${userData.user_height} cm`;
+  } catch (error) {
+    console.error('Hiba történt:', error);
+  }
+}
+getUserData();
+
+async function getWeightData() {
+  try {
+    const response = await fetch('/suly');
+    if (!response.ok) {
+      throw new Error('Hálózati hiba történt');
+    }
+    const data = await response.json();
+    const weightData = data.data[0];
+    
+    document.querySelector('.suly').textContent = `${weightData.user_weight_weight} kg`;
+  } catch (error) {
+    console.error('Hiba történt:', error);
+  }
+}
+getWeightData();
