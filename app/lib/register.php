@@ -227,8 +227,7 @@ class RegistrationHandler {
                 $userId,
             ];
             $this->database->query($query2, $params2);
-
-            $goalId = 1;
+            
             $query3 = "INSERT INTO " . DB_PREFIX . "user_goal 
               (goal_id, user_id)
               VALUES (?, ?)";
