@@ -217,9 +217,7 @@ function displayStats() {
         lastDate.toLocaleTimeString('hu-HU', {hour: '2-digit', minute:'2-digit'});
 }
 
-document.getElementById('bsForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
+document.getElementById('bsForm').onsubmit = function() {
     const bloodSugar = parseFloat(document.getElementById('bloodSugar').value);
     const readingTime = document.getElementById('readingTime').value;
     const mealInfo = document.getElementById('mealInfo').value;
@@ -252,10 +250,8 @@ document.getElementById('bsForm').addEventListener('submit', function(e) {
     populateTable();
     displayStats();
     
-    this.reset();
-    
-    alert('Mérés sikeresen elmentve!');
-});
+    return true;
+};
 
 window.onload = function() {
     initChart();

@@ -32,12 +32,6 @@
                         <button class="text-green-600 hover:text-green-800 bg-green-100 hover:bg-green-200 px-3 py-1 rounded-md text-sm transition duration-300">
                             Hét
                         </button>
-                        <button class="text-gray-600 hover:text-green-800 hover:bg-green-100 px-3 py-1 rounded-md text-sm transition duration-300">
-                            Hónap
-                        </button>
-                        <button class="text-gray-600 hover:text-green-800 hover:bg-green-100 px-3 py-1 rounded-md text-sm transition duration-300">
-                            Év
-                        </button>
                     </div>
                 </div>
                 <div class="relative h-64 md:h-80">
@@ -61,7 +55,7 @@
 
             <div class="bg-white p-6 rounded-xl shadow-md">
                 <h2 class="text-xl font-semibold text-gray-800 mb-6">Új Mérés Rögzítése</h2>
-                <form id="bsForm" class="space-y-5">
+                <form action="/vercukor/vercukorHozzaadas" method="POST" id="bsForm" class="space-y-5">
                     <div>
                         <label for="bloodSugar" class="block text-sm font-medium text-gray-700 mb-1">Vércukorszint (mmol/L)</label>
                         <input type="number" id="bloodSugar" name="bloodSugar" step="0.1" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="6.7" required>
@@ -70,49 +64,22 @@
                     <div>
                         <label for="readingTime" class="block text-sm font-medium text-gray-700 mb-1">Mérés Ideje</label>
                         <select id="readingTime" name="readingTime" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
-                            <option value="fasting">Éhgyomri</option>
-                            <option value="beforeBreakfast">Reggeli Előtt</option>
-                            <option value="afterBreakfast">Reggeli Után (2ó)</option>
-                            <option value="beforeLunch">Ebéd Előtt</option>
-                            <option value="afterLunch">Ebéd Után (2ó)</option>
-                            <option value="beforeDinner">Vacsora Előtt</option>
-                            <option value="afterDinner">Vacsora Után (2ó)</option>
-                            <option value="bedtime">Lefekvés Előtt</option>
-                            <option value="night">Éjszaka</option>
-                            <option value="other">Egyéb</option>
+                            <option value="Éhgyomri">Éhgyomri</option>
+                            <option value="Reggeli Előtt">Reggeli Előtt</option>
+                            <option value="Reggeli Után (2ó)">Reggeli Után (2ó)</option>
+                            <option value="Ebéd Előtt">Ebéd Előtt</option>
+                            <option value="Ebéd Után (2ó)">Ebéd Után (2ó)</option>
+                            <option value="Vacsora Előtt">Vacsora Előtt</option>
+                            <option value="Vacsora Után (2ó)">Vacsora Után (2ó)</option>
+                            <option value="Lefekvés Előtt">Lefekvés Előtt</option>
+                            <option value="Éjszaka">Éjszaka</option>
+                            <option value="Egyéb">Egyéb</option>
                         </select>
                     </div>
 
                     <div>
                         <label for="mealInfo" class="block text-sm font-medium text-gray-700 mb-1">Étkezési Információ</label>
                         <textarea id="mealInfo" name="mealInfo" rows="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent custom-scrollbar" placeholder="Mit ettél? Szénhidrát becslés, ha ismert"></textarea>
-                    </div>
-
-                    <div>
-                        <label for="insulinDose" class="block text-sm font-medium text-gray-700 mb-1">Inzulin Dózis (egység)</label>
-                        <input type="number" id="insulinDose" name="insulinDose" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="0">
-                    </div>
-
-                    <div>
-                        <label for="insulinType" class="block text-sm font-medium text-gray-700 mb-1">Inzulin Típus</label>
-                        <select id="insulinType" name="insulinType" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
-                            <option value="none">Nincs</option>
-                            <option value="rapid">Gyors Hatású</option>
-                            <option value="short">Rövid Hatású</option>
-                            <option value="intermediate">Közepes Hatású</option>
-                            <option value="long">Hosszú Hatású</option>
-                            <option value="mixed">Kevert</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="activity" class="block text-sm font-medium text-gray-700 mb-1">Fizikai Aktivitás</label>
-                        <select id="activity" name="activity" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
-                            <option value="none">Nincs</option>
-                            <option value="light">Enyhe</option>
-                            <option value="moderate">Közepes</option>
-                            <option value="intense">Intenzív</option>
-                        </select>
                     </div>
 
                     <div>
