@@ -1,18 +1,11 @@
-const today = new Date();
-const pastWeekData = [
-    { date: new Date(today.getTime() - 6 * 24 * 60 * 60 * 1000), bloodSugar: 5.4, readingTime: 'fasting', mealInfo: '', insulinDose: 0, insulinType: 'none', activity: 'none', notes: '' },
-    { date: new Date(today.getTime() - 5 * 24 * 60 * 60 * 1000), bloodSugar: 8.1, readingTime: 'afterBreakfast', mealInfo: 'Zabkása banánnal', insulinDose: 4, insulinType: 'rapid', activity: 'none', notes: '' },
-    { date: new Date(today.getTime() - 4 * 24 * 60 * 60 * 1000), bloodSugar: 9.3, readingTime: 'afterLunch', mealInfo: 'Szendvics és chips', insulinDose: 6, insulinType: 'rapid', activity: 'none', notes: 'Munkahelyi stressz' },
-    { date: new Date(today.getTime() - 3 * 24 * 60 * 60 * 1000), bloodSugar: 6.1, readingTime: 'beforeDinner', mealInfo: '', insulinDose: 0, insulinType: 'none', activity: 'moderate', notes: '30 perces séta' },
-    { date: new Date(today.getTime() - 2 * 24 * 60 * 60 * 1000), bloodSugar: 7.1, readingTime: 'bedtime', mealInfo: 'Kis alma nassolás', insulinDose: 0, insulinType: 'none', activity: 'none', notes: '' },
-    { date: new Date(today.getTime() - 1 * 24 * 60 * 60 * 1000), bloodSugar: 5.1, readingTime: 'fasting', mealInfo: '', insulinDose: 10, insulinType: 'long', activity: 'none', notes: '' },
-    { date: today, bloodSugar: 7.3, readingTime: 'afterBreakfast', mealInfo: 'Pirítós tojással', insulinDose: 3, insulinType: 'rapid', activity: 'light', notes: 'Reggeli nyújtás' }
-];
+
+let pastWeekData = [];
+
 
 function getBSStatus(bloodSugar, readingTime) {
-    const isFasting = ['fasting', 'beforeBreakfast'].includes(readingTime);
-    const isPostMeal = ['afterBreakfast', 'afterLunch', 'afterDinner'].includes(readingTime);
-    
+    const isFasting = ['éhgyomri', 'reggeli előtti'].includes(readingTime);
+    const isPostMeal = ['reggeli utáni', 'ebéd utáni', 'vacsora utáni'].includes(readingTime);
+
     if (isFasting) {
         if (bloodSugar < 3.9) return { status: 'Alacsony', color: '#3b82f6' };
         if (bloodSugar >= 3.9 && bloodSugar <= 5.5) return { status: 'Normál', color: '#22c55e' };
@@ -31,191 +24,158 @@ function getBSStatus(bloodSugar, readingTime) {
     }
 }
 
-function formatReadingTime(readingTime) {
-    const formats = {
-        'fasting': 'Éhgyomri',
-        'beforeBreakfast': 'Reggeli Előtt',
-        'afterBreakfast': 'Reggeli Után',
-        'beforeLunch': 'Ebéd Előtt',
-        'afterLunch': 'Ebéd Után',
-        'beforeDinner': 'Vacsora Előtt',
-        'afterDinner': 'Vacsora Után',
-        'bedtime': 'Lefekvés Előtt',
-        'night': 'Éjszaka',
-        'other': 'Egyéb'
-    };
-    return formats[readingTime] || readingTime;
+
+async function fetchBloodSugarData() {
+    try {
+        const response = await fetch('/vercukor/getVercukorAdatok');
+        const result = await response.json();
+
+        if (result.success) {
+
+            pastWeekData = result.data.map(item => ({
+                id: item.id,
+                date: new Date(item.date),
+                bloodSugar: parseFloat(item.value),
+                readingTime: getReadingTimeFromTypeId(item.type_id),
+                mealInfo: item.meal_info || '',
+                notes: item.notes || ''
+            })).sort((a, b) => a.date - b.date);
+
+            return pastWeekData;
+        } else {
+            console.error('Sikertelen adatlekérés');
+            return [];
+        }
+    } catch (error) {
+        console.error('Hiba az adatok lekérésekor:', error);
+        return [];
+    }
 }
 
-function initChart() {
-    const ctx = document.getElementById('bsChart').getContext('2d');
-    
-    const labels = pastWeekData.map(data => {
-        const date = new Date(data.date);
-        return date.toLocaleDateString('hu-HU', { weekday: 'short', month: 'short', day: 'numeric' });
-    });
-    
-    const bloodSugarData = pastWeekData.map(data => data.bloodSugar);
-    const statusColors = pastWeekData.map(data => getBSStatus(data.bloodSugar, data.readingTime).color);
 
-    window.bsChart = new Chart(ctx, {
+function getReadingTimeFromTypeId(typeId) {
+    const typeMapping = {
+        1: 'éhgyomri',
+        2: 'reggeli előtti',
+        3: 'reggeli utáni',
+        4: 'ebéd előtti',
+        5: 'ebéd utáni',
+        6: 'vacsora előtti',
+        7: 'vacsora utáni',
+        8: 'lefekvés előtti',
+        9: 'éjszakai'
+    };
+    return typeMapping[typeId] || 'egyéb';
+}
+
+
+function initChart(data) {
+    const ctx = document.getElementById('bsChart').getContext('2d');
+
+
+    if (!data || data.length === 0) {
+        console.error('Nincs grafikon adat');
+        return;
+    }
+
+
+    if (window.bloodSugarChart) {
+        window.bloodSugarChart.destroy();
+    }
+
+    const labels = data.map(item => {
+        const date = new Date(item.date);
+        return date.toLocaleDateString('hu-HU', {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric'
+        });
+    });
+
+    const bloodSugarValues = data.map(item => item.bloodSugar);
+    const statusColors = data.map(item => getBSStatus(item.bloodSugar, item.readingTime).color);
+
+    window.bloodSugarChart = new Chart(ctx, {
         type: 'line',
         data: {
             labels: labels,
-            datasets: [
-                {
-                    label: 'Vércukorszint',
-                    data: bloodSugarData,
-                    borderColor: '#22c55e',
-                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                    pointBackgroundColor: statusColors,
-                    pointBorderColor: '#ffffff',
-                    pointRadius: 6,
-                    pointHoverRadius: 8,
-                    fill: false,
-                    tension: 0.4
-                }
-            ]
+            datasets: [{
+                label: 'Vércukorszint',
+                data: bloodSugarValues,
+                borderColor: 'green',
+                backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                pointBackgroundColor: statusColors,
+                pointRadius: 6,
+                tension: 0.1
+            }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'top',
-                },
-                tooltip: {
-                    mode: 'index',
-                    intersect: false,
-                    callbacks: {
-                        afterLabel: function(context) {
-                            const index = context.dataIndex;
-                            const bloodSugar = bloodSugarData[index];
-                            const readingTime = pastWeekData[index].readingTime;
-                            const status = getBSStatus(bloodSugar, readingTime).status;
-                            const readingTimeFormatted = formatReadingTime(readingTime);
-                            return [`Állapot: ${status}`, `Idő: ${readingTimeFormatted}`];
-                        }
-                    }
-                }
-            },
             scales: {
                 y: {
                     beginAtZero: false,
-                    min: 2,
-                    max: 15,
-                    grid: {
-                        drawBorder: false,
-                        color: 'rgba(0, 0, 0, 0.05)'
-                    },
-                    ticks: {
-                        stepSize: 2
-                    }
-                },
-                x: {
-                    grid: {
-                        display: false
-                    }
-                }
-            },
-            elements: {
-                line: {
-                    borderWidth: 3
+                    min: Math.min(...bloodSugarValues) - 1,
+                    max: Math.max(...bloodSugarValues) + 1
                 }
             }
         }
     });
 }
 
-function populateTable() {
+
+function updateStats(data) {
+    if (data.length === 0) return;
+
+    const bloodSugarValues = data.map(item => item.bloodSugar);
+    const avgBloodSugar = (bloodSugarValues.reduce((a, b) => a + b, 0) / bloodSugarValues.length).toFixed(1);
+
+    document.getElementById('avgBloodSugar').textContent = `${avgBloodSugar} mmol/L`;
+
+    const estimatedA1C = (2.59 + (avgBloodSugar * 1.59)).toFixed(1);
+    document.getElementById('estimatedA1C').textContent = `${estimatedA1C}%`;
+
+    const lastReading = data[data.length - 1];
+    const status = getBSStatus(lastReading.bloodSugar, lastReading.readingTime);
+
+    document.getElementById('bsStatus').textContent = status.status;
+    document.getElementById('bsStatus').style.color = status.color;
+
+    document.getElementById('lastChecked').textContent = lastReading.date.toLocaleString('hu-HU');
+}
+
+
+function populateTable(data) {
     const tableBody = document.getElementById('readingsTableBody');
     tableBody.innerHTML = '';
 
-    const sortedData = [...pastWeekData].sort((a, b) => b.date - a.date);
-
-    sortedData.forEach(reading => {
+    data.reverse().forEach(item => {
         const row = document.createElement('tr');
-        const status = getBSStatus(reading.bloodSugar, reading.readingTime);
-        
+        const status = getBSStatus(item.bloodSugar, item.readingTime);
+
         row.innerHTML = `
-            <td class="px-6 py-4 whitespace-nowrap">
-                <div class="text-sm text-gray-900">${reading.date.toLocaleDateString('hu-HU')}</div>
-                <div class="text-sm text-gray-500">${reading.date.toLocaleTimeString('hu-HU', {hour: '2-digit', minute:'2-digit'})}</div>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-                <div class="text-sm text-gray-900">${reading.bloodSugar.toFixed(1)}</div>
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap">
-                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full" style="background-color: ${status.color}20; color: ${status.color}">
+            <td class="px-6 py-4">${item.date.toLocaleString('hu-HU')}</td>
+            <td class="px-6 py-4">${item.bloodSugar.toFixed(1)} mmol/L</td>
+            <td class="px-6 py-4">
+                <span style="background-color: ${status.color}20; color: ${status.color}" class="px-2 py-1 rounded">
                     ${status.status}
                 </span>
             </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                ${formatReadingTime(reading.readingTime)}
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                ${reading.insulinDose > 0 ? reading.insulinDose + 'e ' + getInsulinTypeTranslation(reading.insulinType) : 'Nincs'}
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                ${getActivityTranslation(reading.activity)}
-            </td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                <button class="text-green-600 hover:text-green-900 mr-3">Szerkesztés</button>
-                <button class="text-red-600 hover:text-red-900">Törlés</button>
+            <td class="px-6 py-4">${item.readingTime}</td>
+            <td class="px-6 py-4">
+                <form action='/vercukor/torles' method='POST'>
+                    <input type="hidden" name="id" value="${item.id}"> 
+                    <button class="text-red-600 hover:text-red-900">Törlés</button>
+                </form>
+
+                <button class="text-green-600 hover:text-green-900">Szerkesztés</button>
             </td>
         `;
-        
+
         tableBody.appendChild(row);
     });
 }
 
-function getInsulinTypeTranslation(insulinType) {
-    const translations = {
-        'none': 'Nincs',
-        'rapid': 'Gyors Hatású',
-        'short': 'Rövid Hatású',
-        'intermediate': 'Közepes Hatású',
-        'long': 'Hosszú Hatású',
-        'mixed': 'Kevert'
-    };
-    return translations[insulinType] || insulinType;
-}
-
-function getActivityTranslation(activity) {
-    const translations = {
-        'none': 'Nincs',
-        'light': 'Enyhe',
-        'moderate': 'Közepes',
-        'intense': 'Intenzív'
-    };
-    return translations[activity] || activity;
-}
-
-function displayStats() {
-    const bloodSugarValues = pastWeekData.map(reading => reading.bloodSugar);
-    
-    const avgBloodSugar = (bloodSugarValues.reduce((a, b) => a + b, 0) / bloodSugarValues.length).toFixed(1);
-    document.getElementById('avgBloodSugar').textContent = avgBloodSugar + ' mmol/L';
-    
-    const estimatedA1C = (2.59 + (avgBloodSugar * 1.59)).toFixed(1);
-    document.getElementById('estimatedA1C').textContent = estimatedA1C + '%';
-    
-    let overallStatus;
-    if (estimatedA1C < 5.7) {
-        overallStatus = { status: 'Normál', color: '#22c55e' };
-    } else if (estimatedA1C >= 5.7 && estimatedA1C <= 6.4) {
-        overallStatus = { status: 'Prediabétesz', color: '#f97316' };
-    } else {
-        overallStatus = { status: 'Diabétesz', color: '#ef4444' };
-    }
-    
-    document.getElementById('bsStatus').textContent = overallStatus.status;
-    document.getElementById('bsStatus').style.color = overallStatus.color;
-    
-    const lastDate = new Date(Math.max(...pastWeekData.map(reading => reading.date.getTime())));
-    document.getElementById('lastChecked').textContent = lastDate.toLocaleDateString('hu-HU') + ' ' + 
-        lastDate.toLocaleTimeString('hu-HU', {hour: '2-digit', minute:'2-digit'});
-}
 
 document.getElementById('bsForm').onsubmit = function() {
     const bloodSugar = parseFloat(document.getElementById('bloodSugar').value);
@@ -253,8 +213,31 @@ document.getElementById('bsForm').onsubmit = function() {
     return true;
 };
 
-window.onload = function() {
-    initChart();
-    populateTable();
-    displayStats();
-};
+function getTypeIdFromReadingTime(readingTime) {
+    const typeMapping = {
+        'éhgyomri': 1,
+        'reggeli előtti': 2,
+        'reggeli utáni': 3,
+        'ebéd előtti': 4,
+        'ebéd utáni': 5,
+        'vacsora előtti': 6,
+        'vacsora utáni': 7,
+        'lefekvés előtti': 8,
+        'éjszakai': 9
+    };
+    return typeMapping[readingTime] || 10;
+}
+
+
+window.addEventListener('load', async () => {
+    try {
+        const data = await fetchBloodSugarData();
+        if (data.length > 0) {
+            initChart(data);
+            populateTable(data);
+            updateStats(data);
+        }
+    } catch (error) {
+        console.error('Inicializálási hiba:', error);
+    }
+});

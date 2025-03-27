@@ -1,56 +1,34 @@
 <?php
 require_once LIB_PATH . 'Database.php';
 
-define('BS_MIN', 1.0);   // Minimum blood sugar level
-define('BS_MAX', 30.0);  // Maximum blood sugar level
+define('BP_UPPER_MIN', 50);
+define('BP_UPPER_MAX', 250);
+define('BP_LOWER_MIN', 30);
+define('BP_LOWER_MAX', 200);
+define('BP_PULSE_MIN', 30);
+define('BP_PULSE_MAX', 220);
 
-function getBloodGlucoseMeasurementTypeId($typeName, $db) {
-    $query = "SELECT blood_glucose_measurement_type_id 
-              FROM " . DB_PREFIX . "blood_glucose_measurement_type 
-              WHERE blood_glucose_measurement_type_name = ?";
-    
-    try {
-        $result = $db->query($query, [$typeName]);
-        
-        if ($result && count($result) > 0) {
-            return $result[0]['blood_glucose_measurement_type_id'];
-        } else {
-            // Fallback to default type if not found
-            return 1;
-        }
-    } catch (Exception $e) {
-        error_log("Hiba a vércukor mérési típus lekérdezése közben: " . $e->getMessage());
-        // Fallback to default type in case of error
-        return 1;
-    }
-}
-
-function addBloodSugarMeasurement(
-    $value,
-    $type,
+function addBloodPressureMeasurement(
+    $upperValue,
+    $lowerValue,
+    $pulse,
+    $symptoms,
     $notes,
     $date,
     $userId,
     $db
 ) {
-    // Get the type ID dynamically
-    $typeId = getBloodGlucoseMeasurementTypeId($type, $db);
-
-    $query = "INSERT INTO " . DB_PREFIX . "blood_glucose_measurement
-              (blood_glucose_measurement_value, 
-               blood_glucose_measurement_eat_infos, 
-               blood_glucose_measurement_notes, 
-               blood_glucose_measurement_date, 
-               blood_glucose_measurement_type_id, 
-               user_id)
-              VALUES (?, ?, ?, ?, ?, ?)";
+    $query = "INSERT INTO " . DB_PREFIX . "blood_pressure_measurement 
+              (blood_pressure_measurement_upper_value, blood_pressure_measurement_lower_value, blood_pressure_measurement_pulse, blood_pressure_measurement_symptoms, blood_pressure_measurement_notes, blood_pressure_measurement_date, user_id) 
+              VALUES (?, ?, ?, ?, ?, ?, ?)";
 
     $params = [
-        $value,
-        $type,
+        $upperValue,
+        $lowerValue,
+        $pulse,
+        $symptoms,
         $notes,
         $date,
-        $typeId,
         $userId
     ];
 
@@ -58,47 +36,49 @@ function addBloodSugarMeasurement(
         $result = $db->query($query, $params);
         return true;
     } catch (Exception $e) {
-        error_log("Hiba a vércukor adat mentése közben: " . $e->getMessage());
+        error_log("Hiba a vérnyomás adat mentése közben: " . $e->getMessage());
         throw $e;
     }
 }
 
-function validateBloodSugarData($data) {
+function validateBloodPressureData($data)
+{
     $errors = [];
     $validatedData = [];
 
-    // Validate blood sugar value
-    if (!isset($data['bloodSugar']) || !is_numeric($data['bloodSugar'])) {
-        $errors[] = "A vércukorszint kötelező és számnak kell lennie.";
-    } elseif ((float)$data['bloodSugar'] < BS_MIN || (float)$data['bloodSugar'] > BS_MAX) {
-        $errors[] = "A vércukorszintnek " . BS_MIN . " és " . BS_MAX . " között kell lennie.";
+    if (!isset($data['systolic']) || !is_numeric($data['systolic'])) {
+        $errors[] = "A szisztolés érték kötelező és számnak kell lennie.";
+    } elseif ($data['systolic'] < BP_UPPER_MIN || $data['systolic'] > BP_UPPER_MAX) {
+        $errors[] = "A szisztolés értéknek " . BP_UPPER_MIN . " és " . BP_UPPER_MAX . " között kell lennie.";
     } else {
-        $validatedData['value'] = (float)$data['bloodSugar'];
+        $validatedData['upperValue'] = (int)$data['systolic'];
     }
 
-    // Validate reading time
-    $validReadingTimes = [
-        'Éhgyomri', 
-        'Reggeli Előtt', 
-        'Reggeli Után (2ó)', 
-        'Ebéd Előtt', 
-        'Ebéd Után (2ó)', 
-        'Vacsora Előtt', 
-        'Vacsora Után (2ó)', 
-        'Lefekvés Előtt', 
-        'Éjszaka', 
-        'Egyéb'
-    ];
+    if (!isset($data['diastolic']) || !is_numeric($data['diastolic'])) {
+        $errors[] = "A diasztolés érték kötelező és számnak kell lennie.";
+    } elseif ($data['diastolic'] < BP_LOWER_MIN || $data['diastolic'] > BP_LOWER_MAX) {
+        $errors[] = "A diasztolés értéknek " . BP_LOWER_MIN . " és " . BP_LOWER_MAX . " között kell lennie.";
+    } else {
+        $validatedData['lowerValue'] = (int)$data['diastolic'];
+    }
 
-    // If readingTime is not set or not in valid times, default to 'Egyéb'
-    $validatedData['type'] = isset($data['readingTime']) && in_array($data['readingTime'], $validReadingTimes) 
-        ? $data['readingTime'] 
-        : 'Egyéb';
+    if (isset($data['pulse']) && $data['pulse'] !== '') {
+        if (!is_numeric($data['pulse'])) {
+            $errors[] = "A pulzus értéknek számnak kell lennie.";
+        } elseif ((int)$data['pulse'] < BP_PULSE_MIN || (int)$data['pulse'] > BP_PULSE_MAX) {
+            $errors[] = "A pulzus értéknek " . BP_PULSE_MIN . " és " . BP_PULSE_MAX . " között kell lennie.";
+        } else {
+            $validatedData['pulse'] = (int)$data['pulse'];
+        }
+    } else {
+        $validatedData['pulse'] = null;
+    }
 
-    // Optional notes (sanitize if provided)
-    $validatedData['notes'] = isset($data['notes']) && trim($data['notes']) !== '' 
-        ? htmlspecialchars(trim($data['notes']), ENT_QUOTES, 'UTF-8') 
-        : '';
+    $validatedData['symptoms'] = isset($data['symptoms']) && trim($data['symptoms']) !== '' ?
+        htmlspecialchars(trim($data['symptoms']), ENT_QUOTES, 'UTF-8') : '';
+
+    $validatedData['notes'] = isset($data['notes']) && trim($data['notes']) !== '' ?
+        htmlspecialchars(trim($data['notes']), ENT_QUOTES, 'UTF-8') : '';
 
     return [
         'data' => $validatedData,
@@ -116,14 +96,14 @@ if (!isset($_SESSION['user_id'])) {
     echo "<script type='text/javascript'>
         alert('A funkció használatához be kell jelentkezni.');
         window.location.href = '/bejelentkezes';
-    </script>";
+        </script>";
     exit();
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $db = new Database();
 
-    $validationResult = validateBloodSugarData($_POST);
+    $validationResult = validateBloodPressureData($_POST);
     $errors = $validationResult['errors'];
     $validatedData = $validationResult['data'];
 
@@ -132,9 +112,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $currentDate = date('Y-m-d H:i:s');
 
         try {
-            $result = addBloodSugarMeasurement(
-                $validatedData['value'],
-                $validatedData['type'],
+            $result = addBloodPressureMeasurement(
+                $validatedData['upperValue'],
+                $validatedData['lowerValue'],
+                $validatedData['pulse'],
+                $validatedData['symptoms'],
                 $validatedData['notes'],
                 $currentDate,
                 $userId,
@@ -143,25 +125,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($result === true) {
                 echo "<script type='text/javascript'>
-                    alert('Vércukormérés sikeresen rögzítve!');
-                    window.location.href = '/vercukor';
-                </script>";
+                    alert('Vérnyomásmérés sikeresen rögzítve!');
+                    window.location.href = '/vernyomasnaplo';
+                    </script>";
                 exit();
             } else {
                 $errors[] = "Hiba történt az adatok mentésekor. Kérjük, próbálja újra.";
             }
         } catch (Exception $e) {
             $errors[] = "Váratlan hiba történt: " . $e->getMessage();
-            error_log("Vércukormérés mentési hiba: " . $e->getMessage());
+            error_log("Vérnyomásmérés mentési hiba: " . $e->getMessage());
         }
     }
 
     if (!empty($errors)) {
         $errorMessage = addslashes(implode("\\n", $errors));
         echo "<script type='text/javascript'>
-            alert('" . $errorMessage . "');
-            window.location.href='/vercukor';
-        </script>";
+    alert('" . $errorMessage . "');
+    window.history.back();
+    </script>";
         exit();
     }
 }
