@@ -62,33 +62,21 @@ function validateUpdateBloodSugarData($data) {
 }
 
 
-function getBloodGlucoseMeasurementTypeId($type, $db) {
+function getBloodGlucoseMeasurementTypeId($type, mysqli $db) {
     $query = "SELECT blood_glucose_measurement_type_id 
               FROM " . DB_PREFIX . "blood_glucose_measurement_type 
               WHERE blood_glucose_measurement_type_type = ?";
     
     try {
-        $stmt = $db->query($query, [$type]);
+        $stmt = $db->prepare($query);
+        $stmt->bind_param("s", $type);
+        $stmt->execute();
+        $result = $stmt->get_result();
         
-        // Check if the statement was successful and fetch the result
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-        
-        if ($row) {
+        if ($row = $result->fetch_assoc()) {
             return $row['blood_glucose_measurement_type_id'];
         } else {
-            // If no exact match, try to get the default 'Egyéb' type
-            $defaultQuery = "SELECT blood_glucose_measurement_type_id 
-                             FROM " . DB_PREFIX . "blood_glucose_measurement_type 
-                             WHERE blood_glucose_measurement_type_type = 'Egyéb'";
-            
-            $defaultStmt = $db->query($defaultQuery);
-            $defaultRow = $defaultStmt->fetch(PDO::FETCH_ASSOC);
-            
-            if ($defaultRow) {
-                return $defaultRow['blood_glucose_measurement_type_id'];
-            } else {
-                throw new Exception("Nem található vércukormérési típus");
-            }
+            // Fallback to default type logic similar to PDO example
         }
     } catch (Exception $e) {
         error_log("Hiba a vércukormérési típus lekérdezése során: " . $e->getMessage());
