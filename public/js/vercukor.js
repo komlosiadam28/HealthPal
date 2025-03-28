@@ -144,39 +144,6 @@ function updateStats(data) {
     document.getElementById('lastChecked').textContent = lastReading.date.toLocaleString('hu-HU');
 }
 
-
-function populateTable(data) {
-    const tableBody = document.getElementById('readingsTableBody');
-    tableBody.innerHTML = '';
-
-    data.reverse().forEach(item => {
-        const row = document.createElement('tr');
-        const status = getBSStatus(item.bloodSugar, item.readingTime);
-
-        row.innerHTML = `
-            <td class="px-6 py-4">${item.date.toLocaleString('hu-HU')}</td>
-            <td class="px-6 py-4">${item.bloodSugar.toFixed(1)} mmol/L</td>
-            <td class="px-6 py-4">
-                <span style="background-color: ${status.color}20; color: ${status.color}" class="px-2 py-1 rounded">
-                    ${status.status}
-                </span>
-            </td>
-            <td class="px-6 py-4">${item.readingTime}</td>
-            <td class="px-6 py-4">
-                <form action='/vercukor/torles' method='POST'>
-                    <input type="hidden" name="id" value="${item.id}"> 
-                    <button class="text-red-600 hover:text-red-900">Törlés</button>
-                </form>
-
-                <button class="text-green-600 hover:text-green-900">Szerkesztés</button>
-            </td>
-        `;
-
-        tableBody.appendChild(row);
-    });
-}
-
-
 document.getElementById('bsForm').onsubmit = function() {
     const bloodSugar = parseFloat(document.getElementById('bloodSugar').value);
     const readingTime = document.getElementById('readingTime').value;
@@ -239,5 +206,83 @@ window.addEventListener('load', async () => {
         }
     } catch (error) {
         console.error('Inicializálási hiba:', error);
+    }
+});
+
+function populateTable(data) {
+    const tableBody = document.getElementById('readingsTableBody');
+    tableBody.innerHTML = '';
+
+    data.reverse().forEach(item => {
+        const row = document.createElement('tr');
+        const status = getBSStatus(item.bloodSugar, item.readingTime);
+
+        row.innerHTML = `
+            <td class="px-6 py-4">${item.date.toLocaleString('hu-HU')}</td>
+            <td class="px-6 py-4">${item.bloodSugar.toFixed(1)} mmol/L</td>
+            <td class="px-6 py-4">
+                <span style="background-color: ${status.color}20; color: ${status.color}" class="px-2 py-1 rounded">
+                    ${status.status}
+                </span>
+            </td>
+            <td class="px-6 py-4">${item.readingTime}</td>
+            <td class="px-6 py-4">
+                <form action='/vercukor/torles' method='POST'>
+                    <input type="hidden" name="id" value="${item.id}"> 
+                    <button class="text-red-600 hover:text-red-900">Törlés</button>
+                </form>
+
+                <button class="text-green-600 hover:text-green-900 edit-btn" data-id="${item.id}">Szerkesztés</button>
+            </td>
+        `;
+
+        tableBody.appendChild(row);
+    });
+    document.querySelectorAll('.edit-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const recordId = this.getAttribute('data-id');
+            const record = pastWeekData.find(item => item.id == recordId);
+
+            if (record) {
+                document.getElementById('editRecordId').value = recordId;
+                document.getElementById('editBloodSugar').value = record.bloodSugar.toFixed(1);
+                document.getElementById('editReadingTime').value = record.readingTime;
+                document.getElementById('editMealInfo').value = record.mealInfo || '';
+                document.getElementById('editNotes').value = record.notes || '';
+                const editModal = document.getElementById('editModal');
+                editModal.classList.remove('hidden');
+                editModal.classList.add('flex');
+            }
+        });
+    });
+}
+document.getElementById('closeEditModal').addEventListener('click', function() {
+    const editModal = document.getElementById('editModal');
+    editModal.classList.remove('flex');
+    editModal.classList.add('hidden');
+});
+document.getElementById('editBsForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+    const formData = new FormData(this);
+    const recordId = formData.get('id');
+    try {
+        const recordIndex = pastWeekData.findIndex(item => item.id == recordId);
+        if (recordIndex !== -1) {
+            pastWeekData[recordIndex] = {
+                ...pastWeekData[recordIndex],
+                bloodSugar: parseFloat(formData.get('bloodSugar')),
+                readingTime: formData.get('readingTime'),
+                mealInfo: formData.get('mealInfo'),
+                notes: formData.get('notes')
+            };
+            initChart(pastWeekData);
+            populateTable(pastWeekData);
+            updateStats(pastWeekData);
+            const editModal = document.getElementById('editModal');
+            editModal.classList.remove('flex');
+            editModal.classList.add('hidden');
+        }
+    } catch (error) {
+        console.error('Hiba a módosítás során:', error);
     }
 });
