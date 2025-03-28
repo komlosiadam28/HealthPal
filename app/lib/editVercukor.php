@@ -64,7 +64,7 @@ function validateUpdateBloodSugarData($data) {
 
 function getBloodGlucoseMeasurementTypeId($type, $db) {
     $query = "SELECT blood_glucose_measurement_type_id 
-              FROM " . DB_PREFIX . "blood_glucose_measurement_types 
+              FROM " . DB_PREFIX . "blood_glucose_measurement_type 
               WHERE blood_glucose_measurement_type_name = ?";
     
     try {
@@ -76,7 +76,7 @@ function getBloodGlucoseMeasurementTypeId($type, $db) {
         } else {
 
             $defaultQuery = "SELECT blood_glucose_measurement_type_id 
-                             FROM " . DB_PREFIX . "blood_glucose_measurement_types 
+                             FROM " . DB_PREFIX . "blood_glucose_measurement_type 
                              WHERE blood_glucose_measurement_type_name = 'Egyéb'";
             
             $defaultResult = $db->query($defaultQuery);
