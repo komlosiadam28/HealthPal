@@ -43,7 +43,7 @@
                         <p class="text-xl font-semibold text-gray-800" id="avgBloodSugar">-</p>
                     </div>
                     <div class="bg-green-50 p-4 rounded-lg">
-                        <p class="text-sm text-gray-500 mb-1">Becsült A1C</p>
+                        <p class="text-sm text-gray-500 mb-1">Becsült HbA1c</p>
                         <p class="text-xl font-semibold text-gray-800" id="estimatedA1C">-</p>
                     </div>
                     <div class="bg-green-50 p-4 rounded-lg">
