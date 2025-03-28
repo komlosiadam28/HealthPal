@@ -1,12 +1,15 @@
 <?php
 require_once LIB_PATH . 'Database.php';
 
+
 define('BS_MIN', 1.0);  
 define('BS_MAX', 30.0);  
+
 
 function validateUpdateBloodSugarData($data) {
     $errors = [];
     $validatedData = [];
+
 
     if (!isset($data['id']) || !is_numeric($data['id'])) {
         $errors[] = "Érvénytelen azonosító.";
@@ -37,6 +40,7 @@ function validateUpdateBloodSugarData($data) {
         'Egyéb'
     ];
 
+
     $validatedData['type'] = isset($data['readingTime']) && in_array($data['readingTime'], $validReadingTimes) 
         ? $data['readingTime'] 
         : 'Egyéb';
@@ -56,6 +60,40 @@ function validateUpdateBloodSugarData($data) {
         'errors' => $errors
     ];
 }
+
+
+function getBloodGlucoseMeasurementTypeId($type, $db) {
+    $query = "SELECT blood_glucose_measurement_type_id 
+              FROM " . DB_PREFIX . "blood_glucose_measurement_types 
+              WHERE blood_glucose_measurement_type_name = ?";
+    
+    try {
+        $result = $db->query($query, [$type]);
+        
+        if ($result && $result->rowCount() > 0) {
+            $row = $result->fetch(PDO::FETCH_ASSOC);
+            return $row['blood_glucose_measurement_type_id'];
+        } else {
+
+            $defaultQuery = "SELECT blood_glucose_measurement_type_id 
+                             FROM " . DB_PREFIX . "blood_glucose_measurement_types 
+                             WHERE blood_glucose_measurement_type_name = 'Egyéb'";
+            
+            $defaultResult = $db->query($defaultQuery);
+            
+            if ($defaultResult && $defaultResult->rowCount() > 0) {
+                $defaultRow = $defaultResult->fetch(PDO::FETCH_ASSOC);
+                return $defaultRow['blood_glucose_measurement_type_id'];
+            } else {
+                throw new Exception("Nem található vércukormérési típus");
+            }
+        }
+    } catch (Exception $e) {
+        error_log("Hiba a vércukormérési típus lekérdezése során: " . $e->getMessage());
+        throw $e;
+    }
+}
+
 
 function updateBloodSugarMeasurement(
     $id,
@@ -113,6 +151,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $validationResult = validateUpdateBloodSugarData($_POST);
     $errors = $validationResult['errors'];
     $validatedData = $validationResult['data'];
+
 
     if (empty($errors)) {
         $userId = (int)$_SESSION['user_id'];
