@@ -144,6 +144,39 @@ function updateStats(data) {
     document.getElementById('lastChecked').textContent = lastReading.date.toLocaleString('hu-HU');
 }
 
+
+function populateTable(data) {
+    const tableBody = document.getElementById('readingsTableBody');
+    tableBody.innerHTML = '';
+
+    data.reverse().forEach(item => {
+        const row = document.createElement('tr');
+        const status = getBSStatus(item.bloodSugar, item.readingTime);
+
+        row.innerHTML = `
+            <td class="px-6 py-4">${item.date.toLocaleString('hu-HU')}</td>
+            <td class="px-6 py-4">${item.bloodSugar.toFixed(1)} mmol/L</td>
+            <td class="px-6 py-4">
+                <span style="background-color: ${status.color}20; color: ${status.color}" class="px-2 py-1 rounded">
+                    ${status.status}
+                </span>
+            </td>
+            <td class="px-6 py-4">${item.readingTime}</td>
+            <td class="px-6 py-4">
+                <form action='/vercukor/torles' method='POST'>
+                    <input type="hidden" name="id" value="${item.id}"> 
+                    <button class="text-red-600 hover:text-red-900">Törlés</button>
+                </form>
+
+                <button class="text-green-600 hover:text-green-900">Szerkesztés</button>
+            </td>
+        `;
+
+        tableBody.appendChild(row);
+    });
+}
+
+
 document.getElementById('bsForm').onsubmit = function() {
     const bloodSugar = parseFloat(document.getElementById('bloodSugar').value);
     const readingTime = document.getElementById('readingTime').value;
@@ -208,88 +241,3 @@ window.addEventListener('load', async () => {
         console.error('Inicializálási hiba:', error);
     }
 });
-
-document.getElementById('editBsForm').addEventListener('submit', async function(event) {
-    event.preventDefault();
-
-    const formData = new FormData(this);
-
-    try {
-        const response = await fetch('/vercukor/vercukorModositas', {
-            method: 'POST',
-            body: formData
-        });
-
-        const result = await response.json();
-
-        if (result.success) {
-            const updatedData = await fetchBloodSugarData();
-            
-            if (updatedData.length > 0) {
-                initChart(updatedData);
-                populateTable(updatedData);
-                updateStats(updatedData);
-            }
-            const editModal = document.getElementById('editModal');
-            editModal.classList.remove('flex');
-            editModal.classList.add('hidden');
-        } else {
-            console.error('Sikertelen módosítás');
-            alert('A módosítás nem sikerült. Kérem, próbálja újra.');
-        }
-    } catch (error) {
-        console.error('Hiba a módosítás során:', error);
-        alert('Hiba történt a módosítás közben.');
-    }
-});
-function populateTable(data) {
-    const tableBody = document.getElementById('readingsTableBody');
-    tableBody.innerHTML = '';
-
-    data.reverse().forEach(item => {
-        const row = document.createElement('tr');
-        const status = getBSStatus(item.bloodSugar, item.readingTime);
-
-        row.innerHTML = `
-            <td class="px-6 py-4">${item.date.toLocaleString('hu-HU')}</td>
-            <td class="px-6 py-4">${item.bloodSugar.toFixed(1)} mmol/L</td>
-            <td class="px-6 py-4">
-                <span style="background-color: ${status.color}20; color: ${status.color}" class="px-2 py-1 rounded">
-                    ${status.status}
-                </span>
-            </td>
-            <td class="px-6 py-4">${item.readingTime}</td>
-            <td class="px-6 py-4">
-                <form action='/vercukor/torles' method='POST'>
-                    <input type="hidden" name="id" value="${item.id}"> 
-                    <button type="submit" class="text-red-600 hover:text-red-900">Törlés</button>
-                </form>
-
-                <form action='/vercukor/vercukorModositas' method='POST' class="inline-block edit-form">
-                    <input type="hidden" name="id" value="${item.id}">
-                    <button type="button" class="text-green-600 hover:text-green-900 edit-btn">Szerkesztés</button>
-                </form>
-            </td>
-        `;
-
-        tableBody.appendChild(row);
-    });
-    document.querySelectorAll('.edit-btn').forEach(button => {
-        button.addEventListener('click', function() {
-            const form = this.closest('.edit-form');
-            const recordId = form.querySelector('input[name="id"]').value;
-            const record = pastWeekData.find(item => item.id == recordId);
-
-            if (record) {
-                document.getElementById('editRecordId').value = recordId;
-                document.getElementById('editBloodSugar').value = record.bloodSugar.toFixed(1);
-                document.getElementById('editReadingTime').value = record.readingTime;
-                document.getElementById('editMealInfo').value = record.mealInfo || '';
-                document.getElementById('editNotes').value = record.notes || '';
-                const editModal = document.getElementById('editModal');
-                editModal.classList.remove('hidden');
-                editModal.classList.add('flex');
-            }
-        });
-    });
-}
