@@ -68,21 +68,23 @@ function getBloodGlucoseMeasurementTypeId($type, $db) {
               WHERE blood_glucose_measurement_type_type = ?";
     
     try {
-        $result = $db->query($query, [$type]);
+        $stmt = $db->query($query, [$type]);
         
-        if ($result && $result->rowCount() > 0) {
-            $row = $result->fetch(PDO::FETCH_ASSOC);
+        // Check if the statement was successful and fetch the result
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        if ($row) {
             return $row['blood_glucose_measurement_type_id'];
         } else {
-
+            // If no exact match, try to get the default 'Egyéb' type
             $defaultQuery = "SELECT blood_glucose_measurement_type_id 
                              FROM " . DB_PREFIX . "blood_glucose_measurement_type 
                              WHERE blood_glucose_measurement_type_type = 'Egyéb'";
             
-            $defaultResult = $db->query($defaultQuery);
+            $defaultStmt = $db->query($defaultQuery);
+            $defaultRow = $defaultStmt->fetch(PDO::FETCH_ASSOC);
             
-            if ($defaultResult && $defaultResult->rowCount() > 0) {
-                $defaultRow = $defaultResult->fetch(PDO::FETCH_ASSOC);
+            if ($defaultRow) {
                 return $defaultRow['blood_glucose_measurement_type_id'];
             } else {
                 throw new Exception("Nem található vércukormérési típus");
