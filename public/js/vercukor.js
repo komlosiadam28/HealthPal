@@ -209,6 +209,39 @@ window.addEventListener('load', async () => {
     }
 });
 
+document.getElementById('editBsForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const formData = new FormData(this);
+
+    try {
+        const response = await fetch('/vercukor/vercukorModositas', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            const updatedData = await fetchBloodSugarData();
+            
+            if (updatedData.length > 0) {
+                initChart(updatedData);
+                populateTable(updatedData);
+                updateStats(updatedData);
+            }
+            const editModal = document.getElementById('editModal');
+            editModal.classList.remove('flex');
+            editModal.classList.add('hidden');
+        } else {
+            console.error('Sikertelen módosítás');
+            alert('A módosítás nem sikerült. Kérem, próbálja újra.');
+        }
+    } catch (error) {
+        console.error('Hiba a módosítás során:', error);
+        alert('Hiba történt a módosítás közben.');
+    }
+});
 function populateTable(data) {
     const tableBody = document.getElementById('readingsTableBody');
     tableBody.innerHTML = '';
@@ -229,10 +262,13 @@ function populateTable(data) {
             <td class="px-6 py-4">
                 <form action='/vercukor/torles' method='POST'>
                     <input type="hidden" name="id" value="${item.id}"> 
-                    <button class="text-red-600 hover:text-red-900">Törlés</button>
+                    <button type="submit" class="text-red-600 hover:text-red-900">Törlés</button>
                 </form>
 
-                <button class="text-green-600 hover:text-green-900 edit-btn" data-id="${item.id}">Szerkesztés</button>
+                <form action='/vercukor/vercukorModositas' method='POST' class="inline-block edit-form">
+                    <input type="hidden" name="id" value="${item.id}">
+                    <button type="button" class="text-green-600 hover:text-green-900 edit-btn">Szerkesztés</button>
+                </form>
             </td>
         `;
 
@@ -240,7 +276,8 @@ function populateTable(data) {
     });
     document.querySelectorAll('.edit-btn').forEach(button => {
         button.addEventListener('click', function() {
-            const recordId = this.getAttribute('data-id');
+            const form = this.closest('.edit-form');
+            const recordId = form.querySelector('input[name="id"]').value;
             const record = pastWeekData.find(item => item.id == recordId);
 
             if (record) {
@@ -256,33 +293,3 @@ function populateTable(data) {
         });
     });
 }
-document.getElementById('closeEditModal').addEventListener('click', function() {
-    const editModal = document.getElementById('editModal');
-    editModal.classList.remove('flex');
-    editModal.classList.add('hidden');
-});
-document.getElementById('editBsForm').addEventListener('submit', async function(event) {
-    event.preventDefault();
-    const formData = new FormData(this);
-    const recordId = formData.get('id');
-    try {
-        const recordIndex = pastWeekData.findIndex(item => item.id == recordId);
-        if (recordIndex !== -1) {
-            pastWeekData[recordIndex] = {
-                ...pastWeekData[recordIndex],
-                bloodSugar: parseFloat(formData.get('bloodSugar')),
-                readingTime: formData.get('readingTime'),
-                mealInfo: formData.get('mealInfo'),
-                notes: formData.get('notes')
-            };
-            initChart(pastWeekData);
-            populateTable(pastWeekData);
-            updateStats(pastWeekData);
-            const editModal = document.getElementById('editModal');
-            editModal.classList.remove('flex');
-            editModal.classList.add('hidden');
-        }
-    } catch (error) {
-        console.error('Hiba a módosítás során:', error);
-    }
-});
