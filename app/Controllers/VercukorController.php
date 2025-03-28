@@ -17,4 +17,8 @@ class VercukorController {
     public function torles() {
         require_once LIB_PATH . "deleteVercukorAdat.php";
     } 
+
+    public function vercukorModositas() {
+        require_once LIB_PATH . "editVercukor.php";
+    }
 }
