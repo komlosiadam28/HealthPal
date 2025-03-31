@@ -145,7 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 echo "<script>
                         alert('Vérnyomásmérés sikeresen frissítve!');
-                        window.location.href = '/vernyomas';
+                        window.location.href = '/vernyomasnaplo';
                       </script>";
                 exit();
             } else {
@@ -161,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             echo "<script>
                     alert('" . addslashes($errorMessage) . "');
-                    window.location.href = '/vernyomas';
+                    window.location.href = '/vernyomasnaplo';
                   </script>";
             exit();
         }
@@ -170,7 +170,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         echo "<script>
                 alert('Váratlan hiba történt: " . addslashes($e->getMessage()) . "');
-                window.location.href = '/vernyomas';
+                window.location.href = '/vernyomasnaplo';
               </script>";
         error_log("Vérnyomásmérés frissítési hiba: " . $e->getMessage());
         exit();
