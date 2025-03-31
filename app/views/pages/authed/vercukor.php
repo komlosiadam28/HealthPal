@@ -5,7 +5,7 @@
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <div class="mb-4 md:mb-0">
                     <h1 class="text-3xl font-bold text-gray-800 flex items-center">
-                        <img src="/teszt (3)/teszt (2)/gombfulop.png" class=" h-10 mr-2" alt="HealthPal logo">
+                        <img src="/public/images/gombfulop.webp" class=" h-10 mr-2" alt="HealthPal logo">
                         HealthPal
                     </h1>
                     <p class="text-gray-600">Vércukorszint Követő Irányítópult</p>
@@ -43,7 +43,7 @@
                         <p class="text-xl font-semibold text-gray-800" id="avgBloodSugar">-</p>
                     </div>
                     <div class="bg-green-50 p-4 rounded-lg">
-                        <p class="text-sm text-gray-500 mb-1">Becsült A1C</p>
+                        <p class="text-sm text-gray-500 mb-1">Becsült HbA1c</p>
                         <p class="text-xl font-semibold text-gray-800" id="estimatedA1C">-</p>
                     </div>
                     <div class="bg-green-50 p-4 rounded-lg">
