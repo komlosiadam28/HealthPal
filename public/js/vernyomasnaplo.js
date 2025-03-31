@@ -185,6 +185,7 @@ function displayStats(bpData) {
         document.getElementById('avgSystolic').textContent = '-';
         document.getElementById('avgDiastolic').textContent = '-';
         document.getElementById('bpStatus').textContent = 'Nincs adat';
+        document.getElementById('bpStatus').style.color = '#6b7280';
         document.getElementById('lastChecked').textContent = 'Nem volt';
         return;
     }

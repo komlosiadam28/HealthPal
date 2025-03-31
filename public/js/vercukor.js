@@ -1,4 +1,3 @@
-
 let pastWeekData = [];
 
 
@@ -72,12 +71,40 @@ function getReadingTimeFromTypeId(typeId) {
 function initChart(data) {
     const ctx = document.getElementById('bsChart').getContext('2d');
 
-
     if (!data || data.length === 0) {
         console.error('Nincs grafikon adat');
+        if (window.bloodSugarChart) {
+            window.bloodSugarChart.destroy();
+        }
+        
+        window.bloodSugarChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Vércukorszint',
+                    data: [],
+                    borderColor: 'green',
+                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                    pointBackgroundColor: [],
+                    pointRadius: 6,
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 3,
+                        max: 12
+                    }
+                }
+            }
+        });
         return;
     }
-
 
     if (window.bloodSugarChart) {
         window.bloodSugarChart.destroy();
@@ -125,20 +152,26 @@ function initChart(data) {
 
 
 function updateStats(data) {
-    if (data.length === 0) {
+    if (!data || data.length === 0) {
+        document.getElementById('avgBloodSugar').textContent = '-';
+        document.getElementById('estimatedA1C').textContent = '-';
+        document.getElementById('bsStatus').textContent = 'Nincs adat';
+        document.getElementById('bsStatus').style.color = '#6b7280';
         document.getElementById('lastChecked').textContent = 'Nem volt';
+        return;
     }
+    
     const bloodSugarValues = data.map(item => item.bloodSugar);
     const avgBloodSugar = (bloodSugarValues.reduce((a, b) => a + b, 0) / bloodSugarValues.length).toFixed(1);
-
+    
     document.getElementById('avgBloodSugar').textContent = `${avgBloodSugar} mmol/L`;
-
+    
     const estimatedA1C = (2.59 + (avgBloodSugar * 1.59)).toFixed(1);
     document.getElementById('estimatedA1C').textContent = `${estimatedA1C}%`;
-
+    
     const lastReading = data[data.length - 1];
     const status = getBSStatus(lastReading.bloodSugar, lastReading.readingTime);
-
+    
     document.getElementById('bsStatus').textContent = status.status;
     document.getElementById('bsStatus').style.color = status.color;
     
@@ -149,6 +182,11 @@ function updateStats(data) {
 function populateTable(data) {
     const tableBody = document.getElementById('readingsTableBody');
     tableBody.innerHTML = '';
+    
+    if (!data || data.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="5" class="px-6 py-4 text-center">Nem találhatók vércukormérési adatok</td></tr>';
+        return;
+    }
 
     data.reverse().forEach(item => {
         const row = document.createElement('tr');
@@ -169,11 +207,20 @@ function populateTable(data) {
                     <button class="text-red-600 hover:text-red-900">Törlés</button>
                 </form>
 
-                <button class="text-green-600 hover:text-green-900">Szerkesztés</button>
+                <button class="text-green-600 hover:text-green-900 edit-btn" data-id="${item.id}">Szerkesztés</button>
             </td>
         `;
 
         tableBody.appendChild(row);
+    });
+    document.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const itemId = btn.getAttribute('data-id');
+            const item = pastWeekData.find(data => data.id == itemId);
+            if (item) {
+                showEditModal(item);
+            }
+        });
     });
 }
 
@@ -233,15 +280,17 @@ function getTypeIdFromReadingTime(readingTime) {
 window.addEventListener('load', async () => {
     try {
         const data = await fetchBloodSugarData();
-        if (data.length > 0) {
-            initChart(data);
-            populateTable(data);
-            updateStats(data);
-        }
+        initChart(data);
+        populateTable(data);
+        updateStats(data);
     } catch (error) {
         console.error('Inicializálási hiba:', error);
+        initChart([]);
+        populateTable([]);
+        updateStats([]);
     }
 });
+
 function showEditModal(item) {
     const modalHtml = `
     <div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
@@ -300,44 +349,5 @@ function showEditModal(item) {
     document.body.insertAdjacentHTML('beforeend', modalHtml);
     document.getElementById('cancelEditModal').addEventListener('click', () => {
         document.getElementById('editModal').remove();
-    });
-}
-function populateTable(data) {
-    const tableBody = document.getElementById('readingsTableBody');
-    tableBody.innerHTML = '';
-
-    data.reverse().forEach(item => {
-        const row = document.createElement('tr');
-        const status = getBSStatus(item.bloodSugar, item.readingTime);
-
-        row.innerHTML = `
-            <td class="px-6 py-4">${item.date.toLocaleString('hu-HU')}</td>
-            <td class="px-6 py-4">${item.bloodSugar.toFixed(1)} mmol/L</td>
-            <td class="px-6 py-4">
-                <span style="background-color: ${status.color}20; color: ${status.color}" class="px-2 py-1 rounded">
-                    ${status.status}
-                </span>
-            </td>
-            <td class="px-6 py-4">${item.readingTime}</td>
-            <td class="px-6 py-4">
-                <form action='/vercukor/torles' method='POST'>
-                    <input type="hidden" name="id" value="${item.id}"> 
-                    <button class="text-red-600 hover:text-red-900">Törlés</button>
-                </form>
-
-                <button class="text-green-600 hover:text-green-900 edit-btn" data-id="${item.id}">Szerkesztés</button>
-            </td>
-        `;
-
-        tableBody.appendChild(row);
-    });
-    document.querySelectorAll('.edit-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const itemId = btn.getAttribute('data-id');
-            const item = pastWeekData.find(data => data.id == itemId);
-            if (item) {
-                showEditModal(item);
-            }
-        });
     });
 }
