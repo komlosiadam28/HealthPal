@@ -1,3 +1,8 @@
+const SYSTOLIC_MIN = 60;
+const SYSTOLIC_MAX = 250;
+const DIASTOLIC_MIN = 40;
+const DIASTOLIC_MAX = 150;
+
 async function fetchBPData() {
     try {
         const response = await fetch('/vernyomasnaplo/getVernyomasAdatok');
@@ -24,11 +29,11 @@ async function fetchBPData() {
 }
 
 function getBPStatus(systolic, diastolic) {
-    if (systolic >= 180 || diastolic >= 120) return { status: 'Hypertensive Crisis', color: '#e11d48' };
-    if (systolic >= 140 || diastolic >= 90) return { status: 'Hypertension', color: '#ef4444' };
-    if ((systolic >= 130 && systolic < 140) || (diastolic >= 80 && diastolic < 90)) return { status: 'Emelkedett', color: '#f97316' };
-    if (systolic >= 90 && systolic < 130 && diastolic >= 60 && diastolic < 80) return { status: 'Normal', color: '#22c55e' };
-    return { status: 'Low', color: '#3b82f6' };
+    if (systolic >= 180 || diastolic >= 120) return { status: 'Hipertóniás válság', color: '#e11d48' };
+    if (systolic >= 140 || diastolic >= 90) return { status: 'Magas vérnyomás', color: '#ef4444' };
+    if ((systolic >= 130 && systolic < 140) || (diastolic >= 80 && diastolic < 90)) return { status: 'Emelkedett vérnyomás', color: '#f97316' };
+    if (systolic >= 90 && systolic < 130 && diastolic >= 60 && diastolic < 80) return { status: 'Normális vérnyomális', color: '#22c55e' };
+    return { status: 'Alacsony vérnyomás', color: '#3b82f6' };
 }
 
 function initChart(bpData) {
@@ -154,15 +159,24 @@ function populateTable(bpData) {
                 </span> 
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                <button class="text-green-600 hover:text-green-900 mr-3" data-id="${reading.blood_pressure_measurement_id}">Modosítás</button>
-                <form action='/vernyomasnaplo/deleteVernyomasAdat' method='POST'>
+                <button class="text-green-600 hover:text-green-900 mr-3 edit-bp-btn" data-id="${reading.blood_pressure_measurement_id}">Módosítás</button>
+                <form action='/vernyomasnaplo/deleteVernyomasAdat' method='POST' class="inline">
                     <input type="hidden" name="id" value="${reading.blood_pressure_measurement_id}">
-                    <button type="submit" class="text-red-600 hover:text-red-900" data-id="${reading.blood_pressure_measurement_id}">Törlés</button>
+                    <button type="submit" class="text-red-600 hover:text-red-900">Törlés</button>
                 </form>
             </td>
         `;
         
         tableBody.appendChild(row);
+    });
+    document.querySelectorAll('.edit-bp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = parseInt(btn.getAttribute('data-id'));
+            const reading = bpData.find(item => item.blood_pressure_measurement_id === id);
+            if (reading) {
+                showEditModal(reading);
+            }
+        });
     });
 }
 
@@ -193,6 +207,64 @@ function displayStats(bpData) {
         lastDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
 }
 
+function showEditModal(reading) {
+    const modalHtml = `
+    <div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+        <div class="bg-white p-8 rounded-xl w-96 max-w-full">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Vérnyomásmérés Szerkesztése</h2>
+            <form id="editBPForm" action="/vernyomasnaplo/vernyomasModositas" method="POST" class="space-y-4">
+                <input type="hidden" name="id" value="${reading.blood_pressure_measurement_id}">
+                
+                <div>
+                    <label for="editSystolic" class="block text-sm font-medium text-gray-700 mb-1">Szisztolés (mmHg)</label>
+                    <input type="number" name="systolic" id="editSystolic" min="${SYSTOLIC_MIN}" max="${SYSTOLIC_MAX}" value="${reading.systolic}" 
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                </div>
+                
+                <div>
+                    <label for="editDiastolic" class="block text-sm font-medium text-gray-700 mb-1">Diasztolés (mmHg)</label>
+                    <input type="number" name="diastolic" id="editDiastolic" min="${DIASTOLIC_MIN}" max="${DIASTOLIC_MAX}" value="${reading.diastolic}" 
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                </div>
+                
+                <div>
+                    <label for="editPulse" class="block text-sm font-medium text-gray-700 mb-1">Pulzus (bpm)</label>
+                    <input type="number" name="pulse" id="editPulse" min="40" max="220" value="${reading.pulse}" 
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                </div>
+                
+                <div>
+                    <label for="editSymptoms" class="block text-sm font-medium text-gray-700 mb-1">Tünetek</label>
+                    <textarea name="symptoms" id="editSymptoms" rows="2" 
+                              class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">${reading.symptoms || ''}</textarea>
+                </div>
+                
+                <div>
+                    <label for="editNotes" class="block text-sm font-medium text-gray-700 mb-1">Megjegyzések</label>
+                    <textarea name="notes" id="editNotes" rows="2" 
+                              class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">${reading.notes || ''}</textarea>
+                </div>
+                
+                <div class="flex justify-between space-x-4">
+                    <button type="submit" class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition duration-300">
+                        Mentés
+                    </button>
+                    <button type="button" id="cancelEditModal" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 rounded-lg transition duration-300">
+                        Mégse
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    `;
+    
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    
+    document.getElementById('cancelEditModal').addEventListener('click', () => {
+        document.getElementById('editModal').remove();
+    });
+}
+
 async function initializeApp() {
     try {
         const bpData = await fetchBPData();
@@ -203,15 +275,15 @@ async function initializeApp() {
             displayStats(bpData);
         } else {
             document.getElementById('readingsTableBody').innerHTML = 
-                '<tr><td colspan="6" class="px-6 py-4 text-center">No blood pressure readings found</td></tr>';
+                '<tr><td colspan="6" class="px-6 py-4 text-center">Nem találhatók vérnyomásmérési adatok</td></tr>';
         
             initChart([]);
             displayStats([]);
         }
     } catch (error) {
-        console.error('Error initializing app:', error);
+        console.error('Hiba az alkalmazás inicializálásakor:', error);
         document.getElementById('readingsTableBody').innerHTML = 
-            '<tr><td colspan="6" class="px-6 py-4 text-center text-red-500">Failed to load blood pressure data</td></tr>';
+            '<tr><td colspan="6" class="px-6 py-4 text-center text-red-500">Nem sikerült betölteni a vérnyomásmérési adatokat</td></tr>';
     }
 }
 
