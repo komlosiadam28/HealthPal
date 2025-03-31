@@ -184,8 +184,8 @@ function displayStats(bpData) {
     if (bpData.length === 0) {
         document.getElementById('avgSystolic').textContent = '-';
         document.getElementById('avgDiastolic').textContent = '-';
-        document.getElementById('bpStatus').textContent = 'No data';
-        document.getElementById('lastChecked').textContent = 'Never';
+        document.getElementById('bpStatus').textContent = 'Nincs adat';
+        document.getElementById('lastChecked').textContent = 'Nem volt';
         return;
     }
     

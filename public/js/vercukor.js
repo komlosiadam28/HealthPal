@@ -7,20 +7,20 @@ function getBSStatus(bloodSugar, readingTime) {
     const isPostMeal = ['reggeli utáni', 'ebéd utáni', 'vacsora utáni'].includes(readingTime);
 
     if (isFasting) {
-        if (bloodSugar < 3.9) return { status: 'Alacsony', color: '#3b82f6' };
-        if (bloodSugar >= 3.9 && bloodSugar <= 5.5) return { status: 'Normál', color: '#22c55e' };
+        if (bloodSugar < 3.9) return { status: 'Alacsony vércukor', color: '#3b82f6' };
+        if (bloodSugar >= 3.9 && bloodSugar <= 5.5) return { status: 'Normál vércukor', color: '#22c55e' };
         if (bloodSugar > 5.5 && bloodSugar <= 7.0) return { status: 'Prediabétesz', color: '#f97316' };
         return { status: 'Diabétesz', color: '#ef4444' };
     } else if (isPostMeal) {
-        if (bloodSugar < 3.9) return { status: 'Alacsony', color: '#3b82f6' };
-        if (bloodSugar >= 3.9 && bloodSugar <= 7.8) return { status: 'Normál', color: '#22c55e' };
-        if (bloodSugar > 7.8 && bloodSugar <= 11.0) return { status: 'Emelkedett', color: '#f97316' };
-        return { status: 'Magas', color: '#ef4444' };
+        if (bloodSugar < 3.9) return { status: 'Alacsony vércukor', color: '#3b82f6' };
+        if (bloodSugar >= 3.9 && bloodSugar <= 7.8) return { status: 'Normál vércukor', color: '#22c55e' };
+        if (bloodSugar > 7.8 && bloodSugar <= 11.0) return { status: 'Emelkedett vércukor', color: '#f97316' };
+        return { status: 'Magas vércukor', color: '#ef4444' };
     } else {
-        if (bloodSugar < 3.9) return { status: 'Alacsony', color: '#3b82f6' };
-        if (bloodSugar >= 3.9 && bloodSugar <= 7.8) return { status: 'Normál', color: '#22c55e' };
-        if (bloodSugar > 7.8 && bloodSugar <= 10.0) return { status: 'Emelkedett', color: '#f97316' };
-        return { status: 'Magas', color: '#ef4444' };
+        if (bloodSugar < 3.9) return { status: 'Alacsony vércukor', color: '#3b82f6' };
+        if (bloodSugar >= 3.9 && bloodSugar <= 7.8) return { status: 'Normál vércukor', color: '#22c55e' };
+        if (bloodSugar > 7.8 && bloodSugar <= 10.0) return { status: 'Emelkedett vércukor', color: '#f97316' };
+        return { status: 'Magas vércukor', color: '#ef4444' };
     }
 }
 
@@ -125,8 +125,9 @@ function initChart(data) {
 
 
 function updateStats(data) {
-    if (data.length === 0) return;
-
+    if (data.length === 0) {
+        document.getElementById('lastChecked').textContent = 'Nem volt';
+    }
     const bloodSugarValues = data.map(item => item.bloodSugar);
     const avgBloodSugar = (bloodSugarValues.reduce((a, b) => a + b, 0) / bloodSugarValues.length).toFixed(1);
 
@@ -140,7 +141,7 @@ function updateStats(data) {
 
     document.getElementById('bsStatus').textContent = status.status;
     document.getElementById('bsStatus').style.color = status.color;
-
+    
     document.getElementById('lastChecked').textContent = lastReading.date.toLocaleString('hu-HU');
 }
 
