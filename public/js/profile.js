@@ -1,3 +1,21 @@
+let userHeight = 0;
+let userWeight = 0;
+
+function calculateBMI(weight, height) {
+  const heightInMeters = height / 100;
+  return (weight / (heightInMeters * heightInMeters)).toFixed(2);
+}
+
+function updateBMI() {
+  if (userHeight > 0 && userWeight > 0) {
+    const bmi = calculateBMI(userWeight, userHeight);
+    const bmiElement = document.querySelector('.card .text-center:nth-child(3) p:nth-child(2)');
+    if (bmiElement) {
+      bmiElement.textContent = bmi;
+    }
+  }
+}
+
 const initProgressRing = () => {
   const circle = document.querySelector('.progress-ring__circle');
   if (!circle) return;
@@ -25,27 +43,155 @@ const initProgressRing = () => {
   }, 30);
 };
 
-const initGlucoseChart = () => {
+function getBSStatus(bloodSugar, readingTime) {
+  const isFasting = ['éhgyomri', 'reggeli előtti'].includes(readingTime.toLowerCase());
+  const isPostMeal = ['reggeli utáni', 'ebéd utáni', 'vacsora utáni'].includes(readingTime.toLowerCase());
+
+  if (isFasting) {
+    if (bloodSugar < 3.9) return { status: 'Alacsony vércukor', color: '#3b82f6' };
+    if (bloodSugar >= 3.9 && bloodSugar <= 5.5) return { status: 'Normál vércukor', color: '#22c55e' };
+    if (bloodSugar > 5.5 && bloodSugar <= 7.0) return { status: 'Prediabétesz', color: '#f97316' };
+    return { status: 'Diabétesz', color: '#ef4444' };
+  } else if (isPostMeal) {
+    if (bloodSugar < 3.9) return { status: 'Alacsony vércukor', color: '#3b82f6' };
+    if (bloodSugar >= 3.9 && bloodSugar <= 7.8) return { status: 'Normál vércukor', color: '#22c55e' };
+    if (bloodSugar > 7.8 && bloodSugar <= 11.0) return { status: 'Emelkedett vércukor', color: '#f97316' };
+    return { status: 'Magas vércukor', color: '#ef4444' };
+  } else {
+    if (bloodSugar < 3.9) return { status: 'Alacsony vércukor', color: '#3b82f6' };
+    if (bloodSugar >= 3.9 && bloodSugar <= 7.8) return { status: 'Normál vércukor', color: '#22c55e' };
+    if (bloodSugar > 7.8 && bloodSugar <= 10.0) return { status: 'Emelkedett vércukor', color: '#f97316' };
+    return { status: 'Magas vércukor', color: '#ef4444' };
+  }
+}
+
+function getReadingTimeFromTypeId(typeId) {
+  const typeMapping = {
+    1: 'éhgyomri',
+    2: 'reggeli előtti',
+    3: 'reggeli utáni',
+    4: 'ebéd előtti',
+    5: 'ebéd utáni',
+    6: 'vacsora előtti',
+    7: 'vacsora utáni',
+    8: 'lefekvés előtti',
+    9: 'éjszakai'
+  };
+  return typeMapping[typeId] || 'egyéb';
+}
+
+function getStartOfDay(date) {
+  const startOfDay = new Date(date);
+  startOfDay.setHours(0, 0, 0, 0);
+  return startOfDay;
+}
+
+function getEndOfDay(date) {
+  const endOfDay = new Date(date);
+  endOfDay.setHours(23, 59, 59, 999);
+  return endOfDay;
+}
+
+async function fetchBloodSugarData() {
+  try {
+    const response = await fetch('/vercukor/getVercukorAdatok');
+    if (!response.ok) {
+      throw new Error('Hálózati hiba történt');
+    }
+    const result = await response.json();
+    
+    if (result.success && Array.isArray(result.data)) {
+      return result.data.map(item => ({
+        id: item.id,
+        date: new Date(item.date),
+        bloodSugar: parseFloat(item.value),
+        readingTime: getReadingTimeFromTypeId(item.type_id),
+        mealInfo: item.meal_info || '',
+        notes: item.notes || ''
+      })).sort((a, b) => a.date - b.date);
+    } else {
+      console.error('API returned unexpected format:', result);
+      return [];
+    }
+  } catch (error) {
+    console.error('Failed to fetch blood sugar data:', error);
+    return [];
+  }
+}
+async function calculateTodayBloodSugarAverage() {
+  const bsData = await fetchBloodSugarData();
+  const now = new Date();
+  const startOfToday = getStartOfDay(now);
+  const endOfToday = getEndOfDay(now);
+  
+  const todayData = bsData.filter(data => 
+    data.date >= startOfToday && data.date <= endOfToday
+  );
+  
+  if (todayData.length === 0) return { average: 0, status: null, values: [] };
+  
+  const sum = todayData.reduce((acc, data) => acc + data.bloodSugar, 0);
+  const average = sum / todayData.length;
+  
+  const latestReading = todayData[todayData.length - 1];
+  const status = getBSStatus(average, latestReading.readingTime);
+  
+  return { 
+    average: average.toFixed(1), 
+    status: status,
+    values: todayData.map(d => d.bloodSugar),
+    latestReading: latestReading
+  };
+}
+
+const initGlucoseChart = async () => {
   const glucoseCtx = document.getElementById('glucoseChart');
   if (!glucoseCtx) return;
 
+  const bsData = await fetchBloodSugarData();
+  
+  const recentData = bsData.slice(-8);
+  
+  const labels = recentData.map(data => {
+    return data.date.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
+  });
+  
+  const bloodSugarValues = recentData.map(data => data.bloodSugar);
+  
+  const statusColors = recentData.map(data => 
+    getBSStatus(data.bloodSugar, data.readingTime).color
+  );
+
+  const todayAverage = await calculateTodayBloodSugarAverage();
+
+  const bsDisplay = document.querySelector('.card .text-emerald-800.font-bold');
+  if (bsDisplay && todayAverage.average > 0) {
+    bsDisplay.textContent = `${todayAverage.average} mmol/L`;
+  }
+    
+  const statusDisplay = document.querySelector('.card .text-sm.text-gray-600');
+  if (statusDisplay && todayAverage.status) {
+    statusDisplay.textContent = `Napi átlag: ${todayAverage.status.status}`;
+    statusDisplay.style.color = todayAverage.status.color;
+  }
+
   const data = {
-    labels: ['04:00', '08:00', '11:00', '12:00', '14:00', '16:00', '18:00', '20:00'],
+    labels: labels,
     datasets: [
       {
         label: 'Mért érték',
-        data: [5.5, 7.2, 8.5, 6.8, 7.5, 6.2, 7.8, 5.9],
+        data: bloodSugarValues,
         borderColor: '#047857',
         backgroundColor: 'rgba(4, 120, 87, 0.1)',
         tension: 0.3,
-        pointBackgroundColor: '#047857',
+        pointBackgroundColor: statusColors,
         pointRadius: 4,
         borderWidth: 2,
         fill: true
       },
       {
         label: 'Célérték',
-        data: [6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0],
+        data: Array(labels.length).fill(6.0),
         borderColor: '#f59e0b',
         backgroundColor: 'transparent',
         borderDash: [5, 5],
@@ -97,7 +243,24 @@ const initGlucoseChart = () => {
         borderWidth: 1,
         caretSize: 6,
         cornerRadius: 4,
-        padding: 8
+        padding: 8,
+        callbacks: {
+          afterLabel: function(context) {
+            const index = context.dataIndex;
+            const bloodSugar = bloodSugarValues[index];
+            const readingTime = recentData[index].readingTime;
+            const status = getBSStatus(bloodSugar, readingTime).status;
+            const mealInfo = recentData[index].mealInfo;
+            
+            const tooltipInfo = [`Státusz: ${status}`, `Mérés típusa: ${readingTime}`];
+            
+            if (mealInfo) {
+              tooltipInfo.push(`Étkezés: ${mealInfo}`);
+            }
+            
+            return tooltipInfo;
+          }
+        }
       }
     },
     interaction: {
@@ -117,29 +280,142 @@ const initGlucoseChart = () => {
     data: data,
     options: options
   });
+
+  if (todayAverage.values.length > 0) {
+    const avgBloodSugar = todayAverage.average;
+    const estimatedA1C = (2.59 + (parseFloat(avgBloodSugar) * 1.59)).toFixed(1);
+    
+    const avgBSElement = document.querySelector('.card .text-center:nth-child(1) p:nth-child(2)');
+    if (avgBSElement) {
+      avgBSElement.textContent = `${avgBloodSugar} mmol/L`;
+    }
+    
+    const a1cElement = document.querySelector('.card .text-center:nth-child(2) p:nth-child(2)');
+    if (a1cElement) {
+      a1cElement.textContent = `${estimatedA1C}%`;
+    }
+  }
 };
 
-const initBloodPressureChart = () => {
+async function fetchBloodPressureData() {
+  try {
+    const response = await fetch('/vernyomasnaplo/getVernyomasAdatok');
+    if (!response.ok) {
+      throw new Error('Hálózati hiba történt');
+    }
+    const result = await response.json();
+    
+    if (result.success && Array.isArray(result.data)) {
+      return result.data.map(item => ({
+        date: new Date(item.date),
+        systolic: item.systolic,
+        diastolic: item.diastolic,
+        pulse: item.pulse
+      })).sort((a, b) => a.date - b.date);
+    } else {
+      console.error('API returned unexpected format:', result);
+      return [];
+    }
+  } catch (error) {
+    console.error('Failed to fetch blood pressure data:', error);
+    return [];
+  }
+}
+
+async function calculateTodayBloodPressureAverage() {
+  const bpData = await fetchBloodPressureData();
+  const now = new Date();
+  const startOfToday = getStartOfDay(now);
+  const endOfToday = getEndOfDay(now);
+  
+  const todayData = bpData.filter(data => 
+    data.date >= startOfToday && data.date <= endOfToday
+  );
+  
+  if (todayData.length === 0) return { systolicAvg: 0, diastolicAvg: 0, pulseAvg: 0, status: null };
+  
+  const systolicSum = todayData.reduce((acc, data) => acc + data.systolic, 0);
+  const diastolicSum = todayData.reduce((acc, data) => acc + data.diastolic, 0);
+  const pulseSum = todayData.reduce((acc, data) => acc + data.pulse, 0);
+  
+  const systolicAvg = Math.round(systolicSum / todayData.length);
+  const diastolicAvg = Math.round(diastolicSum / todayData.length);
+  const pulseAvg = Math.round(pulseSum / todayData.length);
+  
+  const status = getBPStatus(systolicAvg, diastolicAvg);
+  
+  return { 
+    systolicAvg, 
+    diastolicAvg, 
+    pulseAvg,
+    status
+  };
+}
+
+function getBPStatus(systolic, diastolic) {
+  if (systolic >= 180 || diastolic >= 120) return { status: 'Hipertóniás válság', color: '#e11d48' };
+  if (systolic >= 140 || diastolic >= 90) return { status: 'Magas vérnyomás', color: '#ef4444' };
+  if ((systolic >= 130 && systolic < 140) || (diastolic >= 80 && diastolic < 90)) return { status: 'Emelkedett vérnyomás', color: '#f97316' };
+  if (systolic >= 90 && systolic < 130 && diastolic >= 60 && diastolic < 80) return { status: 'Normális vérnyomás', color: '#22c55e' };
+  return { status: 'Alacsony vérnyomás', color: '#3b82f6' };
+}
+
+const initBloodPressureChart = async () => {
   const bpCtx = document.getElementById('bloodPressureChart');
   if (!bpCtx) return;
 
+  const bpData = await fetchBloodPressureData();
+  
+  const recentData = bpData.slice(-5);
+  
+  const labels = recentData.map(data => {
+    return data.date.toLocaleDateString('hu-HU', { month: '2-digit', day: '2-digit' });
+  });
+  
+  const systolicData = recentData.map(data => data.systolic);
+  const diastolicData = recentData.map(data => data.diastolic);
+  
+  const statusColors = recentData.map(data => getBPStatus(data.systolic, data.diastolic).color);
+
+  const todayAverage = await calculateTodayBloodPressureAverage();
+
+  const warningCard = document.querySelector('.card:nth-child(3)');
+  const warningText = warningCard?.querySelector('h3');
+  const warningIcon = warningCard?.querySelector('i');
+  
+  if (warningText && warningIcon && todayAverage.systolicAvg > 0) {
+    if (todayAverage.status.status.includes('Magas') || todayAverage.status.status.includes('Hipertóniás')) {
+      warningText.textContent = 'Úgy tűnik, magas a vérnyomásod.';
+      warningIcon.classList.remove('hidden');
+      warningIcon.style.color = todayAverage.status.color;
+    } else {
+      warningText.textContent = 'A vérnyomásod normális tartományban van.';
+      warningIcon.classList.add('hidden');
+    }
+  }
+  
+  const bpDisplay = document.querySelector('.card:nth-child(4) .text-emerald-800.font-bold.text-2xl');
+  if (bpDisplay && todayAverage.systolicAvg > 0) {
+    bpDisplay.textContent = `${todayAverage.systolicAvg}/${todayAverage.diastolicAvg}`;
+  }
+
   const data = {
-    labels: ['01.16', '01.17', '01.18', '01.19', '01.20'],
+    labels: labels,
     datasets: [
       {
         label: 'Szisztolés',
-        data: [140, 145, 135, 150, 155],
-        borderColor: '#ef4444',
-        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+        data: systolicData,
+        borderColor: '#047857',
+        backgroundColor: 'rgba(4, 120, 87, 0.1)',
         tension: 0.3,
-        pointBackgroundColor: '#ef4444',
+        pointBackgroundColor: statusColors,
         pointRadius: 4,
         borderWidth: 2,
         fill: true
       },
       {
         label: 'Diasztolés',
-        data: [90, 95, 85, 95, 98],
+        data: diastolicData,
         borderColor: '#34d399',
         backgroundColor: 'rgba(52, 211, 153, 0.1)',
         tension: 0.3,
@@ -181,14 +457,7 @@ const initBloodPressureChart = () => {
     },
     plugins: {
       legend: {
-        display: true,
-        position: 'top',
-        labels: {
-          font: {
-            size: 10
-          },
-          boxWidth: 12
-        }
+        display: false
       },
       tooltip: {
         mode: 'index',
@@ -200,7 +469,17 @@ const initBloodPressureChart = () => {
         borderWidth: 1,
         caretSize: 6,
         cornerRadius: 4,
-        padding: 8
+        padding: 8,
+        callbacks: {
+          afterLabel: function(context) {
+            const index = context.dataIndex;
+            const systolic = systolicData[index];
+            const diastolic = diastolicData[index];
+            const status = getBPStatus(systolic, diastolic).status;
+            const pulse = recentData[index].pulse;
+            return [`Status: ${status}`, `Pulzus: ${pulse} bpm`];
+          }
+        }
       }
     },
     interaction: {
@@ -217,57 +496,6 @@ const initBloodPressureChart = () => {
   });
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-  initProgressRing();
-  initGlucoseChart();
-  initBloodPressureChart();
-  initCalendar();
-  initMenu();
-  initCardAnimations();
-
-  const toggleMobileNav = document.getElementById('toggleMobileNav');
-  if (toggleMobileNav) {
-    toggleMobileNav.addEventListener('click', () => {
-      const sidebar = document.getElementById('sidebar');
-      if (sidebar) {
-        sidebar.classList.toggle('hidden');
-      }
-    });
-  }
-
-
-  const bubblesContainer = document.getElementById('bubbles');
-  if (bubblesContainer) {
-    const numBubbles = 15;
-
-    for (let i = 0; i < numBubbles; i++) {
-      const bubble = document.createElement('div');
-      bubble.className = 'bubble';
-
-
-      const size = Math.floor(Math.random() * 100) + 20;
-      const left = Math.floor(Math.random() * 100);
-      const top = Math.floor(Math.random() * 100);
-
-      bubble.style.width = `${size}px`;
-      bubble.style.height = `${size}px`;
-      bubble.style.left = `${left}%`;
-      bubble.style.top = `${top}%`;
-
-
-      const delay = Math.random() * 5;
-      bubble.style.animationDelay = `${delay}s`;
-
-
-      const duration = Math.random() * 5 + 5;
-      bubble.style.animationDuration = `${duration}s`;
-
-      bubblesContainer.appendChild(bubble);
-    }
-  }
-});
-
-
 const initCalendar = () => {
   const calendarDays = document.querySelectorAll('.calendar-day:not(.calendar-day-disabled)');
   calendarDays.forEach(day => {
@@ -282,7 +510,18 @@ const initCalendar = () => {
   });
 };
 
-
+const initMenu = () => {
+  const menuItems = document.querySelectorAll('.menu-item');
+  menuItems.forEach(item => {
+    item.addEventListener('click', function(e) {
+      if (!this.getAttribute('href') || this.getAttribute('href') === '#') {
+        e.preventDefault();
+        menuItems.forEach(i => i.classList.remove('active', 'bg-white', 'bg-opacity-20'));
+        this.classList.add('active', 'bg-white', 'bg-opacity-20');
+      }
+    });
+  });
+};
 
 const initCardAnimations = () => {
   const cards = document.querySelectorAll('.card');
@@ -291,120 +530,6 @@ const initCardAnimations = () => {
     card.classList.add(`delay-${(index % 4) * 100 + 100}`);
   });
 };
-
-document.addEventListener('DOMContentLoaded', () => {
-  initProgressRing();
-  initGlucoseChart();
-  initBloodPressureChart();
-  initCalendar();
-  initMenu();
-  initCardAnimations();
-
-  const toggleMobileNav = document.getElementById('toggleMobileNav');
-  if (toggleMobileNav) {
-    toggleMobileNav.addEventListener('click', () => {
-      const sidebar = document.getElementById('sidebar');
-      if (sidebar) {
-        sidebar.classList.toggle('hidden');
-      }
-    });
-  }
-});
-
-document.addEventListener('DOMContentLoaded', function () {
-  const bubblesContainer = document.getElementById('bubbles');
-  const numBubbles = 15;
-
-  for (let i = 0; i < numBubbles; i++) {
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble';
-
-
-    const size = Math.floor(Math.random() * 100) + 20;
-    const left = Math.floor(Math.random() * 100);
-    const top = Math.floor(Math.random() * 100);
-
-    bubble.style.width = `${size}px`;
-    bubble.style.height = `${size}px`;
-    bubble.style.left = `${left}%`;
-    bubble.style.top = `${top}%`;
-
-
-    const delay = Math.random() * 5;
-    bubble.style.animationDelay = `${delay}s`;
-
-
-    const duration = Math.random() * 5 + 5;
-    bubble.style.animationDuration = `${duration}s`;
-
-    bubblesContainer.appendChild(bubble);
-  }
-
-
-
-
-  const bpCanvas = document.getElementById('bloodPressureChart');
-  if (bpCanvas && typeof Chart !== 'undefined') {
-
-    const dates = ['01.01', '01.05', '01.10', '01.15', '01.20'];
-    const systolic = [140, 148, 153, 145, 155];
-    const diastolic = [90, 95, 92, 94, 97];
-
-    const bpChart = new Chart(bpCanvas.getContext('2d'), {
-      type: 'line',
-      data: {
-        labels: dates,
-        datasets: [
-          {
-            label: 'Szisztolés',
-            data: systolic,
-            borderColor: '#047857',
-            backgroundColor: 'rgba(4, 120, 87, 0.1)',
-            borderWidth: 2,
-            tension: 0.3,
-            fill: true
-          },
-          {
-            label: 'Diasztolés',
-            data: diastolic,
-            borderColor: '#34d399',
-            backgroundColor: 'rgba(52, 211, 153, 0.1)',
-            borderWidth: 2,
-            tension: 0.3,
-            fill: true
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: {
-            beginAtZero: false,
-            min: 50,
-            grid: {
-              color: 'rgba(4, 120, 87, 0.1)'
-            }
-          },
-          x: {
-            grid: {
-              display: false
-            }
-          }
-        },
-        plugins: {
-          legend: {
-            display: false
-          },
-          tooltip: {
-            mode: 'index',
-            intersect: false
-          }
-        }
-      }
-    });
-  }
-});
 
 async function getUserData() {
   try {
@@ -415,12 +540,16 @@ async function getUserData() {
     const data = await response.json();
     const userData = data.data;
     
-    document.querySelector('.magassag').textContent = `${userData.user_height} cm`;
+    const heightElement = document.querySelector('.magassag');
+    if (heightElement && userData.user_height) {
+      heightElement.textContent = `${userData.user_height} cm`;
+      userHeight = parseFloat(userData.user_height);
+      updateBMI();
+    }
   } catch (error) {
     console.error('Hiba történt:', error);
   }
 }
-getUserData();
 
 async function getWeightData() {
   try {
@@ -429,11 +558,91 @@ async function getWeightData() {
       throw new Error('Hálózati hiba történt');
     }
     const data = await response.json();
-    const weightData = data.data[0];
     
-    document.querySelector('.suly').textContent = `${weightData.user_weight_weight} kg`;
+    if (data.data && data.data.length > 0) {
+      const now = new Date();
+      const startOfToday = getStartOfDay(now);
+      const endOfToday = getEndOfDay(now);
+      
+      const todayWeightData = data.data.filter(entry => {
+        const entryDate = new Date(entry.created_at);
+        return entryDate >= startOfToday && entryDate <= endOfToday;
+      });
+      
+      if (todayWeightData.length > 0) {
+        const weightSum = todayWeightData.reduce((sum, entry) => sum + parseFloat(entry.user_weight_weight), 0);
+        const avgWeight = (weightSum / todayWeightData.length).toFixed(1);
+        
+        const weightElement = document.querySelector('.suly');
+        if (weightElement) {
+          weightElement.textContent = `${avgWeight} kg`;
+          userWeight = parseFloat(avgWeight);
+          updateBMI();
+        }
+      } else if (data.data.length > 0) {
+        const latestWeight = data.data[0].user_weight_weight;
+        
+        const weightElement = document.querySelector('.suly');
+        if (weightElement) {
+          weightElement.textContent = `${latestWeight} kg`;
+          userWeight = parseFloat(latestWeight);
+          updateBMI();
+        }
+      }
+    }
   } catch (error) {
     console.error('Hiba történt:', error);
   }
 }
-getWeightData();
+
+const initBubbles = () => {
+  const bubblesContainer = document.getElementById('bubbles');
+  if (bubblesContainer) {
+    const numBubbles = 15;
+
+    for (let i = 0; i < numBubbles; i++) {
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+
+      const size = Math.floor(Math.random() * 100) + 20;
+      const left = Math.floor(Math.random() * 100);
+      const top = Math.floor(Math.random() * 100);
+
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${left}%`;
+      bubble.style.top = `${top}%`;
+
+      const delay = Math.random() * 5;
+      bubble.style.animationDelay = `${delay}s`;
+
+      const duration = Math.random() * 5 + 5;
+      bubble.style.animationDuration = `${duration}s`;
+
+      bubblesContainer.appendChild(bubble);
+    }
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  initProgressRing();
+  initGlucoseChart();
+  initBloodPressureChart();
+  initCalendar();
+  initMenu();
+  initCardAnimations();
+  initBubbles();
+  
+  getUserData();
+  getWeightData();
+  
+  const toggleMobileNav = document.getElementById('toggleMobileNav');
+  if (toggleMobileNav) {
+    toggleMobileNav.addEventListener('click', () => {
+      const sidebar = document.getElementById('sidebar');
+      if (sidebar) {
+        sidebar.classList.toggle('hidden');
+      }
+    });
+  }
+});
