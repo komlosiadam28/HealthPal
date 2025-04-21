@@ -632,9 +632,9 @@ const ACTIVITY_LEVELS = {
   extreme: { value: 1.9, label: 'Extrém aktív (napi intenzív edzés)', percent: 100 }
 };
 
-let userAge = 30;
-let userGender = 'male';
-let userActivityLevel = 'moderate';
+let userAge;
+let userGender;
+let userActivityLevel;
 function calculateBMR(weight, height, age, gender) {
   if (!weight || !height || !age || !gender) return 0;
   
