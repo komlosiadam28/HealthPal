@@ -219,7 +219,6 @@
                                     Összegzés
                                 </h2>
                                 <div id="summaryContent" class="bg-gray-100 p-6 rounded-xl border border-gray-200 text-gray-800 max-h-64 overflow-y-auto scrollbar-thin scrollbar-thumb-[#0A2C25] scrollbar-track-gray-200">
-                                    <!-- Az összegzés tartalma itt jelenik meg -->
                                 </div>
 
                                 <div class="flex justify-end mt-6">
@@ -289,5 +288,10 @@
         </section>
     </main>
 </div>
-<script src="public/js/script.js"></script>
+<script src="/public/js/validators.js"></script>
+<script src="/public/js/uiManager.js"></script>
+<script src="/public/js/formManager.js"></script>
+<script src="/public/js/eventHandlers.js"></script>
+<script src="/public/js/utils.js"></script>
+<script src="/public/js/main.js"></script>
 
