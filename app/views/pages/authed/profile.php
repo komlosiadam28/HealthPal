@@ -156,19 +156,19 @@
             </div>
             <h2 class="text-lg font-semibold mb-4"><?php echo $_SESSION['user_name']; ?></h2>
             <div class="grid grid-cols-3 gap-2 w-full mb-6">
-              <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
-                <p class="text-xs text-emerald-800">Magasság</p>
-                <p class="font-medium magassag"></p>
-              </div>
-              <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
-                <p class="text-xs text-emerald-800">Testsúly</p>
-                <p class="font-medium suly"></p>
-              </div>
-              <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
-                <p class="text-xs text-emerald-800">BMI</p>
-                <p class="font-medium">42.03</p>
-              </div>
-            </div>
+  <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
+    <p class="text-xs text-emerald-800">Magasság</p>
+    <p class="font-medium" id="userHeight"></p>
+  </div>
+  <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
+    <p class="text-xs text-emerald-800">Testsúly</p>
+    <p class="font-medium" id="userWeight"></p>
+  </div>
+  <div class="text-center p-2 bg-emerald-50 rounded-lg border border-emerald-200">
+    <p class="text-xs text-emerald-800">BMI</p>
+    <p class="font-medium" id="userBMI">-</p>
+  </div>
+</div>
           </div>
         </div>
 
@@ -177,8 +177,6 @@
             <h3 class="text-gray-600 text-sm font-medium">VÉRNYOMÁS</h3>
             <i class="fas fa-exclamation-circle text-red-500"></i>
           </div>
-          
-          <!-- Vérnyomás chart legendája -->
           <div class="chart-legend">
             <div class="legend-item">
               <div class="legend-color" style="background-color: #047857;"></div>
@@ -248,4 +246,4 @@
   </div>
 </div>
 
-<script src="public/js/profile.js"></script>
+<script type="module" src="/public/js/profile.js"></script>

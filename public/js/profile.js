@@ -1,47 +1,4 @@
-let userHeight = 0;
-let userWeight = 0;
-
-function calculateBMI(weight, height) {
-  const heightInMeters = height / 100;
-  return (weight / (heightInMeters * heightInMeters)).toFixed(2);
-}
-
-function updateBMI() {
-  if (userHeight > 0 && userWeight > 0) {
-    const bmi = calculateBMI(userWeight, userHeight);
-    const bmiElement = document.querySelector('.card .text-center:nth-child(3) p:nth-child(2)');
-    if (bmiElement) {
-      bmiElement.textContent = bmi;
-    }
-  }
-}
-
-const initProgressRing = () => {
-  const circle = document.querySelector('.progress-ring__circle');
-  if (!circle) return;
-
-  const radius = circle.r.baseVal.value;
-  const circumference = radius * 2 * Math.PI;
-
-  circle.style.strokeDasharray = `${circumference} ${circumference}`;
-  circle.style.strokeDashoffset = `${circumference}`;
-
-  function setProgress(percent) {
-    const offset = circumference - percent / 100 * circumference;
-    circle.style.strokeDashoffset = offset;
-  }
-
-  const targetProgress = 70;
-  let currentProgress = 0;
-  const progressAnimation = setInterval(() => {
-    if (currentProgress >= targetProgress) {
-      clearInterval(progressAnimation);
-    } else {
-      currentProgress += 2;
-      setProgress(currentProgress);
-    }
-  }, 30);
-};
+import { initCalorieCalculator, initProgressRing, updateBMI, calculateBMI, getStartOfDay, getEndOfDay } from './calorieCalculator.js';
 
 function getBSStatus(bloodSugar, readingTime) {
   const isFasting = ['éhgyomri', 'reggeli előtti'].includes(readingTime.toLowerCase());
@@ -80,18 +37,6 @@ function getReadingTimeFromTypeId(typeId) {
   return typeMapping[typeId] || 'egyéb';
 }
 
-function getStartOfDay(date) {
-  const startOfDay = new Date(date);
-  startOfDay.setHours(0, 0, 0, 0);
-  return startOfDay;
-}
-
-function getEndOfDay(date) {
-  const endOfDay = new Date(date);
-  endOfDay.setHours(23, 59, 59, 999);
-  return endOfDay;
-}
-
 async function fetchBloodSugarData() {
   try {
     const response = await fetch('/vercukor/getVercukorAdatok');
@@ -118,6 +63,7 @@ async function fetchBloodSugarData() {
     return [];
   }
 }
+
 async function calculateTodayBloodSugarAverage() {
   const bsData = await fetchBloodSugarData();
   const now = new Date();
@@ -149,7 +95,10 @@ const initGlucoseChart = async () => {
   if (!glucoseCtx) return;
 
   const bsData = await fetchBloodSugarData();
-  
+  if (!bsData || bsData.length === 0) {
+    console.warn('Nincs vércukor adat a grafikon megjelenítéséhez');
+    return;
+  }
   const recentData = bsData.slice(-8);
   
   const labels = recentData.map(data => {
@@ -163,13 +112,11 @@ const initGlucoseChart = async () => {
   );
 
   const todayAverage = await calculateTodayBloodSugarAverage();
-
-  const bsDisplay = document.querySelector('.card .text-emerald-800.font-bold');
+  const bsDisplay = document.getElementById('bloodSugarValue');
   if (bsDisplay && todayAverage.average > 0) {
     bsDisplay.textContent = `${todayAverage.average} mmol/L`;
   }
-    
-  const statusDisplay = document.querySelector('.card .text-sm.text-gray-600');
+  const statusDisplay = document.getElementById('bloodSugarStatus');
   if (statusDisplay && todayAverage.status) {
     statusDisplay.textContent = `Napi átlag: ${todayAverage.status.status}`;
     statusDisplay.style.color = todayAverage.status.color;
@@ -274,23 +221,25 @@ const initGlucoseChart = async () => {
       }
     }
   };
-
-  new Chart(glucoseCtx, {
-    type: 'line',
-    data: data,
-    options: options
-  });
+  if (typeof Chart !== 'undefined') {
+    new Chart(glucoseCtx, {
+      type: 'line',
+      data: data,
+      options: options
+    });
+  } else {
+    console.error('Chart library is not loaded');
+    return;
+  }
 
   if (todayAverage.values.length > 0) {
     const avgBloodSugar = todayAverage.average;
     const estimatedA1C = (2.59 + (parseFloat(avgBloodSugar) * 1.59)).toFixed(1);
-    
-    const avgBSElement = document.querySelector('.card .text-center:nth-child(1) p:nth-child(2)');
+    const avgBSElement = document.getElementById('avgBloodSugar');
     if (avgBSElement) {
       avgBSElement.textContent = `${avgBloodSugar} mmol/L`;
     }
-    
-    const a1cElement = document.querySelector('.card .text-center:nth-child(2) p:nth-child(2)');
+    const a1cElement = document.getElementById('a1cValue');
     if (a1cElement) {
       a1cElement.textContent = `${estimatedA1C}%`;
     }
@@ -308,9 +257,9 @@ async function fetchBloodPressureData() {
     if (result.success && Array.isArray(result.data)) {
       return result.data.map(item => ({
         date: new Date(item.date),
-        systolic: item.systolic,
-        diastolic: item.diastolic,
-        pulse: item.pulse
+        systolic: parseInt(item.systolic) || 0,
+        diastolic: parseInt(item.diastolic) || 0,
+        pulse: parseInt(item.pulse) || 0
       })).sort((a, b) => a.date - b.date);
     } else {
       console.error('API returned unexpected format:', result);
@@ -365,7 +314,10 @@ const initBloodPressureChart = async () => {
   if (!bpCtx) return;
 
   const bpData = await fetchBloodPressureData();
-  
+  if (!bpData || bpData.length === 0) {
+    console.warn('Nincs vérnyomás adat a grafikon megjelenítéséhez');
+    return;
+  }
   const recentData = bpData.slice(-5);
   
   const labels = recentData.map(data => {
@@ -378,8 +330,7 @@ const initBloodPressureChart = async () => {
   const statusColors = recentData.map(data => getBPStatus(data.systolic, data.diastolic).color);
 
   const todayAverage = await calculateTodayBloodPressureAverage();
-
-  const warningCard = document.querySelector('.card:nth-child(3)');
+  const warningCard = document.getElementById('bpWarningCard');
   const warningText = warningCard?.querySelector('h3');
   const warningIcon = warningCard?.querySelector('i');
   
@@ -393,8 +344,7 @@ const initBloodPressureChart = async () => {
       warningIcon.classList.add('hidden');
     }
   }
-  
-  const bpDisplay = document.querySelector('.card:nth-child(4) .text-emerald-800.font-bold.text-2xl');
+  const bpDisplay = document.getElementById('bloodPressureValue');
   if (bpDisplay && todayAverage.systolicAvg > 0) {
     bpDisplay.textContent = `${todayAverage.systolicAvg}/${todayAverage.diastolicAvg}`;
   }
@@ -488,12 +438,20 @@ const initBloodPressureChart = async () => {
       intersect: false
     }
   };
-
-  new Chart(bpCtx, {
-    type: 'line',
-    data: data,
-    options: options
-  });
+  if (typeof Chart !== 'undefined') {
+    new Chart(bpCtx, {
+      type: 'line',
+      data: data,
+      options: options
+    });
+  } else {
+    console.error('Chart library is not loaded');
+    return;
+  }
+  const pulseDisplay = document.getElementById('pulseValue');
+  if (pulseDisplay && todayAverage.pulseAvg > 0) {
+    pulseDisplay.textContent = `${todayAverage.pulseAvg} bpm`;
+  }
 };
 
 const initCalendar = () => {
@@ -531,70 +489,6 @@ const initCardAnimations = () => {
   });
 };
 
-async function getUserData() {
-  try {
-    const response = await fetch('/profil/getProfilAdatok');
-    if (!response.ok) {
-      throw new Error('Hálózati hiba történt');
-    }
-    const data = await response.json();
-    const userData = data.data;
-    
-    const heightElement = document.querySelector('.magassag');
-    if (heightElement && userData.user_height) {
-      heightElement.textContent = `${userData.user_height} cm`;
-      userHeight = parseFloat(userData.user_height);
-      updateBMI();
-    }
-  } catch (error) {
-    console.error('Hiba történt:', error);
-  }
-}
-
-async function getWeightData() {
-  try {
-    const response = await fetch('/suly');
-    if (!response.ok) {
-      throw new Error('Hálózati hiba történt');
-    }
-    const data = await response.json();
-    
-    if (data.data && data.data.length > 0) {
-      const now = new Date();
-      const startOfToday = getStartOfDay(now);
-      const endOfToday = getEndOfDay(now);
-      
-      const todayWeightData = data.data.filter(entry => {
-        const entryDate = new Date(entry.created_at);
-        return entryDate >= startOfToday && entryDate <= endOfToday;
-      });
-      
-      if (todayWeightData.length > 0) {
-        const weightSum = todayWeightData.reduce((sum, entry) => sum + parseFloat(entry.user_weight_weight), 0);
-        const avgWeight = (weightSum / todayWeightData.length).toFixed(1);
-        
-        const weightElement = document.querySelector('.suly');
-        if (weightElement) {
-          weightElement.textContent = `${avgWeight} kg`;
-          userWeight = parseFloat(avgWeight);
-          updateBMI();
-        }
-      } else if (data.data.length > 0) {
-        const latestWeight = data.data[0].user_weight_weight;
-        
-        const weightElement = document.querySelector('.suly');
-        if (weightElement) {
-          weightElement.textContent = `${latestWeight} kg`;
-          userWeight = parseFloat(latestWeight);
-          updateBMI();
-        }
-      }
-    }
-  } catch (error) {
-    console.error('Hiba történt:', error);
-  }
-}
-
 const initBubbles = () => {
   const bubblesContainer = document.getElementById('bubbles');
   if (bubblesContainer) {
@@ -623,159 +517,144 @@ const initBubbles = () => {
     }
   }
 };
-
-const ACTIVITY_LEVELS = {
-  sedentary: { value: 1.2, label: 'Ülő életmód', percent: 20 },
-  light: { value: 1.375, label: 'Enyhén aktív (heti 1-3 edzés)', percent: 40 },
-  moderate: { value: 1.55, label: 'Közepesen aktív (heti 3-5 edzés)', percent: 60 },
-  active: { value: 1.725, label: 'Nagyon aktív (napi edzés)', percent: 80 },
-  extreme: { value: 1.9, label: 'Extrém aktív (napi intenzív edzés)', percent: 100 }
-};
-
-let userAge;
-let userGender;
-let userActivityLevel;
-function calculateBMR(weight, height, age, gender) {
-  if (!weight || !height || !age || !gender) return 0;
+const updateBloodPressureTable = async () => {
+  const bpData = await fetchBloodPressureData();
+  if (!bpData || bpData.length === 0) return;
   
-  if (gender === 'male') {
-    return 66.5 + (13.75 * weight) + (5.003 * height) - (6.75 * age);
-  } else {
-    return 655.1 + (9.563 * weight) + (1.850 * height) - (4.676 * age);
-  }
-}
-function calculateDailyCalories(bmr, activityLevel) {
-  const multiplier = ACTIVITY_LEVELS[activityLevel]?.value || ACTIVITY_LEVELS.moderate.value;
-  return bmr * multiplier;
-}
-function updateCalorieProgressRing(percent) {
-  const circle = document.querySelector('.progress-ring__circle');
-  if (!circle) return;
-
-  const radius = circle.r.baseVal.value;
-  const circumference = radius * 2 * Math.PI;
+  const bpTable = document.getElementById('bloodPressureTable');
+  if (!bpTable) return;
   
-  circle.style.strokeDasharray = `${circumference} ${circumference}`;
-  const offset = circumference - percent / 100 * circumference;
-  circle.style.strokeDashoffset = offset;
-  const percentDisplay = document.querySelector('.progress-ring + div span');
-  if (percentDisplay) {
-    percentDisplay.textContent = `${percent}%`;
-  }
-}
-
-function updateCaloriePanel() {
-  if (userHeight > 0 && userWeight > 0 && userAge > 0) {
-    const bmr = calculateBMR(userWeight, userHeight, userAge, userGender);
-    const dailyCalories = calculateDailyCalories(bmr, userActivityLevel);
-    const calorieText = document.querySelector('.card .text-emerald-200.text-xs');
-    if (calorieText) {
-      calorieText.textContent = `${Math.round(dailyCalories)} kalóriaszükséglet`;
-    }
-    const percent = ACTIVITY_LEVELS[userActivityLevel]?.percent || 70;
-    updateCalorieProgressRing(percent);
-    updateMacronutrients(dailyCalories);
-  }
-}
-function updateMacronutrients(dailyCalories) {
-  const protein = Math.round((dailyCalories * 0.25) / 4);
-  const carbs = Math.round((dailyCalories * 0.45) / 4);
-  const fat = Math.round((dailyCalories * 0.30) / 9);
-  const macroElements = document.querySelectorAll('.card .flex.justify-between.items-center span:first-child');
-  if (macroElements && macroElements.length >= 3) {
-    macroElements[0].textContent = `${fat}g zsír`;
-    macroElements[1].textContent = `${carbs}g szénhidrát`;
-    macroElements[2].textContent = `${protein}g fehérje`;
-  }
-}
-async function getUserCalorieData() {
-  try {
-    const response = await fetch('/profil/getProfilAdatok');
-    if (!response.ok) {
-      throw new Error('Hálózati hiba történt');
-    }
-    const data = await response.json();
-    const userData = data.data;
-    if (userData.user_age) {
-      userAge = parseInt(userData.user_age);
-    }
-    if (userData.user_gender) {
-      userGender = userData.user_gender.toLowerCase() === 'férfi' ? 'male' : 'female';
-    }
-    updateCaloriePanel();
+  const tbody = bpTable.querySelector('tbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  const recentData = bpData.slice(-5);
+  
+  recentData.forEach(data => {
+    const row = document.createElement('tr');
+    row.className = 'hover:bg-gray-50';
     
-  } catch (error) {
-    console.error('Hiba történt a felhasználói adatok lekérdezésekor:', error);
-  }
-}
-function handleActivityLevelChange(event) {
-  userActivityLevel = event.target.value;
-  updateCaloriePanel();
-}
-function initActivityLevelSelector() {
-  const selectorContainer = document.querySelector('.card.bg-gradient-to-br');
-  if (!selectorContainer) return;
-  
-  const selectContainer = document.createElement('div');
-  selectContainer.className = 'flex justify-center mb-4';
-  
-  const select = document.createElement('select');
-  select.id = 'activity-level-selector';
-  select.className = 'bg-white bg-opacity-20 text-white border border-emerald-600 rounded px-2 py-1 text-xs';
-  select.setAttribute('aria-label', 'Aktivitási szint');
-  Object.entries(ACTIVITY_LEVELS).forEach(([key, data]) => {
-    const option = document.createElement('option');
-    option.value = key;
-    option.textContent = data.label;
-    option.selected = key === userActivityLevel;
-    select.appendChild(option);
+    const dateCell = document.createElement('td');
+    dateCell.className = 'py-2 px-4 border-b';
+    dateCell.textContent = data.date.toLocaleDateString('hu-HU', { 
+      year: 'numeric', 
+      month: '2-digit', 
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    
+    const bpCell = document.createElement('td');
+    bpCell.className = 'py-2 px-4 border-b font-semibold';
+    bpCell.textContent = `${data.systolic}/${data.diastolic}`;
+    
+    const pulseCell = document.createElement('td');
+    pulseCell.className = 'py-2 px-4 border-b';
+    pulseCell.textContent = `${data.pulse} bpm`;
+    
+    const statusCell = document.createElement('td');
+    statusCell.className = 'py-2 px-4 border-b';
+    const status = getBPStatus(data.systolic, data.diastolic);
+    statusCell.textContent = status.status;
+    statusCell.style.color = status.color;
+    
+    row.appendChild(dateCell);
+    row.appendChild(bpCell);
+    row.appendChild(pulseCell);
+    row.appendChild(statusCell);
+    
+    tbody.appendChild(row);
   });
-  select.addEventListener('change', handleActivityLevelChange);
+};
+const updateBloodSugarTable = async () => {
+  const bsData = await fetchBloodSugarData();
+  if (!bsData || bsData.length === 0) return;
   
-  selectContainer.appendChild(select);
-  const title = selectorContainer.querySelector('h3');
-  if (title) {
-    selectorContainer.insertBefore(selectContainer, title.nextSibling);
-  } else {
-    selectorContainer.prepend(selectContainer);
-  }
-}
-function initCalorieCalculator() {
-  getUserCalorieData();
-  initActivityLevelSelector();
-}
-window.initProgressRing = function() {
-  const circle = document.querySelector('.progress-ring__circle');
-  if (!circle) return;
-
-  const radius = circle.r.baseVal.value;
-  const circumference = radius * 2 * Math.PI;
-
-  circle.style.strokeDasharray = `${circumference} ${circumference}`;
-  circle.style.strokeDashoffset = `${circumference}`;
+  const bsTable = document.getElementById('bloodSugarTable');
+  if (!bsTable) return;
+  
+  const tbody = bsTable.querySelector('tbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  const recentData = bsData.slice(-5);
+  
+  recentData.forEach(data => {
+    const row = document.createElement('tr');
+    row.className = 'hover:bg-gray-50';
+    
+    const dateCell = document.createElement('td');
+    dateCell.className = 'py-2 px-4 border-b';
+    dateCell.textContent = data.date.toLocaleDateString('hu-HU', { 
+      year: 'numeric', 
+      month: '2-digit', 
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    
+    const valueCell = document.createElement('td');
+    valueCell.className = 'py-2 px-4 border-b font-semibold';
+    valueCell.textContent = `${data.bloodSugar} mmol/L`;
+    
+    const timeCell = document.createElement('td');
+    timeCell.className = 'py-2 px-4 border-b';
+    timeCell.textContent = data.readingTime;
+    
+    const statusCell = document.createElement('td');
+    statusCell.className = 'py-2 px-4 border-b';
+    const status = getBSStatus(data.bloodSugar, data.readingTime);
+    statusCell.textContent = status.status;
+    statusCell.style.color = status.color;
+    
+    const notesCell = document.createElement('td');
+    notesCell.className = 'py-2 px-4 border-b text-gray-600';
+    notesCell.textContent = data.notes || (data.mealInfo ? `Étkezés: ${data.mealInfo}` : '-');
+    
+    row.appendChild(dateCell);
+    row.appendChild(valueCell);
+    row.appendChild(timeCell);
+    row.appendChild(statusCell);
+    row.appendChild(notesCell);
+    
+    tbody.appendChild(row);
+  });
 };
 
+async function updateDashboardValues() {
+  const todayBSAverage = await calculateTodayBloodSugarAverage();
+  const bsDisplayDashboard = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-4 .rounded-lg.shadow-md:nth-child(2) .text-emerald-800.font-bold.text-2xl');
+  if (bsDisplayDashboard && todayBSAverage.average > 0) {
+    bsDisplayDashboard.textContent = `${todayBSAverage.average}`;
+  }
+  const bsStatusCard = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-4 .rounded-lg.shadow-md:nth-child(1) h3');
+  if (bsStatusCard && todayBSAverage.status) {
+    bsStatusCard.textContent = todayBSAverage.average > 0 ? 
+      `A vércukorszinted ${todayBSAverage.status.status.toLowerCase()}!` : 
+      'A vércukorszinted megfelelő!';
+  }
+  const todayBPAverage = await calculateTodayBloodPressureAverage();
+  const bpDisplayDashboard = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-4 .rounded-lg.shadow-md:nth-child(4) .text-emerald-800.font-bold.text-2xl');
+  if (bpDisplayDashboard && todayBPAverage.systolicAvg > 0) {
+    bpDisplayDashboard.textContent = `${todayBPAverage.systolicAvg}/${todayBPAverage.diastolicAvg}`;
+  }
+  const bpWarningCard = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-4 .rounded-lg.shadow-md:nth-child(3) h3');
+  if (bpWarningCard && todayBPAverage.status) {
+    bpWarningCard.textContent = todayBPAverage.status.status.includes('Magas') || todayBPAverage.status.status.includes('Hipertóniás') ?
+      'Úgy tűnik, magas a vérnyomásod.' : 
+      'A vérnyomásod normális tartományban van.';
+  }
+}
 document.addEventListener('DOMContentLoaded', () => {
-  const existingInit = window.initProgressRing;
-  
-  window.initProgressRing = function() {
-    if (existingInit) {
-      existingInit();
-    }
-    initCalorieCalculator();
-  };
-
   initProgressRing();
+  initCalorieCalculator();
   initGlucoseChart();
   initBloodPressureChart();
+  updateBloodPressureTable();
+  updateBloodSugarTable();
+  updateDashboardValues();
   initCalendar();
   initMenu();
   initCardAnimations();
   initBubbles();
-  
-  getUserData();
-  getWeightData();
-  
   const toggleMobileNav = document.getElementById('toggleMobileNav');
   if (toggleMobileNav) {
     toggleMobileNav.addEventListener('click', () => {
@@ -785,5 +664,4 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-  
 });
