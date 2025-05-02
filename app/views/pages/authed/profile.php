@@ -249,5 +249,10 @@
 </div>
 
 <script src="public/js/profile.js"></script>
-
- 
+<script src="/public/js/prof_main.js"></script>
+<script src="/public/js/bmi.js"></script>
+<script src="/public/js/progressRing.js"></script>
+<script src="/public/js/bloodSugar.js"></script> 
+<script src="/public/js/ui.js"></script>
+<script src="/public/js/bloodPressure.js"></script>
+<script src="/public/js/calorieCalculator.js"></script>
