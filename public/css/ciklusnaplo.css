@@ -1,0 +1,28 @@
+body {
+    font-family: "Raleway", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+.cycle-day {
+    transition: all 0.3s ease;
+}
+
+.cycle-day:hover {
+    transform: scale(1.05);
+}
+
+.custom-shadow {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.input-focus:focus {
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.bubble-animation {
+    animation: float 6s ease-in-out infinite;
+
+
+}
