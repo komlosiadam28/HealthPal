@@ -665,3 +665,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+fetch('/profil/getProfilAdatok')
+  .then(response => response.json())
+  .then(data => {
+    if (data.data.gender_id === 2) {
+      document.querySelector('.ciklusnaploShow').style.display = 'flex';
+    } else {
+      document.querySelector('.ciklusnaploShow').style.display = 'none';
+    }
+  })
+  .catch(error => {
+    console.error('Hiba történt:', error);
+  });

@@ -1,6 +1,10 @@
-
 document.addEventListener('DOMContentLoaded', function() {
-   
+    const chartInstances = {
+        symptomsChart: null,
+        cycleChart: null,
+        moodChart: null
+    };
+
     const symptomData = {
         labels: ['Görcsök', 'Fejfájás', 'Puffadás', 'Mellérzékenység', 'Pattanások', 'Fáradtság'],
         values: [7, 5, 8, 6, 4, 9]
@@ -19,16 +23,41 @@ document.addEventListener('DOMContentLoaded', function() {
         sleep: generateCyclicalData(2, 5, 30, 28)
     };
 
-    
-    initSymptomsChart(symptomData);
-    initCycleChart(cycleData);
-    initMoodChart(moodData);
+    function destroyCharts() {
+        Object.keys(chartInstances).forEach(chartId => {
+            if (chartInstances[chartId]) {
+                chartInstances[chartId].destroy();
+                chartInstances[chartId] = null;
+            }
+        });
+    }
+    destroyCharts();
+    initCharts();
 
-    
+    function initCharts() {
+        initSymptomsChart(symptomData);
+        initCycleChart(cycleData);
+        initMoodChart(moodData);
+    }
+
     function initSymptomsChart(data) {
-        const ctx = document.getElementById('symptomsChart').getContext('2d');
+        const canvas = document.getElementById('symptomsChart');
         
-        const symptomChart = new Chart(ctx, {
+        if (chartInstances.symptomsChart) {
+            chartInstances.symptomsChart.destroy();
+            chartInstances.symptomsChart = null;
+        }
+        
+        const parentElement = canvas.parentNode;
+        const canvasId = canvas.id;
+        parentElement.removeChild(canvas);
+        const newCanvas = document.createElement('canvas');
+        newCanvas.id = canvasId;
+        parentElement.appendChild(newCanvas);
+        
+        const ctx = newCanvas.getContext('2d');
+        
+        chartInstances.symptomsChart = new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: data.labels,
@@ -75,11 +104,25 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-
+    
     function initCycleChart(data) {
-        const ctx = document.getElementById('cycleChart').getContext('2d');
+        const canvas = document.getElementById('cycleChart');
         
-        const cycleChart = new Chart(ctx, {
+        if (chartInstances.cycleChart) {
+            chartInstances.cycleChart.destroy();
+            chartInstances.cycleChart = null;
+        }
+        
+        const parentElement = canvas.parentNode;
+        const canvasId = canvas.id;
+        parentElement.removeChild(canvas);
+        const newCanvas = document.createElement('canvas');
+        newCanvas.id = canvasId;
+        parentElement.appendChild(newCanvas);
+        
+        const ctx = newCanvas.getContext('2d');
+        
+        chartInstances.cycleChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: data.labels,
@@ -110,9 +153,23 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function initMoodChart(data) {
-        const ctx = document.getElementById('moodChart').getContext('2d');
+        const canvas = document.getElementById('moodChart');
         
-        const moodChart = new Chart(ctx, {
+        if (chartInstances.moodChart) {
+            chartInstances.moodChart.destroy();
+            chartInstances.moodChart = null;
+        }
+        
+        const parentElement = canvas.parentNode;
+        const canvasId = canvas.id;
+        parentElement.removeChild(canvas);
+        const newCanvas = document.createElement('canvas');
+        newCanvas.id = canvasId;
+        parentElement.appendChild(newCanvas);
+        
+        const ctx = newCanvas.getContext('2d');
+        
+        chartInstances.moodChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: data.dates,
@@ -250,6 +307,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function renderCycleVisual() {
         console.log('Ciklus vizualizáció frissítve');
-        
+        destroyCharts();
+        initCharts();
     }
 });

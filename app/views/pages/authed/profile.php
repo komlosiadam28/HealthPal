@@ -16,7 +16,7 @@
         <a href="/vercukor" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
           <i class="fas fa-file-alt text-white text-xl"></i>
         </a>
-        <a href="#" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
+         <a href="/ciklusnaplo" class="ciklusnaploShow menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
           <i class="fas fa-clock text-white text-xl"></i>
         </a>
         <a href="#" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">

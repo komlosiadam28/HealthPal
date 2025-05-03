@@ -423,10 +423,7 @@
             </div>
         </div>
     </div>
-
- 
-    
-    
+    <script src="https://cdn.jsdelivr.net/npm/luxon@2.0.0/build/global/luxon.min.js"></script>
     <script src="/public/js/ciklusnaplo.js"></script>
     <script src="/public/js/ciklusnaplo_tablazatok.js"></script>
 </div>
