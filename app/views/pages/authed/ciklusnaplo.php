@@ -1,4 +1,3 @@
-
 <link rel="stylesheet" href="public/css/ciklusnaplo.css">
 <div class="bg-white min-h-screen  text-gray-800">
     <div class="container mx-auto px-4 py-8 max-w-7xl">
@@ -423,8 +422,17 @@
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/luxon@2.0.0/build/global/luxon.min.js"></script>
-    <script src="/public/js/ciklusnaplo.js"></script>
-    <script src="/public/js/ciklusnaplo_tablazatok.js"></script>
-</div>
+
+    <script type="module" src="/public/js/ciklusnaplo.js"></script>
+
+   
+    <script type="module" src="/public/js/ciklusnaplo_tablazatok.js"></script>
+    
+
+  
+      
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    </div>
 

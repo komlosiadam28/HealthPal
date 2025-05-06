@@ -1,10 +1,6 @@
+// Ez a kód a chart.js fájl tartalma, amely az adatokat és diagramokat inicializálja
 document.addEventListener('DOMContentLoaded', function() {
-    const chartInstances = {
-        symptomsChart: null,
-        cycleChart: null,
-        moodChart: null
-    };
-
+    // Minta adatok a diagramokhoz
     const symptomData = {
         labels: ['Görcsök', 'Fejfájás', 'Puffadás', 'Mellérzékenység', 'Pattanások', 'Fáradtság'],
         values: [7, 5, 8, 6, 4, 9]
@@ -13,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const cycleData = {
         labels: ['Szept', 'Okt', 'Nov', 'Dec', 'Jan', 'Feb'],
         values: [29, 28, 30, 27, 28, 27],
-        entries: [] 
+        entries: [] // Hiányzó entries tömb definíciója
     };
 
     const moodData = {
@@ -23,41 +19,16 @@ document.addEventListener('DOMContentLoaded', function() {
         sleep: generateCyclicalData(2, 5, 30, 28)
     };
 
-    function destroyCharts() {
-        Object.keys(chartInstances).forEach(chartId => {
-            if (chartInstances[chartId]) {
-                chartInstances[chartId].destroy();
-                chartInstances[chartId] = null;
-            }
-        });
-    }
-    destroyCharts();
-    initCharts();
+    // Diagram inicializálása
+    initSymptomsChart(symptomData);
+    initCycleChart(cycleData);
+    initMoodChart(moodData);
 
-    function initCharts() {
-        initSymptomsChart(symptomData);
-        initCycleChart(cycleData);
-        initMoodChart(moodData);
-    }
-
+    // Tünetek diagram inicializálása
     function initSymptomsChart(data) {
-        const canvas = document.getElementById('symptomsChart');
+        const ctx = document.getElementById('symptomsChart').getContext('2d');
         
-        if (chartInstances.symptomsChart) {
-            chartInstances.symptomsChart.destroy();
-            chartInstances.symptomsChart = null;
-        }
-        
-        const parentElement = canvas.parentNode;
-        const canvasId = canvas.id;
-        parentElement.removeChild(canvas);
-        const newCanvas = document.createElement('canvas');
-        newCanvas.id = canvasId;
-        parentElement.appendChild(newCanvas);
-        
-        const ctx = newCanvas.getContext('2d');
-        
-        chartInstances.symptomsChart = new Chart(ctx, {
+        const symptomChart = new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: data.labels,
@@ -104,25 +75,12 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
-    
+
+    // Ciklushossz diagram inicializálása
     function initCycleChart(data) {
-        const canvas = document.getElementById('cycleChart');
+        const ctx = document.getElementById('cycleChart').getContext('2d');
         
-        if (chartInstances.cycleChart) {
-            chartInstances.cycleChart.destroy();
-            chartInstances.cycleChart = null;
-        }
-        
-        const parentElement = canvas.parentNode;
-        const canvasId = canvas.id;
-        parentElement.removeChild(canvas);
-        const newCanvas = document.createElement('canvas');
-        newCanvas.id = canvasId;
-        parentElement.appendChild(newCanvas);
-        
-        const ctx = newCanvas.getContext('2d');
-        
-        chartInstances.cycleChart = new Chart(ctx, {
+        const cycleChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: data.labels,
@@ -152,24 +110,11 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Hangulat és energia diagram inicializálása
     function initMoodChart(data) {
-        const canvas = document.getElementById('moodChart');
+        const ctx = document.getElementById('moodChart').getContext('2d');
         
-        if (chartInstances.moodChart) {
-            chartInstances.moodChart.destroy();
-            chartInstances.moodChart = null;
-        }
-        
-        const parentElement = canvas.parentNode;
-        const canvasId = canvas.id;
-        parentElement.removeChild(canvas);
-        const newCanvas = document.createElement('canvas');
-        newCanvas.id = canvasId;
-        parentElement.appendChild(newCanvas);
-        
-        const ctx = newCanvas.getContext('2d');
-        
-        chartInstances.moodChart = new Chart(ctx, {
+        const moodChart = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: data.dates,
@@ -217,6 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Utolsó 30 nap dátumok generálása
     function generateLastThirtyDays() {
         const dates = [];
         const today = new Date();
@@ -230,25 +176,32 @@ document.addEventListener('DOMContentLoaded', function() {
         return dates;
     }
 
+    // Ciklikus adatok generálása a hangulat és energia diagramhoz
     function generateCyclicalData(min, max, count, cycleLength) {
         const data = [];
         let value = Math.floor((max + min) / 2);
         
         for (let i = 0; i < count; i++) {
+            // Ciklus fázisa (0-1 között)
             const phase = (i % cycleLength) / cycleLength;
             
+            // Menstruáció és PMS időszak (alacsonyabb értékek)
             if (phase < 0.2 || phase > 0.8) {
                 value = min + (max - min) * (0.2 + Math.random() * 0.3);
             } 
+            // Ovuláció körüli időszak (magasabb értékek)
             else if (phase > 0.4 && phase < 0.6) {
                 value = min + (max - min) * (0.7 + Math.random() * 0.3);
             }
+            // Egyéb időszak (közepes értékek)
             else {
                 value = min + (max - min) * (0.4 + Math.random() * 0.3);
             }
             
+            // Kis véletlen ingadozás hozzáadása
             value += (Math.random() - 0.5) * (max - min) * 0.2;
             
+            // Érték korlátozása a min-max tartományra és kerekítés
             value = Math.max(min, Math.min(max, value));
             data.push(Math.round(value * 10) / 10);
         }
@@ -256,9 +209,11 @@ document.addEventListener('DOMContentLoaded', function() {
         return data;
     }
 
+    // Űrlap adatok feldolgozása
     document.getElementById('cycleForm').addEventListener('submit', function(e) {
         e.preventDefault();
         
+        // Űrlap adatok beszerzése
         const formData = {
             date: document.getElementById('entryDate').value,
             isPeriod: document.getElementById('isPeriod').checked,
@@ -277,9 +232,12 @@ document.addEventListener('DOMContentLoaded', function() {
             notes: document.getElementById('notes').value
         };
         
+        // Adatok hozzáadása a bejegyzések tömbjéhez
         cycleData.entries.push(formData);
         
+        // Ha menstruáció kezdete/vége, frissítse a periods adatot
         if (document.getElementById('periodStart').value) {
+            // Ha hiányzik a lastPeriods tömb, hozzunk létre egyet
             if (!cycleData.lastPeriods) {
                 cycleData.lastPeriods = [];
             }
@@ -290,10 +248,13 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
         
+        // Ciklus vizualizáció újrarajzolása
         renderCycleVisual();
         
+        // Sikeres üzenet megjelenítése
         alert('Adatok sikeresen elmentve!');
         
+        // Űrlap mezők visszaállítása
         document.getElementById('isPeriod').checked = false;
         document.getElementById('flowIntensity').value = '';
         document.getElementById('cramps').checked = false;
@@ -305,9 +266,12 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('notes').value = '';
     });
 
+    // Ciklus vizualizáció renderelése
     function renderCycleVisual() {
+        // Itt implementáljuk a ciklus vizualizáció frissítését
         console.log('Ciklus vizualizáció frissítve');
-        destroyCharts();
-        initCharts();
+        
+        // Diagramok újrarajzolása a frissített adatokkal
+        // Ebben a példában csak naplózzuk a működést
     }
 });
