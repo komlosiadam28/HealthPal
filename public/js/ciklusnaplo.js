@@ -28,7 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   entryDateInput.value = state.currentDate.toFormat('yyyy-MM-dd');
 
-  loadFromLocalStorage();
+  // Instead of loading from localStorage, fetch from API
+  fetchCycleData();
 
   renderCalendar();
   updateStats();
@@ -41,29 +42,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function handlePeriodStartChange(e) {
     const startDate = luxon.DateTime.fromISO(e.target.value);
     
-    const existingPeriodIndex = state.cycleData.findIndex(entry => 
-      entry.type === 'period' && entry.startDate && 
-      luxon.DateTime.fromISO(entry.startDate).hasSame(startDate, 'day')
-    );
-
-    if (existingPeriodIndex >= 0) {
-      state.cycleData[existingPeriodIndex].startDate = startDate.toISO();
-    } else {
-      state.cycleData.push({
-        type: 'period',
-        startDate: startDate.toISO(),
-        endDate: periodEndInput.value ? periodEndInput.value : startDate.plus({ days: state.settings.averagePeriodLength - 1 }).toISO()
-      });
-    }
-
     if (!periodEndInput.value) {
       const suggestedEndDate = startDate.plus({ days: state.settings.averagePeriodLength - 1 });
       periodEndInput.value = suggestedEndDate.toFormat('yyyy-MM-dd');
     }
-
-    saveToLocalStorage();
-    renderCalendar();
-    updateStats();
+    
+    // Form will submit to PHP endpoint, no direct calendar update
   }
 
   function handlePeriodEndChange(e) {
@@ -81,25 +65,8 @@ document.addEventListener('DOMContentLoaded', () => {
       e.target.value = startDate.toFormat('yyyy-MM-dd');
       return;
     }
-
-    const existingPeriodIndex = state.cycleData.findIndex(entry => 
-      entry.type === 'period' && entry.startDate && 
-      luxon.DateTime.fromISO(entry.startDate).hasSame(startDate, 'day')
-    );
-
-    if (existingPeriodIndex >= 0) {
-      state.cycleData[existingPeriodIndex].endDate = endDate.toISO();
-    } else {
-      state.cycleData.push({
-        type: 'period',
-        startDate: startDate.toISO(),
-        endDate: endDate.toISO()
-      });
-    }
-
-    saveToLocalStorage();
-    renderCalendar();
-    updateStats();
+    
+    // Form will submit to PHP endpoint, no direct calendar update
   }
 
   function handleEntryDateChange(e) {
@@ -364,23 +331,32 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  function saveToLocalStorage() {
-    localStorage.setItem('cycleTrackerData', JSON.stringify({
-      cycleData: state.cycleData,
-      settings: state.settings
-    }));
-  }
-
-  function loadFromLocalStorage() {
-    const savedData = localStorage.getItem('cycleTrackerData');
-    
-    if (savedData) {
-      const parsedData = JSON.parse(savedData);
-      state.cycleData = parsedData.cycleData || [];
-      state.settings = { ...state.settings, ...parsedData.settings };
-    }
+  // Fetch cycle data from API instead of localStorage
+  function fetchCycleData() {
+    fetch('/ciklusnaplo/getCycle')
+      .then(response => response.json())
+      .then(responseData => {
+        if (responseData.success && responseData.data) {
+          // Convert API data format to our internal format
+          state.cycleData = responseData.data.map(cycle => ({
+            type: 'period',
+            startDate: cycle.startDate,
+            endDate: cycle.endDate,
+            id: cycle.id
+          }));
+          
+          renderCalendar();
+          updateStats();
+        } else {
+          console.error('Error fetching cycle data:', responseData.message || 'Unknown error');
+        }
+      })
+      .catch(error => {
+        console.error('Failed to fetch cycle data:', error);
+      });
   }
 });
+
 const state = {
   cycleData: [],
   settings: {
@@ -390,22 +366,6 @@ const state = {
   },
   selectedDate: new Date()
 };
-
-function loadFromLocalStorage() {
-  const savedData = localStorage.getItem('cycleTrackerData');
-  if (savedData) {
-    const parsedData = JSON.parse(savedData);
-    state.cycleData = parsedData.cycleData || [];
-    state.settings = parsedData.settings || state.settings;
-  }
-}
-
-function saveToLocalStorage() {
-  localStorage.setItem('cycleTrackerData', JSON.stringify({
-    cycleData: state.cycleData,
-    settings: state.settings
-  }));
-}
 
 function initCharts() {
   const symptomsCtx = document.getElementById('symptomsChart').getContext('2d');
@@ -682,8 +642,9 @@ function initForm() {
   
   cycleForm.addEventListener('submit', function(e) {
     e.preventDefault();
-    
     const formData = {
+      periodStart: periodStartInput.value,
+      periodEnd: periodEndInput.value,
       date: entryDateInput.value,
       isPeriod: document.getElementById('isPeriod').checked,
       flowIntensity: document.getElementById('flowIntensity').value,
@@ -701,29 +662,43 @@ function initForm() {
       notes: document.getElementById('notes').value
     };
     
-    saveEntryData(formData);
+    // Form will submit to PHP endpoint, no manual localStorage updates
     
-    if (formData.isPeriod) {
-      const existingPeriodStart = state.cycleData.find(entry => 
-        entry.isPeriod && isWithinDays(new Date(entry.date), new Date(formData.date), -7)
-      );
-      
-      if (!existingPeriodStart) {
-        periodStartInput.value = formData.date;
-      }
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '/ciklusnaplo/addCycle';
+    form.style.display = 'none';
+    
+    for (const key in formData) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = key;
+        input.value = formData[key];
+        form.appendChild(input);
     }
     
-    updateCharts();
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
     
+    // After submission, we don't modify anything locally, we'll reload data on next page view
     showNotification('Adatok sikeresen mentve!');
   });
   
   periodStartInput.addEventListener('change', function() {
-    savePeriodDates(this.value, periodEndInput.value);
+    // No direct local updates, just form validation
+    if (periodEndInput.value) {
+      validatePeriodDates(this.value, periodEndInput.value);
+    }
   });
   
   periodEndInput.addEventListener('change', function() {
-    savePeriodDates(periodStartInput.value, this.value);
+    if (periodStartInput.value) {
+      validatePeriodDates(periodStartInput.value, this.value);
+    } else {
+      alert('Kérlek add meg a vérzés kezdetét először!');
+      this.value = '';
+    }
   });
   
   entryDateInput.addEventListener('change', function() {
@@ -731,85 +706,40 @@ function initForm() {
   });
 }
 
-function saveEntryData(formData) {
-  const existingIndex = state.cycleData.findIndex(entry => entry.date === formData.date);
-  
-  if (existingIndex !== -1) {
-    state.cycleData[existingIndex] = formData;
-  } else {
-    state.cycleData.push(formData);
-  }
-  
-  saveToLocalStorage();
-}
-
-function savePeriodDates(startDate, endDate) {
-  if (!startDate || !endDate) return;
+function validatePeriodDates(startDate, endDate) {
+  if (!startDate || !endDate) return true;
   
   const start = new Date(startDate);
   const end = new Date(endDate);
   
   if (start > end) {
     showNotification('A kezdő dátum nem lehet későbbi, mint a záró dátum!', 'error');
-    return;
+    return false;
   }
   
-  const currentDate = new Date(start);
-  while (currentDate <= end) {
-    const dateString = currentDate.toISOString().split('T')[0];
-    
-    const existingIndex = state.cycleData.findIndex(entry => entry.date === dateString);
-    
-    if (existingIndex !== -1) {
-      state.cycleData[existingIndex].isPeriod = true;
-    } else {
-      state.cycleData.push({
-        date: dateString,
-        isPeriod: true,
-        flowIntensity: 'medium', 
-        painLevel: 1,
-        discharge: '',
-        cramps: false,
-        headache: false,
-        bloating: false,
-        breastTenderness: false,
-        acne: false,
-        fatigue: false,
-        mood: 3,
-        energy: 3,
-        sleep: 3,
-        notes: ''
-      });
-    }
-    
-    currentDate.setDate(currentDate.getDate() + 1);
-  }
-  
-  saveToLocalStorage();
-  
-  updateCharts();
-  
-  showNotification('Menstruációs időszak sikeresen mentve!');
+  return true;
 }
 
 function loadDataForDate(dateString) {
+  // Instead of looking in local storage, we could fetch from an API endpoint
+  // For now, just using the existing local state
   const entry = state.cycleData.find(item => item.date === dateString);
   
   if (entry) {
     document.getElementById('isPeriod').checked = entry.isPeriod;
-    document.getElementById('flowIntensity').value = entry.flowIntensity;
-    document.getElementById('painLevel').value = entry.painLevel;
-    document.getElementById('discharge').value = entry.discharge;
-    document.getElementById('cramps').checked = entry.cramps;
-    document.getElementById('headache').checked = entry.headache;
-    document.getElementById('bloating').checked = entry.bloating;
-    document.getElementById('breastTenderness').checked = entry.breastTenderness;
-    document.getElementById('acne').checked = entry.acne;
-    document.getElementById('fatigue').checked = entry.fatigue;
-    document.getElementById('mood').value = entry.mood;
-    document.getElementById('energy').value = entry.energy;
-    document.getElementById('sleep').value = entry.sleep;
-    document.getElementById('notes').value = entry.notes;
+    document.getElementById('flowIntensity').value = entry.flowIntensity || '';
+    document.getElementById('painLevel').value = entry.painLevel || 1;
+    document.getElementById('discharge').value = entry.discharge || '';
+    document.getElementById('cramps').checked = entry.cramps || false;
+    document.getElementById('headache').checked = entry.headache || false;
+    document.getElementById('bloating').checked = entry.bloating || false;
+    document.getElementById('breastTenderness').checked = entry.breastTenderness || false;
+    document.getElementById('acne').checked = entry.acne || false;
+    document.getElementById('fatigue').checked = entry.fatigue || false;
+    document.getElementById('mood').value = entry.mood || 3;
+    document.getElementById('energy').value = entry.energy || 3;
+    document.getElementById('sleep').value = entry.sleep || 3;
+    document.getElementById('notes').value = entry.notes || '';
   } else {
     document.getElementById('isPeriod').checked = false;
     document.getElementById('flowIntensity').value = '';
@@ -857,7 +787,6 @@ function showNotification(message, type = 'success') {
   } text-white`;
   notification.textContent = message;
   
-
   document.body.appendChild(notification);
   
   setTimeout(() => {
@@ -865,94 +794,3 @@ function showNotification(message, type = 'success') {
   }, 3000);
 }
 
-
-function generatePredictions() {
-  const periods = findPeriodCycles();
-  
-  if (periods.length < 2) {
-    return {
-      nextPeriod: null,
-      fertileWindow: null,
-      ovulation: null
-    };
-  }
-  
-
-  const cycleLengths = [];
-  for (let i = 0; i < periods.length - 1; i++) {
-    const startDate = new Date(periods[i].startDate);
-    const nextStartDate = new Date(periods[i+1].startDate);
-    const diffTime = Math.abs(nextStartDate - startDate);
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    cycleLengths.push(diffDays);
-  }
-  
-  const avgCycleLength = cycleLengths.reduce((sum, length) => sum + length, 0) / cycleLengths.length;
-  
-  const periodLengths = periods.map(period => {
-    const startDate = new Date(period.startDate);
-    const endDate = new Date(period.endDate);
-    const diffTime = Math.abs(endDate - startDate);
-    return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1; 
-  });
-  
-  const avgPeriodLength = periodLengths.reduce((sum, length) => sum + length, 0) / periodLengths.length;
-  
-
-  const lastPeriodStart = new Date(periods[periods.length - 1].startDate);
-  
-
-  const nextPeriodStart = new Date(lastPeriodStart);
-  nextPeriodStart.setDate(nextPeriodStart.getDate() + Math.round(avgCycleLength));
-  
-  
-  const ovulationDate = new Date(nextPeriodStart);
-  ovulationDate.setDate(ovulationDate.getDate() - 14);
-
-  const fertileStart = new Date(ovulationDate);
-  fertileStart.setDate(fertileStart.getDate() - 5);
-  
-  const fertileEnd = new Date(ovulationDate);
-  fertileEnd.setDate(fertileEnd.getDate() + 1);
-  
-  return {
-    nextPeriod: {
-      start: nextPeriodStart,
-      end: new Date(new Date(nextPeriodStart).setDate(nextPeriodStart.getDate() + Math.round(avgPeriodLength) - 1))
-    },
-    fertileWindow: {
-      start: fertileStart,
-      end: fertileEnd
-    },
-    ovulation: ovulationDate
-  };
-}
-
-
-function formatDate(date) {
-  return date.toISOString().split('T')[0];
-}
-
-
-function initApp() {
-
-  loadFromLocalStorage();
-  
-  
-  window.charts = initCharts();
-
-  initForm();
-  
-
-  const predictions = generatePredictions();
-
-  if (predictions.nextPeriod) {
-    
-    console.log('Next period:', predictions.nextPeriod);
-    console.log('Fertile window:', predictions.fertileWindow);
-    console.log('Ovulation date:', predictions.ovulation);
-  }
-}
-
-
-document.addEventListener('DOMContentLoaded', initApp);
