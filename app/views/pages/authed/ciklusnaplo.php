@@ -2,6 +2,7 @@
 <div class="bg-white min-h-screen  text-gray-800">
     <div class="container mx-auto px-4 py-8 max-w-7xl">
         <div class="flex items-center mb-8">
+            <a href="/">
             <button id="backButton"
                 class="flex items-center text-emerald-600 hover:text-emerald-800 transition-colors duration-200">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24"
@@ -11,6 +12,7 @@
                 </svg>
                 Vissza a főoldalra
             </button>
+            </a>
         </div>
         <div class="absolute top-20 left-20 bubble-animation delay-75">
             <div class="h-24 w-24 rounded-full bg-[#50c878]/20"></div>
@@ -183,7 +185,7 @@
                 <div class="sticky top-8">
                     <div class="bg-white rounded-xl custom-shadow p-6 mb-8">
                         <h2 class="text-xl font-semibold text-gray-800 mb-6">Adatok rögzítése</h2>
-                        <form id="cycleForm" class="space-y-6">
+                        <form id="cycleForm" class="space-y-6" method="POST" action="/ciklusnaplo/addCycle">
 
 
 
