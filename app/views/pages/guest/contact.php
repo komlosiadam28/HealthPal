@@ -1,5 +1,4 @@
 <div class="custom-container mx-auto px-4 py-12 md:py-20">
-    <!-- Header Section with Subtle Animation -->
     <div class="mb-16 text-center relative">
         <div class="absolute -top-10 -right-12 w-32 h-32 rounded-full bg-[#0A2C25] opacity-5 floating-animation"></div>
         <div class="absolute -bottom-8 -left-16 w-40 h-40 rounded-full bg-[#0A2C25] opacity-5 floating-animation" style="animation-delay: 1s;"></div>
@@ -12,11 +11,8 @@
     </div>
     
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 relative">
-        <!-- Decorative Elements -->
         <div class="hidden lg:block absolute -top-10 -left-10 w-20 h-20 rounded-full bg-[#0A2C25] opacity-5"></div>
         <div class="hidden lg:block absolute bottom-10 right-0 w-16 h-16 rounded-full bg-[#0A2C25] opacity-5"></div>
-        
-        <!-- Kapcsolat Form Szekció -->
         <div class="w-full gradient-border bg-white p-8 md:p-10 shadow-xl">
             <div class="flex items-center mb-8">
                 <div class="w-10 h-10 rounded-full bg-[#0A2C25] flex items-center justify-center text-white mr-4">
@@ -75,8 +71,6 @@
                 </div>
             </form>
         </div>
-
-        <!-- Elérhetőségek Szekció -->
         <div class="w-full flex flex-col gap-6">
             <div class="gradient-border bg-white p-8 md:p-10 shadow-xl">
                 <div class="flex items-center mb-8">
@@ -160,8 +154,6 @@
             </div>
         </div>
     </div>
-
-    <!-- CTA Szekció -->
     <div class="mt-16 bg-gradient-to-r from-[#0A2C25] to-[#154a3d] text-white p-10 rounded-xl shadow-2xl relative overflow-hidden">
         <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-20 -mt-20"></div>
         <div class="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-5 rounded-full -ml-16 -mb-16"></div>
@@ -183,8 +175,6 @@
             </div>
         </div>
     </div>
-    
-    <!-- Subtle Design Element at Bottom -->
     <div class="flex justify-center mt-16">
         <div class="w-32 h-1 bg-gradient-to-r from-[#0A2C25] to-[#1d594c] mx-auto rounded-full opacity-50"></div>
     </div>
