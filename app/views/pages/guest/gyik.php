@@ -357,20 +357,20 @@
                         <h3 class="text-2xl font-bold mb-6 text-center border-b border-green-500 pb-3">Egyéni étkezési
                             tervek</h3>
                         <div class="space-y-4">
-                            <p class="text-lg">Igen, a rendszer támogatja az egyéni étkezési preferenciákat és diétákat,
-                                beleértve a ketogén, paleo, vegetáriánus, vegán és allergiákra figyelő étrendeket is.
+                            <p class="text-lg">Amíg  az ingyenes verzióban a jelenlegi kiadásban csak a három naplózási rendszer érhető el, addig a prémium funkciók a jövőben olyan dolgokkal fognak gazdagodni, mint beépített AI  funkciók, vagy shzemélyre szabott tornagyakorlatok ajánlása.
                             </p>
                             <p class="text-lg">Az AI alapú étkezési javaslatrendszer figyelembe veszi az Ön céljait,
                                 étkezési előzményeit és egészségügyi adatait a személyre szabott ajánlások készítésekor.
+                                Fontos, hogy jelenleg a prémium funkciók egy, a rengeteg továbbfejlesztési ötleteink közül, melyek még kidolgozás alatt állnak.
                             </p>
                             <div class="grid grid-cols-2 gap-3 mt-4">
                                 <div class="flex flex-col items-center p-3 bg-green-800 bg-opacity-40 rounded-lg">
-                                    <span class="text-xl font-bold">25+</span>
-                                    <span class="text-sm">Támogatott diéta</span>
+                                    <span class="text-xl font-bold">4</span>
+                                    <span class="text-sm">Már most meglevő, az egészséget szolgáló rendszer</span>
                                 </div>
                                 <div class="flex flex-col items-center p-3 bg-green-800 bg-opacity-40 rounded-lg">
-                                    <span class="text-xl font-bold">1000+</span>
-                                    <span class="text-sm">Étel az adatbázisban</span>
+                                    <span class="text-xl font-bold">20+</span>
+                                    <span class="text-sm">Fejleshztés vagy kidolgozás alatt álló funkció.</span>
                                 </div>
                             </div>
                         </div>
