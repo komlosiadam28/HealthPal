@@ -1,18 +1,24 @@
     <div class="custom-container mx-auto px-4 py-8 md:py-16">
 
-        <div class="mb-12 text-center">
-            <h1 class="text-3xl md:text-4xl font-bold mb-2">HealthPal</h1>
-            <p class="text-lg text-gray-600">Ha az egészséged a legfontosabb.</p>
-        </div>
+    <div class="py-16 px-4 md:px-10 lg:px-20 bg-[#f0f9f6]">
+  <div class="container mx-auto">
+    <div class="text-center mb-12">
+      <h1 class="text-3xl md:text-4xl font-bold text-[#0A2C25] mb-2">HealthPal</h1>
+      <p class="text-lg text-gray-600">Ha az egészséged a legfontosabb.</p>
+    </div>
 
-        <div class="bg-wave rounded-lg p-8 mb-16">
-            <div class="max-w-3xl mx-auto text-center py-8">
-                <h2 class="text-3xl md:text-4xl font-bold mb-6"><span class="custom-green">Partnereink</span></h2>
-                <p class="text-lg text-gray-700 mb-8">
-                    Együttműködünk a világ legjobb egészségügyi szolgáltatóival, hogy a legmagasabb minőségű gondoskodást biztosítsuk felhasználóinknak. Partnereink segítségével forradalmasítjuk az egészségügyi adatok nyomon követését és az egészségügyi szolgáltatásokhoz való hozzáférést.
-                </p>
-            </div>
-        </div>
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-16">
+      <div class="max-w-3xl mx-auto text-center py-8">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">
+          <span class="text-[#1A5448]">Partnereink</span>
+        </h2>
+        <p class="text-lg text-gray-700 mb-8">
+          Együttműködünk a világ legjobb egészségügyi szolgáltatóival, hogy a legmagasabb minőségű gondoskodást biztosítsuk felhasználóinknak. Partnereink segítségével forradalmasítjuk az egészségügyi adatok nyomon követését és az egészségügyi szolgáltatásokhoz való hozzáférést.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
         <div class="mb-16">
             <h3 class="text-2xl font-bold mb-8 custom-green">Kiemelt partnereink</h3>
             

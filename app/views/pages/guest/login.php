@@ -31,7 +31,7 @@
                 </div>
                 
                 <div class="p-6 md:p-10 md:w-3/5 bg-white backdrop-blur-sm text-gray-800">
-                    <h1 class="text-2xl md:text-3xl font-bold mb-6 text-center md:text-left flex items-center gap-2">
+                    <h1 class="text-2xl md:text-3xl mb-6 text-center md:text-left flex items-center gap-2">
                         <span class="inline-block w-2 h-8 bg-[#0A2C25]"></span>
                         Bejelentkezés
                     </h1>

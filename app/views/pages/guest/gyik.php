@@ -2,7 +2,7 @@
 <div class="py-16 bg-gradient-to-b from-gray-50 to-gray-100 min-h-screen transition-all duration-500">
     <div class="container mx-auto px-4 sm:px-6">
         <div class="text-center animate-fade-in-down">
-            <h1 class="text-4xl sm:text-5xl font-bold text-green-800 mb-4 relative inline-block">
+            <h1 class="text-4xl sm:text-5xl font-bold text-[#1A5448] mb-4 relative inline-block">
                 Gyakran Ismételt Kérdések
                 <span
                     class="absolute bottom-0 left-0 w-full h-1 bg-green-600 transform scale-x-0 transition-transform duration-700 group-hover:scale-x-100 animate-expand"></span>

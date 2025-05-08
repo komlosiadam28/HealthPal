@@ -1,41 +1,55 @@
-@import url("font.css");
-
-
-body {
-    background-color: #f8f7f3;
-    font-family: 'Raleway Regular';
+.neo-gradient {
+    background: linear-gradient(135deg, #0A2C25 0%, #1a4924 100%);
 }
 
-.custom-green {
-    color: #0A2C25;
+.hover-scale {
+    transition: transform 0.3s ease;
 }
 
-.custom-container {
-    max-width: 1200px;
+.hover-scale:hover {
+    transform: translateY(-5px);
 }
 
-.input-focus-effect:focus {
-    box-shadow: 0 0 0 3px rgba(10, 44, 37, 0.2);
-}
-
-.gradient-border {
-    position: relative;
-    border-radius: 0.75rem;
-    background: linear-gradient(#fff, #fff) padding-box,
-               linear-gradient(90deg, #0A2C25 0%, #1d594c 100%) border-box;
-    border: 2px solid transparent;
-}
-
-.backdrop-blur {
-    backdrop-filter: blur(8px);
-}
-
-.floating-animation {
+.bubble-animation {
     animation: float 6s ease-in-out infinite;
 }
 
+.delay-75 {
+    animation-delay: 0.75s;
+}
+
+.delay-150 {
+    animation-delay: 1.5s;
+}
+
+.delay-300 {
+    animation-delay: 3s;
+}
+
 @keyframes float {
-    0% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-    100% { transform: translateY(0px); }
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(80, 200, 120, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(80, 200, 120, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(80, 200, 120, 0);
+    }
 }
