@@ -315,7 +315,7 @@
       
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
         <div class="text-center relative">
-          <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-[#1A5448] text-white flex items-center justify-center font-bold">
+          <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-[#1A5448] text-white flex items-center justify-center font-bold z-10">
             1
           </div>
           <div class="bg-white rounded-2xl p-6 pt-8 shadow-lg hover-scale h-full flex flex-col">
@@ -331,7 +331,7 @@
         </div>
         
         <div class="text-center relative">
-          <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-[#1A5448] text-white flex items-center justify-center font-bold">
+          <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-[#1A5448] text-white flex items-center justify-center font-bold z-10">
             2
           </div>
           <div class="bg-white rounded-2xl p-6 pt-8 shadow-lg hover-scale h-full flex flex-col">
@@ -348,7 +348,7 @@
         </div>
         
         <div class="text-center relative">
-          <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-[#1A5448] text-white flex items-center justify-center font-bold">
+          <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-10 rounded-full bg-[#1A5448] text-white flex items-center justify-center font-bold z-10">
             3
           </div>
           <div class="bg-white rounded-2xl p-6 pt-8 shadow-lg hover-scale h-full flex flex-col">
