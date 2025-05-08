@@ -1,6 +1,13 @@
-
 <div class="bg-gray-50 min-h-screen">
     <div class="container mx-auto px-4 py-8">
+        <div class="mb-4">
+            <a href="/" class="inline-flex items-center text-green-600 hover:text-green-800 font-medium transition duration-300">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Vissza a főoldalra
+            </a>
+        </div>
         <header class="mb-10">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <div class="mb-4 md:mb-0">
@@ -14,7 +21,7 @@
                     <div class="mr-4 bg-green-100 px-4 py-2 rounded-lg">
                         <p class="text-sm text-green-800">Utolsó ellenőrzés: <span id="lastChecked">N/A</span></p>
                     </div>
-                    <button class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition duration-300 flex items-center">
+                    <button id="exportButton" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition duration-300 flex items-center">
                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
                         </svg>
@@ -117,4 +124,10 @@
         </div>
     </div>
 </div>
-<script src="public/js/vercukor.js">
+<script src="public/js/vercukor.js"></script>
+<script>
+
+    document.getElementById('exportButton').addEventListener('click', function() {
+        alert('hamarosan');
+    });
+</script>
