@@ -29,7 +29,7 @@
             <div class="w-full md:w-8/12 space-y-8">
                 <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
                     <h1 class="text-3xl font-bold text-emerald-700 mb-6 flex items-center">
-                        <img src="/erika.jpg" alt="Erika, a te támogató vizilovad." srcset=""
+                        <img src="/public/images/matild.webp" alt="Matild, a te támogató vizilovad." srcset=""
                             class="h-8 w-8 mr-3 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />

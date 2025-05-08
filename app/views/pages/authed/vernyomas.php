@@ -121,7 +121,7 @@
     </div>
     <script src="public/js/vernyomasnaplo.js"></script>
     <script>
-        // Adatok exportálása funkció
+      
         document.getElementById('exportButton').addEventListener('click', function() {
             alert('hamarosan');
         });
