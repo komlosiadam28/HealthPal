@@ -11,20 +11,17 @@
           <i class="fas fa-home text-white text-xl"></i>
         </a>
         <a href="/vernyomasnaplo" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
-          <i class="fas fa-chart-line text-white text-xl"></i>
+          <i class="fas fa-heartbeat text-white text-xl"></i>
         </a>
         <a href="/vercukor" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
-          <i class="fas fa-file-alt text-white text-xl"></i>
+          <i class="fas fa-tint text-white text-xl"></i>
         </a>
          <a href="/ciklusnaplo" class="ciklusnaploShow menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
-          <i class="fas fa-clock text-white text-xl"></i>
-        </a>
-        <a href="#" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
-          <i class="fas fa-camera text-white text-xl"></i>
+          <i class="fas fa-calendar-alt text-white text-xl"></i>
         </a>
       </div>
       <a href="/kijelentkezes" class="menu-item flex items-center justify-center w-10 h-10 rounded-lg hover:bg-white hover:bg-opacity-10 transition duration-200">
-        <i class="fas fa-cog text-white text-xl"></i>
+        <i class="fas fa-sign-out-alt text-white text-xl"></i>
       </a>
     </div>
   </div>
