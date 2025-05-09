@@ -1,3 +1,7 @@
+.funcMain {
+  padding-top: 40px;
+}
+
 .hero-gradient {
     background: linear-gradient(135deg, #0A2C25 0%, #1A5448 100%);
   }

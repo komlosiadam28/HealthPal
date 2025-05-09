@@ -27,8 +27,8 @@ class GuestController {
     }
 
     public function funkciok() {
-        $page = "index";
-        $page = "Funkciók";
+        $page = "functions";
+        $title = "Funkciók";
         require_once LAYOUTS_PATH . "guest.php";
     }
 

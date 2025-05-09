@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="/public/css/functions.css">
-<div>
+<div class="funcMain">
   <section class="relative pt-32 pb-20 px-4 md:px-10 lg:px-20 overflow-hidden hero-gradient text-white">
     <div class="absolute top-0 right-0 -z-10 opacity-20 transform translate-x-1/4 -translate-y-1/4">
       <svg width="600" height="600" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
