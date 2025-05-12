@@ -28,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   entryDateInput.value = state.currentDate.toFormat('yyyy-MM-dd');
 
-  // Instead of loading from localStorage, fetch from API
   fetchCycleData();
 
   renderCalendar();
@@ -46,8 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const suggestedEndDate = startDate.plus({ days: state.settings.averagePeriodLength - 1 });
       periodEndInput.value = suggestedEndDate.toFormat('yyyy-MM-dd');
     }
-    
-    // Form will submit to PHP endpoint, no direct calendar update
   }
 
   function handlePeriodEndChange(e) {
@@ -65,8 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
       e.target.value = startDate.toFormat('yyyy-MM-dd');
       return;
     }
-    
-    // Form will submit to PHP endpoint, no direct calendar update
   }
 
   function handleEntryDateChange(e) {
@@ -330,14 +325,11 @@ document.addEventListener('DOMContentLoaded', () => {
       end: ovulationDate.plus({ days: 1 })
     };
   }
-
-  // Fetch cycle data from API instead of localStorage
   function fetchCycleData() {
     fetch('/ciklusnaplo/getCycle')
       .then(response => response.json())
       .then(responseData => {
         if (responseData.success && responseData.data) {
-          // Convert API data format to our internal format
           state.cycleData = responseData.data.map(cycle => ({
             type: 'period',
             startDate: cycle.startDate,
@@ -661,9 +653,6 @@ function initForm() {
       sleep: parseInt(document.getElementById('sleep').value),
       notes: document.getElementById('notes').value
     };
-    
-    // Form will submit to PHP endpoint, no manual localStorage updates
-    
     const form = document.createElement('form');
     form.method = 'POST';
     form.action = '/ciklusnaplo/addCycle';
@@ -680,13 +669,10 @@ function initForm() {
     document.body.appendChild(form);
     form.submit();
     document.body.removeChild(form);
-    
-    // After submission, we don't modify anything locally, we'll reload data on next page view
     showNotification('Adatok sikeresen mentve!');
   });
   
   periodStartInput.addEventListener('change', function() {
-    // No direct local updates, just form validation
     if (periodEndInput.value) {
       validatePeriodDates(this.value, periodEndInput.value);
     }
@@ -721,8 +707,6 @@ function validatePeriodDates(startDate, endDate) {
 }
 
 function loadDataForDate(dateString) {
-  // Instead of looking in local storage, we could fetch from an API endpoint
-  // For now, just using the existing local state
   const entry = state.cycleData.find(item => item.date === dateString);
   
   if (entry) {
