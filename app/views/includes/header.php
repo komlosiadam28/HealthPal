@@ -83,5 +83,5 @@
     </div> 
   </div>
 
-  <script type="module" src="public/js/script.js"></script>
+  <script type="module" src="public/js/indexPage.js"></script>
 </header>
