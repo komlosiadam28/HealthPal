@@ -47,7 +47,7 @@
                     class="card w-full h-full shadow-xl rounded-xl cursor-pointer hover:shadow-green-200 hover:shadow-2xl transition-all duration-500 group">
                     <div class="card-front bg-white rounded-xl overflow-hidden flex flex-col h-full relative">
                         <div class="w-full h-full relative overflow-hidden">
-                            <img src="/public/images/achievement.jpeg" alt="Egészségügyi adatok"
+                            <img src="/public/images/data_privacy.jpg" alt="Egészségügyi adatok"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-green-900 to-transparent opacity-80 flex items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-90">
@@ -118,7 +118,7 @@
                     class="card w-full h-full shadow-xl rounded-xl cursor-pointer hover:shadow-green-200 hover:shadow-2xl transition-all duration-500 group">
                     <div class="card-front bg-white rounded-xl overflow-hidden flex flex-col h-full relative">
                         <div class="w-full h-full relative overflow-hidden">
-                            <img src="/public/images/achievement.jpeg" alt="Életmód követés"
+                            <img src="/public/images/health_updates.jpg" alt="Életmód követés"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-green-900 to-transparent opacity-80 flex items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-90">
@@ -176,7 +176,7 @@
                     class="card w-full h-full shadow-xl rounded-xl cursor-pointer hover:shadow-green-200 hover:shadow-2xl transition-all duration-500 group">
                     <div class="card-front bg-white rounded-xl overflow-hidden flex flex-col h-full relative">
                         <div class="w-full h-full relative overflow-hidden">
-                            <img src="/public/images/achievement.jpeg" alt="Menstruációs ciklus követés"
+                            <img src="/public/images/cycle_img.png" alt="Menstruációs ciklus követés"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-green-900 to-transparent opacity-80 flex items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-90">
@@ -220,7 +220,7 @@
                     class="card w-full h-full shadow-xl rounded-xl cursor-pointer hover:shadow-green-200 hover:shadow-2xl transition-all duration-500 group">
                     <div class="card-front bg-white rounded-xl overflow-hidden flex flex-col h-full relative">
                         <div class="w-full h-full relative overflow-hidden">
-                            <img src="/public/images/achievement.jpeg" alt="Orvosi konzultáció"
+                            <img src="/public/images/doctor_examine.jpg" alt="Orvosi konzultáció"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-green-900 to-transparent opacity-80 flex items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-90">
@@ -275,7 +275,7 @@
                     class="card w-full h-full shadow-xl rounded-xl cursor-pointer hover:shadow-green-200 hover:shadow-2xl transition-all duration-500 group">
                     <div class="card-front bg-white rounded-xl overflow-hidden flex flex-col h-full relative">
                         <div class="w-full h-full relative overflow-hidden">
-                            <img src="/public/images/achievement.jpeg" alt="Diéta követés"
+                            <img src="/public/images/healthy_food.jpg" alt="Diéta követés"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-green-900 to-transparent opacity-80 flex items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-90">
@@ -329,7 +329,7 @@
                     class="card w-full h-full shadow-xl rounded-xl cursor-pointer hover:shadow-green-200 hover:shadow-2xl transition-all duration-500 group">
                     <div class="card-front bg-white rounded-xl overflow-hidden flex flex-col h-full relative">
                         <div class="w-full h-full relative overflow-hidden">
-                            <img src="/public/images/achievement.jpeg" alt="Előfizetés"
+                            <img src="/public/images/premium.jpg" alt="Előfizetés"
                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-green-900 to-transparent opacity-80 flex items-center justify-center p-4 transition-opacity duration-300 group-hover:opacity-90">
