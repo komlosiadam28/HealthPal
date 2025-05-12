@@ -212,29 +212,27 @@
 
             
             <div class="h-64 perspective-1000">
-                <div class="relative w-full h-full transition-transform duration-700 transform-style-preserve-3d rounded-xl group hover:rotate-y-180">
-            
-                    <div class="absolute w-full h-full backface-hidden rounded-xl overflow-hidden shadow-lg">
-                        <div class="w-full h-full bg-cover bg-top" style="background-image: url('public/images/komlosi_adam.webp')">
-                            <div class="w-full h-full flex flex-col justify-end bg-gradient-to-t from-black/70 to-transparent p-6">
-                                <h3 class="text-xl font-bold text-white">Komlósi Ádám</h3>
-                                <p class="text-green-300 font-medium">Alapító, Backend fejlesztő</p>
-                            </div>
-                        </div>
-                    </div>
-
-                   
-                    <div class="absolute w-full h-full backface-hidden rounded-xl overflow-hidden shadow-lg rotate-y-180 bg-white">
-                        <div class="p-6 flex flex-col h-full justify-center">
-                            <h3 class="text-xl font-bold text-green-800 mb-2">Komlósi Ádám</h3>
-                            <p class="text-green-600 font-medium mb-4">Alapító, Backend fejlesztő</p>
-                            <p class="text-gray-700">
-                                Szoftverfejlesztő és tesztelőként tanuló, weboldal fejlesztési tapasztalatokkal rendelkezik, illetve vannak saját referenciái is.
-                            </p>
-                        </div>
-                    </div>
+    <div class="relative w-full h-full transition-transform duration-700 preserve-3d group hover:rotate-y-180 rounded-xl">
+        <div class="absolute w-full h-full backface-hidden rounded-xl overflow-hidden shadow-lg [transform:rotateY(0deg)]">
+            <div class="w-full h-full bg-cover bg-top" style="background-image: url('public/images/komlosi_adam.webp')">
+                <div class="w-full h-full flex flex-col justify-end bg-gradient-to-t from-black/70 to-transparent p-6">
+                    <h3 class="text-xl font-bold text-white">Komlósi Ádám</h3>
+                    <p class="text-green-300 font-medium">Alapító, Backend fejlesztő</p>
                 </div>
             </div>
+        </div>
+
+        <div class="absolute w-full h-full backface-hidden rounded-xl overflow-hidden shadow-lg [transform:rotateY(180deg)]">
+            <div class="p-6 flex flex-col h-full justify-center">
+                <h3 class="text-xl font-bold text-green-800 mb-2">Komlósi Ádám</h3>
+                <p class="text-green-600 font-medium mb-4">Alapító, Backend fejlesztő</p>
+                <p class="text-gray-700">
+                    Szoftverfejlesztő és tesztelőként tanuló, weboldal fejlesztési tapasztalatokkal rendelkezik, illetve vannak saját referenciái is.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
 
            
             <div class="h-64 perspective-1000">
