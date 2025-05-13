@@ -1,3 +1,6 @@
+// Add this line at the top of your file (outside of any objects or functions)
+let currentQuestion = 1;
+
 const EventHandlers = {
     initializeInputFields: function(inputFields) {
         inputFields.forEach(input => {
