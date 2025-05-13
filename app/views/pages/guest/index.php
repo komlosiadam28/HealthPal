@@ -388,7 +388,7 @@
             </div>
           </div>
           <div class="md:w-1/3 relative overflow-hidden">
-            <div class="absolute inset-0 bg-[#256833] opacity-20"></div>
+            <div class="absolute inset-0 bg-[#1A5448] opacity-20"></div>
             <img src="public/images/fulop-hero.webp" alt="Fülöp" class="absolute bottom-0 right-0 w-64 h-64 object-contain" />
           </div>
         </div>
